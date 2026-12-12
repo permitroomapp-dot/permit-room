@@ -1,0 +1,397 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Menu</title>
+<style>:root{--a:#b45309;--bg:#fff7ed;--ln:#fde68a;--hl:#fef3c7;--st:#f0fdf4;--tx:#1c1917;--mu:#78716c;--cd:#fff;--ht:#92400e}body.th-g{--a:#15803d;--bg:#f0fdf4;--ln:#bbf7d0;--hl:#dcfce7;--ht:#166534}body.th-b{--a:#1d4ed8;--bg:#eff6ff;--ln:#bfdbfe;--hl:#dbeafe;--ht:#1e3a8a}body.th-p{--a:#7e22ce;--bg:#faf5ff;--ln:#e9d5ff;--hl:#f3e8ff;--ht:#581c87}body.th-r{--a:#be123c;--bg:#fff1f2;--ln:#fecdd3;--hl:#ffe4e6;--ht:#881337}body.th-d{--a:#f59e0b;--bg:#0f0f10;--ln:#2a2a2e;--hl:#3a2e12;--st:#14261a;--tx:#f5f5f4;--mu:#a8a29e;--cd:#1c1c1f;--ht:#fcd34d;color-scheme:dark}body.th-d h1{color:#111}body.th-d .ph{background-color:#2a2a2e}.tabs .ic{flex:none;padding:12px 12px;font-size:20px}#pick{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:12;align-items:flex-end}#pick>div{max-height:82vh;overflow:auto;background:var(--cd);color:var(--tx);width:100%;border-radius:18px 18px 0 0;padding:16px;box-sizing:border-box}#pick h3{margin:0 0 10px}#pick .op{display:flex;align-items:center;gap:10px;width:100%;padding:14px;margin:6px 0;border-radius:12px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);font-size:16px;font-weight:700;text-align:left}#pick .op.on{border-color:var(--a)}#pick .sw{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.15)}body{font-family:system-ui,sans-serif;margin:0;background:var(--bg);padding-bottom:190px;color:var(--tx)}h1{background:var(--a);color:#fff;margin:0;padding:14px;font-size:18px}
+.tabs{display:flex;background:var(--cd);border-bottom:2px solid var(--ln);position:sticky;top:0;z-index:5}.tabs button{flex:1;padding:12px;border:0;background:none;font-size:16px;font-weight:700;color:var(--mu)}.tabs button.on{color:var(--a);box-shadow:inset 0 -3px 0 var(--a)}
+.hint{padding:10px 14px;font-weight:700;font-size:15px}
+.r{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--cd);gap:8px}.r>div:first-of-type{flex:1}.ph{flex:none;width:96px;height:96px;border-radius:12px;background:#f3f4f6 center/cover no-repeat}.r small{color:var(--mu);display:block}.q{display:flex;gap:10px;align-items:center}.q button{width:36px;height:36px;border-radius:8px;border:1px solid var(--a);background:var(--cd);font-size:20px}
+.zi{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 28px;background:var(--cd);border-bottom:1px dashed var(--ln)}.zi span:first-child{flex:1;font-weight:600}.zi b{color:var(--a);min-width:58px;text-align:right}
+#callx{position:fixed;inset:0;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:#15803d;animation:cxf 1s steps(2) infinite}#callx b{font-size:64px;line-height:1}#callx p{font-size:22px;font-weight:800;margin:0}#callx button{margin-top:18px;font-size:20px;font-weight:800;padding:14px 34px;border-radius:14px;border:0;background:#fff;color:#15803d}@keyframes cxf{0%{background:#15803d}50%{background:#b45309}}
+.oac{display:flex;flex-wrap:wrap;gap:7px;padding:2px 14px 12px 14px;background:var(--cd);border-bottom:1px solid var(--ln)}.oac button{min-width:56px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--a);background:var(--cd);color:var(--a);font-weight:700;font-size:15px}.oac button.on{background:var(--a);color:#fff}.oac button.oo{border-style:dashed}.oac.so{opacity:.45;pointer-events:none}.r.oar{border-bottom:none}.oas{display:block;color:var(--a);font-size:15px;margin-top:2px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--cd);border-top:2px solid var(--a);padding:10px 14px}.bt{display:block;width:100%;box-sizing:border-box;text-align:center;padding:12px;margin-top:6px;border-radius:10px;border:0;background:#16a34a;color:#fff;font-size:16px;font-weight:700;text-decoration:none}.bt.o{background:var(--cd);color:#15803d;border:2px solid #16a34a}.bt.b{background:var(--a)}.bt.g{background:#57534e}
+#done,#vo{display:none;padding:16px;text-align:center}.tok{background:#16a34a;color:#fff;border-radius:16px;padding:14px;margin:0 0 12px}.tok small{display:block;font-size:15px;font-weight:700;letter-spacing:.06em}.tok b{display:block;font-size:64px;line-height:1.05}
+#oq svg,#sq svg,#cqu svg{width:250px;height:250px;background:#fff;border-radius:8px;padding:6px}.tlk{background:#7f1d1d!important;color:#fff!important;font-weight:800}.tlocked #bar .bt,.tlocked #dqb{opacity:.35;pointer-events:none}.dqb{background:#5f259f!important;color:#fff!important;font-size:18px;padding:16px!important}.dqpay{background:#5f259f!important;font-size:22px!important;padding:18px!important}.dqx{font-size:13px;opacity:.8;margin:6px 0}#cqu small{display:block;font-size:13px;font-weight:700;margin:4px 0}.its{text-align:left;background:var(--cd);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+#sheet .vpa{margin-top:10px;font-size:18px;font-weight:800;word-break:break-all;color:var(--tx)}#sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9;align-items:flex-end}#sheet>div{background:var(--cd);width:100%;border-radius:18px 18px 0 0;padding:16px;text-align:center;max-height:92vh;overflow:auto}.amt{font-size:30px;font-weight:800;color:#15803d}.cqb{background:#15803d!important;color:#fff!important;font-size:17px}.cqa{font-size:56px;font-weight:900;color:#15803d;letter-spacing:1px;margin:6px 0}.cqo{margin:12px 0 4px;font-size:13px;font-weight:700;opacity:.75}.steps{text-align:left;font-size:14px;background:var(--st);border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.6}
+.oc{background:var(--cd);border-radius:12px;padding:12px;margin:0 0 10px;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.08)}.oc .hd{display:flex;justify-content:space-between;font-weight:800}.oc .tk{font-size:22px;color:#15803d}.sum{background:var(--hl);border-radius:10px;padding:10px;font-weight:800;margin-bottom:10px}.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tg button{padding:18px 0;font-size:22px;font-weight:800;border-radius:12px;border:2px solid var(--a);background:var(--cd);color:var(--a)}.tg .pp{grid-column:span 4;font-size:18px}.r.so,.zi.so{opacity:.5}
+.hso{display:none!important}#apps,#dqapps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px}#apps .bt,#dqapps .bt{flex:1 1 28%;min-width:88px;margin:0;text-decoration:none;display:flex;align-items:center;justify-content:center;background:#1a73e8;color:#fff;font-size:17px;font-weight:900;padding:14px 6px;border:0}#apps .ao{flex-basis:100%;background:transparent;color:var(--tx);border:1.5px solid var(--ln);font-size:14px;font-weight:700;padding:10px}.apph{font-weight:800;margin-top:4px}.apph:empty,.appn:empty{display:none}.appn{font-size:12.5px;color:var(--mu);margin:4px 4px 10px;line-height:1.4}.oqb{background:transparent!important;color:var(--mu)!important;border:1.5px dashed var(--ln)!important;font-size:14px!important;font-weight:700!important}.oqn{margin:10px 6px 6px;padding:8px 10px;border-radius:10px;background:#fef3c7;color:#7c2d12;font-weight:800;font-size:13.5px;line-height:1.4}.pnow{background:#16a34a!important;color:#fff!important;font-size:18px!important;font-weight:900!important;margin:10px 0!important}#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;padding:10px;background:var(--cd);border-bottom:1px solid var(--ln)}
+#cats button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:14px;padding:8px 4px 7px;min-height:84px;font-size:13.5px;line-height:1.15;text-align:center}
+#cats button.on{border-color:var(--a);background:var(--a);color:#fff}
+#cats .ctp{width:46px;height:46px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#cats .ctp .ph{width:46px!important;height:46px!important;border-radius:12px}
+#cats .cte{font-style:normal;font-size:34px;line-height:46px}
+#cats .ctn{display:flex;flex-direction:column}#cats .ctn small{font-size:11px;opacity:.8;font-weight:600}
+.cgh{display:none!important}
+#cgup{display:none;position:fixed;right:12px;bottom:96px;z-index:6;border:0;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;background:var(--a);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}.chd{padding:16px 14px 7px;font-size:17px;font-weight:900;color:var(--ht);background:var(--bg);border-bottom:2px solid var(--ln);scroll-margin-top:110px}.r b.in{font-size:17px;line-height:1.3;color:var(--tx)}.r small{font-size:13px;margin-top:1px}.pz{display:block;margin-top:4px;font-size:18px;font-weight:900;color:var(--a);letter-spacing:.2px}.pz small{display:inline;font-size:12px;font-weight:700;color:var(--mu)}.q button{width:44px;height:44px;border-radius:12px;font-size:24px;font-weight:800;color:var(--a);border-width:2px;touch-action:manipulation}.q span{min-width:24px;text-align:center;font-size:18px;font-weight:900}.zi b{font-size:16px;font-weight:900}.zi span:first-child{font-size:15px}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}.soall{text-align:center;padding:24px;font-weight:700;color:#b91c1c}.av{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--a)}.so .av{color:#b91c1c}.zi .av{display:inline;margin-left:6px}.cdc{font:700 11px ui-monospace,Menlo,monospace;color:#64748b;margin-left:4px}.q button:disabled{opacity:.3}#hi.fl{background:var(--hl);color:var(--ht)}.nt{margin:10px 14px;padding:10px 12px;border-radius:10px;background:var(--hl);color:var(--ht);font-weight:700;font-size:14px}#rdy:empty{display:none}#rdy{background:#16a34a;color:#fff;border-radius:16px;padding:18px;font-size:22px;font-weight:800;margin:0 0 12px;animation:rp 1s ease-in-out infinite alternate}@keyframes rp{to{transform:scale(1.03)}}.ls{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--hl);color:var(--ht)}.ls.ready{background:#16a34a;color:#fff}.ls.rej{background:#fee2e2;color:#b91c1c}#ws.w{background:var(--hl);border-radius:10px;padding:10px}</style></head><body>
+<h1 id="h"></h1><div class="tabs"><button id="tm" class="on">🍽 Menu</button><button id="to">🧾 My orders</button><button id="bth" class="ic" aria-label="Theme">🎨</button><button id="blg" class="ic" aria-label="Language">🌐</button></div><div id="pick"><div id="pk"></div></div>
+<div id="vm"><div class="hint" id="hi"></div><div id="cats" style="display:none"></div><div id="list"></div>
+<div id="bar"><div><span id="wt"></span>: <b id="tot" dir="ltr">₹0</b></div><button class="bt" id="qrb"></button><a class="bt o" id="pay" href="#"></a><button class="bt b" id="ok"></button><button class="bt g" id="oc" style="display:none"></button></div></div>
+<div id="done"><div class="tok"><small id="wk"></small><b id="tk"></b></div><div id="pn"></div><div id="oq"></div><p id="ws" style="font-weight:700"></p><div id="rdy"></div><div class="its" id="dits"></div><button class="bt b" id="more">🍽 Order more</button></div>
+<div id="vo"></div><div id="tp" style="display:none;padding:16px;text-align:center"></div>
+<div id="sheet"><div><button class="bt dqb" id="dqb" style="display:none"></button><div class="amt" id="sa"></div><div class="apph" id="apph"></div><div id="apps"></div><div class="appn" id="appn"></div><button class="bt cqb" id="cq"></button><div id="cqp" style="display:none"><div class="cqa" id="cqa"></div><button class="bt o" id="cqc"></button><div id="cqu"></div><button class="bt" id="cqv" style="display:none"></button><div class="steps" id="cqs"></div><div class="cqo" id="cqo"></div></div><div id="sq"></div><button class="bt" id="sv">⬇️ Save QR to gallery</button><div class="vpa" id="vp"></div><button class="bt o" id="cp">📋 Copy UPI ID</button><a class="bt o" id="sl" href="#" style="display:none"></a>
+<div class="steps" id="st">1. ⬇️ Save QR to gallery<br>2. PhonePe / GPay / Paytm → Scan → 🖼 Gallery<br>3. Choose this QR → amount fills by itself → Pay<br>4. Come back → ✅ I have paid</div><button class="bt b" id="sok" style="display:none"></button><button class="bt g" id="sx">✕</button></div></div>
+<script>
+const PHS="photos.jpg?v=5.7.3",PHC=[7,10],PF0={"db": "https://permit-room-pos-default-rtdb.asia-southeast1.firebasedatabase.app", "apiKey": "AIzaSyAmHdSW9nzhZjW5RplIW_o9xjyjcCl4yRA", "site": ""},SID=(new URLSearchParams(location.search).get('s')||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16),TK='pr_t'+SID;let IT=null,UPI="",SHOP="",W=null,AV={},ONAV=null,OFFL=0;
+const QT=(new URLSearchParams(location.search).get('t')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,6);let T=QT||(()=>{try{return sessionStorage.getItem(TK)}catch(e){return null}})()||'';const cart={},KEY='pr_menu_orders'+SID;
+
+const QR = (() => {
+  const ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28];
+  const BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49];
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = v => Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v];
+  const gmul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  function rsDiv(deg) {
+    const r = new Array(deg).fill(0); r[deg - 1] = 1;
+    let root = 1;
+    for (let i = 0; i < deg; i++) {
+      for (let j = 0; j < deg; j++) { r[j] = gmul(r[j], root); if (j + 1 < deg) r[j] ^= r[j + 1]; }
+      root = gmul(root, 2);
+    }
+    return r;
+  }
+  function rsRem(data, div) {
+    const r = div.map(() => 0);
+    for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= gmul(c, f); }); }
+    return r;
+  }
+  function encode(text) {
+    const bytes = Array.from(new TextEncoder().encode(String(text)));
+    let ver = 1;
+    while (ver <= 40 && 4 + (ver < 10 ? 8 : 16) + bytes.length * 8 > dataCw(ver) * 8) ver++;
+    if (ver > 40) throw new Error('QR: text too long');
+    const cap = dataCw(ver) * 8, bits = [];
+    const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+    put(0, Math.min(4, cap - bits.length));
+    put(0, (8 - bits.length % 8) % 8);
+    for (let p = 0xEC; bits.length < cap; p ^= 0xEC ^ 0x11) put(p, 8);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    const nb = BLK[ver], ecl = ECC[ver], raw = Math.floor(rawMods(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
+    const div = rsDiv(ecl), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) {
+      const dat = data.slice(k, k + shortLen - ecl + (i < nShort ? 0 : 1));
+      k += dat.length;
+      const ecc = rsRem(dat, div);
+      if (i < nShort) dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    const cw = [];
+    for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - ecl || j >= nShort) cw.push(b[i]); });
+    const size = ver * 4 + 17;
+    const mod = Array.from({ length: size }, () => new Array(size).fill(false));
+    const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setF = (x, y, d) => { mod[y][x] = d; fn[y][x] = true; };
+    for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    const finder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy;
+        if (x >= 0 && x < size && y >= 0 && y < size) setF(x, y, d !== 2 && d !== 4);
+      }
+    };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    if (ver > 1) {
+      const n = Math.floor(ver / 7) + 2, step = Math.floor((ver * 8 + n * 3 + 5) / (n * 4 - 4)) * 2, pos = [6];
+      for (let p = size - 7; pos.length < n; p -= step) pos.splice(1, 0, p);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) continue;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+    }
+    const fmt = mask => {
+      let r = mask; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = ((mask << 10) | r) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) setF(8, i, bit(i));
+      setF(8, 7, bit(6)); setF(8, 8, bit(7)); setF(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) setF(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i++) setF(8, size - 15 + i, bit(i));
+      setF(8, size - 8, true);
+    };
+    fmt(0);
+    if (ver >= 7) {
+      let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      const b = (ver << 12) | r;
+      for (let i = 0; i < 18; i++) { const d = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, d); setF(c, a, d); }
+    }
+    let bi = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, y = ((right + 1) & 2) === 0 ? size - 1 - vert : vert;
+        if (!fn[y][x] && bi < cw.length * 8) { mod[y][x] = ((cw[bi >>> 3] >>> (7 - (bi & 7))) & 1) === 1; bi++; }
+      }
+    }
+    const inv = (m, x, y) => {
+      switch (m) {
+        case 0: return (x + y) % 2 === 0;
+        case 1: return y % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+        case 5: return x * y % 2 + x * y % 3 === 0;
+        case 6: return (x * y % 2 + x * y % 3) % 2 === 0;
+        default: return ((x + y) % 2 + x * y % 3) % 2 === 0;
+      }
+    };
+    const applyMask = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && inv(m, x, y)) mod[y][x] = !mod[y][x]; };
+    const lineScore = get => {
+      let s = 0, color = false, run = 0;
+      const h = [0, 0, 0, 0, 0, 0, 0];
+      const add = len => { if (h[0] === 0) len += size; h.pop(); h.unshift(len); };
+      const count = () => {
+        const n = h[1], core = n > 0 && h[2] === n && h[3] === n * 3 && h[4] === n && h[5] === n;
+        return (core && h[0] >= n * 4 && h[6] >= n ? 1 : 0) + (core && h[6] >= n * 4 && h[0] >= n ? 1 : 0);
+      };
+      for (let i = 0; i < size; i++) {
+        const c = get(i);
+        if (c === color) { run++; if (run === 5) s += 3; else if (run > 5) s++; }
+        else { add(run); if (!color) s += count() * 40; color = c; run = 1; }
+      }
+      if (color) { add(run); run = 0; }
+      add(run + size);
+      return s + count() * 40;
+    };
+    const penalty = () => {
+      let s = 0;
+      for (let y = 0; y < size; y++) s += lineScore(x => mod[y][x]);
+      for (let x = 0; x < size; x++) s += lineScore(y => mod[y][x]);
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) {
+        const c = mod[y][x];
+        if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) s += 3;
+      }
+      let dark = 0; for (const row of mod) for (const c of row) if (c) dark++;
+      const total = size * size;
+      return s + (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
+    };
+    let best = 0, bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      applyMask(m); fmt(m);
+      const sc = penalty();
+      if (sc < bestScore) { bestScore = sc; best = m; }
+      applyMask(m);
+    }
+    applyMask(best); fmt(best);
+    return { size, mod, ver };
+  }
+  function svg(text, px) {
+    const { size, mod } = encode(text), q = 4, n = size + q * 2;
+    let d = '';
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (!mod[y][x]) continue;
+        let w = 1; while (x + w < size && mod[y][x + w]) w++;
+        d += `M${x + q} ${y + q}h${w}v1h-${w}z`;
+        x += w - 1;
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${px || 200}" height="${px || 200}" shape-rendering="crispEdges" role="img" aria-label="UPI QR"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  }
+  return { encode, svg };
+})();
+
+// v5.4.1: కస్టమర్ ఎంపిక — 🎨 థీమ్ (pr_th) · 🌐 భాష (pr_lm: b=రెండూ, l=షాప్ భాష, e=English) — ఈ ఫోన్‌లోనే గుర్తు
+const LSG=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let LM=LSG('pr_lm')||'b';const THS=[['o','#b45309','Orange'],['g','#15803d','Green'],['b','#1d4ed8','Blue'],['p','#7e22ce','Purple'],['r','#be123c','Rose'],['d','#0f0f10','Dark']];
+function thSet(t){THS.forEach(x=>document.body.classList.remove('th-'+x[0]));document.body.classList.add('th-'+(THS.some(x=>x[0]===t)?t:'o'));}
+thSet(LSG('pr_th')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'d':'o'));
+const $=id=>document.getElementById(id),two=(a,b)=>LM==='e'||!a?b:LM==='l'?a:String(a).toLowerCase()===String(b).toLowerCase()?b:a+' / '+b;
+function main(){
+// v5.5.5: కస్టమర్ ఏ భాషైనా ఎంచుకోవచ్చు (W.L = 23 భాషలు) — గుర్తు: pr_lg · డిఫాల్ట్: ఫోన్ భాష → షాప్ భాష
+let LG='';if(W.L){const g0=LSG('pr_lg'),ph=String(navigator.language||'').slice(0,2).toLowerCase();LG=W.L[g0]?g0:LM==='e'?'en':(ph!=='en'&&W.L[ph]?ph:(W.L[W.lc]?W.lc:'en'));
+ if(LG!==W.lc){const x=W.L[LG]||{s:{}};Object.assign(W,x.s);W.lt=Object.assign({},x.lt||{});W.rtl=!!x.r;W.lc=LG;W.ln=x.n||LG;}else if(W.L[LG]&&W.L[LG].s.call)W.call=W.L[LG].s.call;
+ if(LG==='en')LM='e';else if(LM==='e')LM='b';
+ IT.forEach(i=>{const en=i.en||i.e||i.n,nn=LG==='en'?en:((i.N&&i.N[LG])||en);i.n=nn;i.e=en!==nn&&LM!=='l'?en:'';});}
+if(W.rtl&&LM!=='e')document.documentElement.dir='rtl';
+const LOC=W.lc&&W.lc!=='en';if(!LOC&&!W.L){LM='b';$('blg').style.display='none';}
+if(!W.L){if(LOC&&LM==='e')IT.forEach(i=>{if(i.e){i.n=i.e;i.e='';}});else if(LOC&&LM==='l')IT.forEach(i=>{i.e='';});}
+function pick(h,opts,cur,fn){$('pk').innerHTML='<h3>'+h+'</h3>'+opts.map(o=>'<button class="op'+(o[0]===cur?' on':'')+'" data-v="'+o[0]+'">'+(o[2]?'<i class="sw" style="background:'+o[2]+'"></i>':'')+esc(o[1])+(o[0]===cur?' ✓':'')+'</button>').join('')+'<button class="bt g" data-v="">✕</button>';$('pick').style.display='flex';
+ $('pk').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;$('pick').style.display='none';if(b.dataset.v)fn(b.dataset.v);};}
+$('pick').onclick=e=>{if(e.target.id==='pick')$('pick').style.display='none';};
+$('bth').onclick=()=>pick('🎨 Theme',THS.map(x=>[x[0],x[2],x[1]]),(THS.find(x=>document.body.classList.contains('th-'+x[0]))||THS[0])[0],v=>{LSS('pr_th',v);thSet(v);});
+const rl=()=>{try{sessionStorage.setItem('prc'+SID,JSON.stringify(cart));}catch(e){}location.reload();};
+$('blg').onclick=()=>W.L?pick('🌐 Language / भाषा / భాష',[['en','English']].concat(Object.keys(W.L).filter(c=>c!=='en').map(c=>[c,W.L[c].n])).concat(LG!=='en'?[['~',(LM==='l'?'☐':'☑')+' + English']]:[]),LG,v=>{if(v==='~'){LSS('pr_lm',LM==='l'?'b':'l');rl();return;}if(v===LG)return;LSS('pr_lg',v);rl();})
+ :pick('🌐 Language / భాష',[['b',(W.ln||'Local')+' + English'],['l',W.ln||'Local'],['e','English']],LM,v=>{if(v===LM)return;LSS('pr_lm',v);rl();});
+const plOf=t=>(t.charAt(0)==='P'?W.parcel+(t.length>1?' '+t.slice(1):''):W.table+' '+t.slice(1));let PL='';
+// v3.8: గోడ QR (టేబుల్ లేని లింక్) → ముందు టేబుల్ / పార్సిల్ ఎంచుకోవాలి
+function setT(t){T=t;PL=plOf(t);try{sessionStorage.setItem(TK,t)}catch(e){}setTimeout(()=>{try{tlCheck();}catch(e){}},0);$('h').innerHTML=esc('🍺 '+SHOP+' · '+PL)+(QT?'':' <button id="chg" style="margin-left:6px;border:1px solid #fff;background:none;color:#fff;border-radius:8px;padding:2px 8px">✎</button>');const c=$('chg');if(c)c.onclick=pickT;}
+function pickT(){$('vm').style.display=$('vo').style.display=$('done').style.display='none';$('tp').style.display='block';$('tp').innerHTML='<h2>📍 '+esc(two(W.table,'Table'))+'?</h2><div class="tg"><button data-t="P" class="pp">🛍️ '+esc(two(W.parcel,'Parcel'))+'</button>'+Array.from({length:W.nt||10},(_,i)=>'<button data-t="T'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>';}
+$('hi').textContent='👇 Tap + to add items';
+$('tp').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;setT(b.dataset.t);$('tp').style.display='none';view('m');};
+$('wt').textContent=two(W.total,'Total');$('qrb').textContent='📲 '+two((W.lt||{}).payqr,'Pay by UPI');$('pay').textContent='📲 '+two(W.payupi,'Pay with UPI');$('sl').textContent='📲 '+two(W.payupi,'Open UPI app');$('ok').textContent='✅ '+two(W.ipaid,'I have paid');$('wk').textContent=two(W.token,'TOKEN');if(W.lv){$('ok').textContent='📲 '+two((W.lt||{}).sendupi,'I paid by UPI — send order');$('oc').textContent='🏪 '+two((W.lt||{}).sendcash,'Pay at counter (cash / scan shop QR) — send order');}$('ws').textContent=two(W.showqr,'Show this QR at the counter');
+// v5.7: కేటగిరీ వారీగా (మద్యం / బీర్ / స్నాక్స్ …) — స్టిక్కీ కేటగిరీ బార్‌తో
+const CR={};(W.cats||[]).forEach((c,k)=>{CR[c[0]]=k;});IT=IT.map((x,k)=>[x,k]).sort((a,b)=>((CR[a[0].c]??99)-(CR[b[0].c]??99))||a[1]-b[1]).map(x=>x[0]);
+const OP=[];IT.forEach(i=>{if(i.z&&i.z.length)i.z.forEach((z,j)=>OP.push({k:encodeURIComponent(i.id)+'@'+j,id:i.id,u:Number(z[2])>0?Number(z[2]):1,n:i.n,l:z[0],p:z[1]}));else OP.push({k:encodeURIComponent(i.id),id:i.id,u:1,n:i.n,l:'',p:i.p,oa:i.oa?1:0});});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const pic=i=>i.im?'<i class="ph" style="background-image:url('+i.im+')"></i>':(i.ph!=null?'<i class="ph" style="background-image:url('+PHS+');background-size:'+PHC[0]*100+'% '+PHC[1]*100+'%;background-position:'+((i.ph%PHC[0])/(PHC[0]-1)*100).toFixed(3)+'% '+(Math.floor(i.ph/PHC[0])/(PHC[1]-1)*100).toFixed(3)+'%"></i>':'');
+const qb=n=>'<div class="q"><button data-d="-1" data-i="'+n+'">−</button><span id="c_'+n+'">0</span><button data-d="1" data-i="'+n+'">+</button></div>';
+const cdc=i=>i.cd?' <span class="cdc">'+esc(i.cd)+'</span>':'';
+let oi=0,lastC=null;const cIn=(W.cats||[]).filter(c=>IT.some(i=>i.c===c[0]));const hd=i=>{if(!cIn.length||i.c===lastC)return '';lastC=i.c;const c=cIn.find(x=>x[0]===i.c)||['other','📦','Other'];return '<div class="chd" id="cg_'+esc(c[0])+'">'+esc(c[1]+' '+c[2])+'</div>';};
+// v5.7.2: వర్గాలు = ఫోటో టైల్స్ గ్రిడ్ (పక్కకు స్క్రోల్ లేదు); నొక్కితే ఆ వర్గం ఐటమ్స్ మాత్రమే
+const cPic=c=>{const i=IT.find(x=>x.c===c&&(x.im||x.ph!=null));return i?pic(i):'<i class="cte">'+esc(c==='all'?'🍽️':(cIn.find(x=>x[0]===c)||[0,'📦'])[1])+'</i>';};
+const cNm=s=>{const p=String(s).split(' / ');return '<b>'+esc(p[0])+'</b>'+(p[1]?'<small>'+esc(p[1])+'</small>':'');};
+$('cats').innerHTML=cIn.length>1?[['all','🍽️',two((W.lt||{}).all,'All')]].concat(cIn).map(c=>'<button data-cg="'+esc(c[0])+'"'+(c[0]==='all'?' class="on"':'')+'><span class="ctp">'+cPic(c[0])+'</span><span class="ctn">'+cNm(c[2])+'</span></button>').join(''):'';$('cats').style.display=cIn.length>1?'':'none';
+$('list').innerHTML=IT.map(i=>{const H=hd(i);if(i.z&&i.z.length)return H+'<div class="r">'+pic(i)+'<div><b class="in">'+esc(i.n)+'</b>'+cdc(i)+'<small>'+(i.e?esc(i.e):'')+'</small></div></div>'+i.z.map(z=>'<div class="zi"><span>'+esc(z[0])+'<em class="av" id="a_'+oi+'"></em></span><b>₹'+z[1]+'</b>'+qb(oi++)+'</div>').join('');if(i.oa){const n=oi++,cs=(i.ch&&i.ch.length?i.ch:[1,2,3,5].map(m=>m*i.p));return H+'<div class="r oar">'+pic(i)+'<div><b class="in">'+esc(i.n)+'</b>'+cdc(i)+(i.e?'<small>'+esc(i.e)+'</small>':'')+'<span class="pz">₹'+i.p+' <small>/ '+esc(two((W.lt||{}).unit,'unit'))+'</small></span><em class="av" id="a_'+n+'"></em><b class="oas" id="c_'+n+'"></b></div></div><div class="oac" data-o="'+n+'">'+cs.map(v=>'<button data-oa="'+n+'" data-v="'+v+'">₹'+v+'</button>').join('')+'<button class="oo" data-oa="'+n+'" data-v="">'+esc(two((W.lt||{}).oth,'Other'))+'</button></div>';}
+ return H+'<div class="r">'+pic(i)+'<div><b class="in">'+esc(i.n)+'</b>'+cdc(i)+(i.e?'<small>'+esc(i.e)+'</small>':'')+'<span class="pz">₹'+i.p+'</span><em class="av" id="a_'+oi+'"></em></div>'+qb(oi++)+'</div>';}).join('');
+try{document.documentElement.style.setProperty('--tabsh',(document.querySelector('.tabs')||{}).offsetHeight+'px');}catch(e){}
+(()=>{let c='';[...$('list').children].forEach(el=>{if(el.classList.contains('chd'))c=el.id.slice(3);el.dataset.cg=c;});})();
+function cgShow(c){[...$('list').children].forEach(el=>el.classList.toggle('cgh',c!=='all'&&el.dataset.cg!==c));$('cats').querySelectorAll('[data-cg]').forEach(b=>b.classList.toggle('on',b.dataset.cg===c));}
+$('cats').onclick=e=>{const b=e.target.closest('[data-cg]');if(!b)return;cgShow(b.dataset.cg);const y=$('cats').getBoundingClientRect().top+scrollY-((document.querySelector('.tabs')||{}).offsetHeight||0)-4;if(scrollY>y)scrollTo({top:y,behavior:'smooth'});};
+(()=>{const u=document.createElement('button');u.id='cgup';u.textContent='⬆ '+two((W.lt||{}).cgup,'Sections');u.onclick=()=>{const y=$('cats').getBoundingClientRect().top+scrollY-((document.querySelector('.tabs')||{}).offsetHeight||0)-4;scrollTo({top:Math.max(0,y),behavior:'smooth'});};document.body.appendChild(u);
+ addEventListener('scroll',()=>{const r=$('cats').getBoundingClientRect();u.style.display=$('cats').style.display!=='none'&&$('vm').style.display!=='none'&&r.bottom<0?'block':'none';},{passive:true});})();
+// v5.1: స్టాక్ అందుబాటు (కౌంటర్ నుంచి లైవ్) — అయిపోతే "Sold out", తక్కువైతే "Only N left", కార్ట్ ఆ మేరకే
+const LT=()=>W.lt||{},fmt=(s,n)=>String(s||'').split('{0}').join(n);let flT=0;
+function flash(t){const h=$('hi');h.textContent=t;h.classList.add('fl');clearTimeout(flT);flT=setTimeout(()=>{h.textContent='👇 Tap + to add items';h.classList.remove('fl');},4000);}
+const capOf=n=>{n=Number(n);const o=OP[n],a=AV[o.id];if(a==null)return 1e9;let used=0;OP.forEach((x,m)=>{if(m!==n&&x.id===o.id)used+=(cart[m]||0)*x.u;});return Math.max(0,Math.floor((a-used)/o.u+1e-9));};
+// v5.6.13: అయిపోయిన ఐటమ్స్ మెనూలో కనిపించవు — సైజుల ఐటమ్‌కు అన్ని సైజులూ అయిపోతేనే పేరు కూడా దాగుతుంది
+function hideSO(){const L=$('list');if(!L)return;let vis=0;[...L.children].forEach(r=>{if(r.classList.contains('zi')||r.classList.contains('oac')||r.classList.contains('chd'))return;let n=r.nextElementSibling,zs=[];while(n&&n.classList.contains('zi')){zs.push(n);n=n.nextElementSibling;}if(zs.length){const a=zs.some(z=>!z.classList.contains('hso'));r.classList.toggle('hso',!a);if(a)vis++;return;}if(!r.classList.contains('hso'))vis++;});let e=$('soall');if(!e){e=document.createElement('p');e.id='soall';e.className='soall';L.parentNode.insertBefore(e,L.nextSibling);}e.textContent=vis?'':'😔 '+two(LT().so,'Sold out');let h=null,any=false;[...L.children].forEach(r=>{if(r.classList.contains('chd')){if(h)h.classList.toggle('hso',!any);h=r;any=false;return;}if(!r.classList.contains('hso')&&!r.classList.contains('oac'))any=true;});if(h)h.classList.toggle('hso',!any);}
+function paintAv(){let cut=0;OP.forEach((o,n)=>{const c=capOf(n);if((cart[n]||0)>c){cart[n]=c;cut=1;}});
+ OP.forEach((o,n)=>{const a=AV[o.id],full=a==null?1e9:Math.floor(a/o.u+1e-9),el=$('a_'+n);if(!el)return;const row=el.closest('.zi')||el.closest('.r');
+  el.textContent=full<=0?'❌ '+two(LT().so,'Sold out'):full<=5?'⚠️ '+two(fmt(LT().left,full),'Only '+full+' left'):'';
+  if(row)row.classList.toggle('so',full<=0);const oc=document.querySelector('.oac[data-o="'+n+'"]');if(oc)oc.classList.toggle('so',full<=0);if(W.hso!==0){if(row){row.classList.toggle('hso',full<=0);}if(oc)oc.classList.toggle('hso',full<=0);}const pb=row&&row.querySelector('button[data-d="1"]');if(pb)pb.disabled=(cart[n]||0)>=capOf(n);});
+  if(W.hso!==0)hideSO();
+ if(cut){upd();flash('⚠️ '+two(LT().cut,'Some items just sold out — your cart was updated'));}return cut;}
+ONAV=paintAv;
+// సాదా NPCI ఫార్మాట్ మాత్రమే (Tiffin v30 లాగా): pa, pn, am, tn, cu — పేరు/నోట్‌లో ప్రత్యేక అక్షరాలు తీసేస్తాం
+const upiUrl=t=>'upi://pay?pa='+String(UPI).trim()+'&pn='+encodeURIComponent(String(W.pn||'Shop').replace(/[^\w .\-]/g,' ').replace(/\s+/g,' ').trim().slice(0,40)||'Shop')+'&am='+t.toFixed(2)+'&tn='+encodeURIComponent(('Order_'+(T||'')).replace(/[^\w\-]/g,'_').slice(0,40))+'&cu=INR';
+function upd(){let t=0;OP.forEach((o,n)=>{const q=cart[n]||0;t+=q*o.p;if(!o.oa){$('c_'+n).textContent=q;return;}const am=Math.round(q*o.p*100)/100,el=$('c_'+n);if(el)el.textContent=am?'✓ ₹'+am:'';let hit=0;document.querySelectorAll('.oac[data-o="'+n+'"] button').forEach(b=>{if(b.dataset.v){const on=am>0&&Number(b.dataset.v)===am;b.classList.toggle('on',on);if(on)hit=1;}else{b.classList.toggle('on',am>0&&!hit);b.textContent=am>0&&!hit?'₹'+am+' ✎':two(LT().oth,'Other');}});});t=Math.round(t*100)/100;$('tot').textContent='₹'+t;
+ $('qrb').style.display=UPI&&t?'block':'none';const a=$('pay');a.style.display='none';a.href=upiUrl(t);$('ok').style.display=t?'block':'none';$('oc').style.display=t&&W.lv?'block':'none';return t;}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.oa!=null){const n=b.dataset.oa,o=OP[n],cur=Math.round((cart[n]||0)*o.p*100)/100;let v=Number(b.dataset.v);
+  if(!b.dataset.v){const s=prompt(two(LT().amt,'How many rupees? (₹)'),cur||'');if(s==null)return;v=Math.round(Number(String(s).replace(/[^\d.]/g,''))||0);if(!(v>=0)||v>5000)return;}
+  else if(cur===v)v=0;
+  const q=Math.round(v/o.p*100)/100;if(q>capOf(n)+1e-9){flash('⚠️ '+two(LT().max,'No more available'));return;}cart[n]=q;upd();paintAv();return;}const id=b.dataset.i,d=Number(b.dataset.d);if(d>0&&(cart[id]||0)+1>capOf(id)){flash('⚠️ '+two(LT().max,'No more available'));return;}cart[id]=Math.max(0,(cart[id]||0)+d);upd();paintAv();};
+// బిజినెస్ UPI (PhonePe Q…@ybl వంటివి) లింక్‌ను తిరస్కరిస్తాయి → QR చూపించి గ్యాలరీకి సేవ్ → UPI యాప్‌లో Scan → Gallery
+// v5.3.1 (Tiffin పద్ధతి): PhonePe/GPay వెబ్ పే-లింక్‌ను "declined for security reasons" అని తిరస్కరిస్తాయి → లింక్ వద్దు.
+// 1) QR గ్యాలరీకి సేవ్ → UPI యాప్ → Scan → Gallery (మొత్తం ఆటోగా వస్తుంది)  2) UPI ID కాపీ → "Pay to UPI ID" → పేస్ట్ → మొత్తం టైప్
+// v5.5.6: 🏪 కౌంటర్ QR (షాప్ స్టాండ్) — కస్టమర్ తన UPI యాప్‌తో నేరుగా స్కాన్ → ఈ మొత్తం పేస్ట్ (గ్యాలరీ అవసరం లేదు)
+function cqShow(t,on){const L=LT(),a=String(Math.round(t*100)/100);$('cqp').style.display=on?'block':'none';['sq','sv','vp','cp','st'].forEach(id=>{$(id).style.display=on?'none':'';});$('cqa').style.display='none';
+ $('cq').textContent=on?'⚡ '+two(L.cqamt,'Show QR with amount (fills by itself)'):'🏪 '+two(L.cqshop,'Show shop QR (works in every UPI app)');
+ $('cqa').textContent='₹'+a;$('cqc').textContent='📋 '+two(L.cpa,'Copy amount')+' ('+a+')';
+ $('cqs').innerHTML='';[['1. ',L.cq1,'Open PhonePe / GPay / Paytm → Scan → scan the shop QR at the counter'],['2. ',L.cq2,'Amount: type (or paste) '+a],(SHD?['3. ',L.cq3d,'Pay → show the “payment successful” screen at the counter']:['3. ',L.cq3,'Pay → come back here → ✅ I have paid'])].forEach(([n,x,y])=>{const d=document.createElement('div');d.textContent=n+(x?String(x).split('{0}').join(a):y);$('cqs').appendChild(d);});
+ $('cqo').textContent=two(L.cqo,'Check the shop name in your UPI app before paying');
+ const uq=shopQ();$('cqu').innerHTML=uq?QR.svg(uq,250)+'<small>'+esc(two(L.cqu,'This is the shop counter QR — scan it, or save it and scan from gallery'))+'</small>':'';$('cqv').style.display=uq?'':'none';$('cqv').textContent='⬇️ '+two(L.save,'Save QR to gallery');}
+// v5.7: షాప్ QR (స్టాండ్ QR అలాగే / లేకపోతే UPI ID నుంచి, మొత్తం లేకుండా) — ఏ యాప్‌లో అయినా PIN తర్వాత ఫెయిల్ అవదు → డిఫాల్ట్
+function shopQ(){if(typeof W.uq==='string'&&/^upi:\/\/pay\?/i.test(W.uq))return W.uq;const u=String(UPI||'').trim();return /^[\w.\-]{2,256}@[a-zA-Z][\w.\-]{1,64}$/.test(u)?'upi://pay?pa='+u+'&pn='+encodeURIComponent(String(W.pn||SHOP||'Shop').replace(/[^\w .\-]/g,' ').replace(/\s+/g,' ').trim().slice(0,40)||'Shop')+'&cu=INR':'';}
+// v5.7.1: 📲 ఒక్క ట్యాప్‌తో GPay / PhonePe / Paytm — Android: యాప్ వారీ intent + "వేరే UPI యాప్" (upi:// ఎంపిక), iPhone: యాప్ వారీ లింక్‌లు (iPhone లో upi:// యాప్ ఎంపిక చూపదు)
+// స్టాండ్ QR (మర్చంట్) ఉంటే దాని వివరాలతోనే లింక్ — వ్యక్తిగత UPI ID లింక్‌లను GPay/PhonePe "security" అని ఆపేస్తాయి. సంతకం (sign) ఉన్న QR కి మొత్తం జోడించం → కస్టమర్ టైప్ చేస్తాడు
+const IOSD=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function linkUrl(t){const s=typeof W.uq==='string'&&/^upi:\/\/pay\?/i.test(W.uq)?W.uq:'';if(!s)return {u:upiUrl(t),am:1};if(/[?&]sign=/i.test(s))return {u:s,am:0};
+ const q=s.slice(s.indexOf('?')+1).split('&').filter(x=>x&&!/^(am|cu|tn|mode)=/i.test(x)).join('&');return {u:'upi://pay?'+q+'&am='+t.toFixed(2)+'&cu=INR&tn='+encodeURIComponent(('Order_'+(T||'')).replace(/[^\w\-]/g,'_').slice(0,40)),am:1};}
+const UPAPPS=[['GPay','com.google.android.apps.nbu.paisa.user','gpay://upi/pay?'],['PhonePe','com.phonepe.app','phonepe://pay?'],['Paytm','net.one97.paytm','paytmmp://upi/pay?']];
+function appBtns(u){const q=u.slice(u.indexOf('?')+1);return UPAPPS.map(([n,pk,ios])=>'<a class="bt app" href="'+esc(IOSD?ios+q:'intent://pay?'+q+'#Intent;scheme=upi;package='+pk+';end')+'">'+n+'</a>').join('')+(IOSD?'':'<a class="bt app ao" href="'+esc(u)+'">'+esc(two(LT().othapp,'Other UPI app'))+'</a>');}
+function sheet(amt,fromDone){const t=typeof amt==='number'&&amt>0?Math.round(amt*100)/100:upd();if(!t)return;SHD=!!fromDone;const u=upiUrl(t),L=LT(),am='₹'+t.toFixed(2);$('sa').textContent=am;const dq=!!(W.dq&&W.lv&&!OFFL)&&!SHD;$('dqb').style.display=dq?'':'none';
+ const lk=linkUrl(t),ul=W.ul!==0;$('apph').textContent=ul?'📲 '+two(L.apph,'Tap your UPI app to pay'):'';$('apps').innerHTML=ul?appBtns(lk.u):'';
+ $('appn').textContent=!ul?'':lk.am?two(L.appn,'Opens with the amount filled → enter PIN. If it says “declined” / “security reasons” → use the QR below (always works).'):String(two(L.appt,'Opens your app → type {0} → enter PIN. If it says “declined” → use the QR below.')).split('{0}').join(am);
+ $('sok').style.display=SHD?'none':'';$('sok').textContent=$('ok').textContent;$('dqb').textContent='📲 '+two(L.dqb,'Order & pay by UPI — amount fills by itself');const pc=LSG('pr_cq');cqShow(t,shopQ()?(pc?pc==='1':W.qrm!=='amt'):false);$('cq').style.display=shopQ()?'':'none';$('sq').innerHTML=QR.svg(u,250);$('sl').href=u;$('sl').style.display='none';
+ $('sv').textContent='⬇️ '+two(L.save,'Save QR to gallery');$('cp').textContent='📋 '+two(L.copy,'Copy UPI ID');$('vp').textContent=UPI;
+ $('st').innerHTML='';[['1. ⬇️ ',L.st1,'Save QR to gallery'],['2. ',L.st2,'PhonePe / GPay / Paytm → Scan → 🖼 Gallery → choose this QR (amount fills by itself) → Pay'],['3. ',L.st3,'Or: 📋 Copy UPI ID → in your UPI app “Pay to UPI ID” → paste → type '+am],(SHD?['4. ',L.st4d,'Show the “payment successful” screen at the counter']:['4. ',L.st4,'Come back here → ✅ I have paid'])]
+  .forEach(([n,a,b])=>{const d=document.createElement('div');d.textContent=n+(a?String(a).split('{0}').join(am):b);$('st').appendChild(d);});
+ $('sheet').style.display='flex';try{$('sheet').firstElementChild.scrollTop=0;}catch(e){}}
+$('cp').onclick=()=>{const L=LT(),done=()=>{$('cp').textContent='✅ '+two(L.copied,'Copied — open your UPI app → Pay to UPI ID → paste');};
+ try{navigator.clipboard.writeText(UPI).then(done,()=>{fb();});}catch(e){fb();}
+ function fb(){const x=document.createElement('textarea');x.value=UPI;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');done();}catch(e){}x.remove();}};
+let SHD=false;$('qrb').onclick=()=>sheet();
+$('cq').onclick=()=>{const on=$('cqp').style.display==='none';LSS('pr_cq',on?'1':'0');cqShow(upd(),on);};
+$('cqc').onclick=()=>{const L=LT(),a=String(Math.round(upd()*100)/100),ok=()=>{$('cqc').textContent='✅ '+two(L.cpd,'Copied')+' — '+a;};try{navigator.clipboard.writeText(a).then(ok,()=>fb());}catch(e){fb();}function fb(){const x=document.createElement('textarea');x.value=a;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok();}catch(e){}x.remove();}};$('sx').onclick=()=>{$('sheet').style.display='none';};
+$('cqv').onclick=()=>svPng($('cqu'),'₹'+String(Math.round(upd()*100)/100),$('cqv'));$('sv').onclick=()=>svPng($('sq'),$('sa').textContent,$('sv'));
+function svPng(box,t,btn){const svg=box.querySelector('svg');if(!svg)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=600;c.height=720;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,600,720);x.drawImage(img,50,40,500,500);x.fillStyle='#111';x.textAlign='center';x.font='bold 44px sans-serif';x.fillText(t,300,610);x.font='26px sans-serif';x.fillText([String(W.pn||'').slice(0,34),PL].filter(Boolean).join(' · '),300,660);
+ const fn='pay_'+T+'_'+t.replace(/[^\d]/g,'')+'.png';c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);btn.textContent='✅ Saved — now open PhonePe / GPay → Scan → Gallery';},'image/png');};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));}
+// నా ఆర్డర్లు — ఈ ఫోన్‌లోనే (24 గంటలు)
+const load=()=>{try{return (JSON.parse(localStorage.getItem(KEY))||[]).filter(o=>Date.now()-o.t<864e5);}catch(e){return [];}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a.slice(-30)));}catch(e){}};
+const LVC=W.lv&&W.lv.rb&&W.lv.p?W.lv:null,L=W.lt||{};let CUR='',busy=0,AC=null;
+const snd=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}};
+const ding=()=>{try{snd();[[1046,0,.3],[784,.32,.4],[1046,.75,.35]].forEach(([f,s,d])=>{const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+s;o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.4,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.05);});}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300]);}catch(e){}};
+// v5.5.4: కౌంటర్ "మళ్లీ పిలువు" / "రెడీ" → కస్టమర్ ఫోన్‌లో గట్టిగా శబ్దం + వైబ్రేషన్ + మెరిసే పూర్తి స్క్రీన్
+let CXT=0;const T0=document.title;
+function alarm(o){const TT=/^T\d+$/.test(o.tb||'')&&!/^[0-9]{1,5}$/.test(String(o.k||''))&&o.tb,TN=TT?String(TT).slice(1):'';ding();setTimeout(ding,1300);setTimeout(ding,2600);try{navigator.vibrate&&navigator.vibrate([600,200,600,200,600,200,1000]);}catch(e){}
+ let x=$('callx');if(!x){x=document.createElement('div');x.id='callx';document.body.appendChild(x);x.onclick=e=>{if(e.target.tagName==='BUTTON'){x.style.display='none';document.title=T0;clearInterval(CXT);}};}
+ x.innerHTML=TT?'<p>🍽️ '+esc(two(L.ttb,'Table'))+'</p><b>'+esc(TN)+'</b><p>'+esc(two(L.tready,'Your order is ready — we are bringing it to your table'))+'</p><p>'+esc(two(L.tserve,'Please stay seated at your table'))+'</p><button>OK 👍</button>':'<p>🔔 '+esc(W.token||'Token')+'</p><b>#'+esc(o.k)+'</b><p>'+esc(two(L.ready2,'Your order is ready!'))+'</p><p>'+esc(two(L.collect,'Please collect at the counter'))+'</p><button>OK 👍</button>';x.style.display='flex';
+ clearInterval(CXT);let f=0;CXT=setInterval(()=>{document.title=(f=!f)?'🔔 '+(TT?'T'+TN:'#'+o.k)+' READY':T0;},900);setTimeout(()=>{clearInterval(CXT);document.title=T0;},60000);
+ try{const ss=window.speechSynthesis;if(ss){ss.cancel();const lc=LM==='e'?'en':(W.lc||'en'),u=new SpeechSynthesisUtterance(TT?(lc==='te'?'టేబుల్ '+TN+'. '+two(L.tready,'Your order is ready.'):'Table '+TN+'. Your order is ready. We are bringing it to your table.'):(lc!=='en'&&W.call?String(W.call).split('{0}').join(o.k):'Token number '+o.k+'. Your order is ready. Please collect at the counter.'));u.lang=lc+'-IN';u.rate=.9;setTimeout(()=>ss.speak(u),3400);}}catch(e){}}
+async function rq(p,m,b){const c=new AbortController(),to=setTimeout(()=>c.abort(),10000);try{const r=await fetch(fbU(LVC.rb,LVC.p+'/'+p),{method:m||'GET',body:b==null?undefined:JSON.stringify(b),signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(to);}}
+const stTxt=o=>o.s==='pay'?'💳 '+two(L.dqp,'Pay now — tap the button (amount fills by itself)'):o.s==='wait'?(o.pf?'⚠️ '+two(L.dqf,'Payment not completed — pay at the counter')+' · ':o.pm==='dq'?'⏳ '+two(L.dqw,'Getting your payment QR…')+' · ':'')+'⏳ '+two(L.wait,'Order sent — waiting for the counter')+(o.pm==='cash'?' · 💵 '+two(L.paycash,'Pay at the counter')+' ₹'+o.tot:''):o.s==='paid'?'✅ '+two(L.paid,'Paid — your order is being prepared'):o.s==='tab'?'✅ '+two(L.tab,'Added to your table bill — pay at the counter'):o.s==='ready'?'🎉 '+two(L.ready,'Ready'):o.s==='rej'?'❌ '+two(L.rej,'Order not accepted — please ask at the counter'):o.s==='done'?'✅ '+two(L.done,'Bill settled — thank you'):two(W.showqr,'Show this QR at the counter');
+function showDone(o,stay){CUR=o.id||'';$('vm').style.display=$('vo').style.display='none';$('done').style.display='block';$('tk').textContent=o.k;
+ const qr=!o.id||o.s==='wait'||o.s==='off',must=!o.id||o.s==='off',oqHtml=()=>'<div class="oqn">🧾 '+esc(two(L.oqn,'Order QR — only for the counter phone. This is NOT a payment QR, do not scan it in GPay / PhonePe.'))+'</div>'+QR.svg(o.code,230);
+ $('oq').innerHTML=!qr?'':must?oqHtml():'<button class="bt oqb" id="oqb">🧾 '+esc(two(L.oqb,'Order QR for the counter (not for payment)'))+'</button>';if(qr&&!must)$('oqb').onclick=()=>{$('oq').innerHTML=oqHtml();};
+ const due=UPI&&Number(o.tot)>0&&(o.s==='wait'||o.s==='tab')&&(o.pm==='cash'||o.pf);$('pn').innerHTML=due?'<button class="bt pnow" id="pnow">💳 '+esc(two(L.paynow,'Pay now by UPI'))+' — ₹'+esc(String(o.tot))+'</button>':'';if(due)$('pnow').onclick=()=>sheet(Number(o.tot),true);if(o.s==='pay'&&/^upi:\/\/pay\?/i.test(o.q||''))payBox(o);$('ws').textContent=stTxt(o)+(o.s==='wait'?' — '+two(L.qrnote2,'if nothing happens, tap “Order QR” and show it at the counter'):'');$('ws').className=o.id&&o.s!=='off'?'w':'';
+ $('rdy').innerHTML=o.s==='ready'?(/^T\d+$/.test(o.tb||'')&&!/^[0-9]{1,5}$/.test(String(o.k||''))?esc('🎉 '+two(L.tready,'Your order is ready — we are bringing it to your table'))+'<br>'+esc(two(L.ttb,'Table'))+' '+esc(String(o.tb).slice(1)):esc('🎉 '+two(L.ready2,'Your order is ready!'))+'<br>'+esc(W.token||'Token')+' #'+esc(o.k)+'<br><small>'+esc(two(L.collect,'Please collect at the counter'))+'</small>'):'';
+ $('dits').innerHTML=o.its.map(x=>esc(x[0])+(x[1]===''?'':' × '+x[1])+' = ₹'+x[2]).join('<br>')+'<br><b>'+esc(two(W.total,'Total'))+': ₹'+o.tot+'</b> · '+esc(o.pl);if(!stay)window.scrollTo(0,0);}
+function payBox(o){const b=$('oq'),a=document.createElement('a'),am=String(o.pa||o.tot);b.innerHTML='';a.className='bt dqpay';a.href=o.q;a.textContent='💳 ₹'+am+' — '+two(L.dqpb,'Pay with PhonePe / GPay / Paytm');if(IOSD){const x=document.createElement('div');x.id='dqapps';x.innerHTML=appBtns(o.q);b.appendChild(x);}else b.appendChild(a);
+ const q=document.createElement('div');q.innerHTML=QR.svg(o.q,220);b.appendChild(q);const s=document.createElement('div');s.className='dqx';s.textContent=two(L.dqq,'Or scan this QR from another phone')+(o.px?' · ⏱ '+new Date(o.px).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'');b.appendChild(s);}
+// v5.6.2 🔒 ఒక టేబుల్ = ఒకే ఫోన్: మొదట ఆర్డర్ చేసిన ఫోన్‌కే ఆ టేబుల్ (బిల్ సెటిల్ అయ్యే వరకు / 3 గంటలు / కౌంటర్ ఫ్రీ చేసే వరకు)
+const DV=(()=>{try{let d=localStorage.getItem('pr_dv');if(!d||!/^[a-z0-9]{8,20}$/.test(d)){d=Math.random().toString(36).slice(2,14);localStorage.setItem('pr_dv',d);}return d;}catch(e){return Math.random().toString(36).slice(2,14);}})();
+const TLK=t=>/^T[A-Za-z0-9]{1,5}$/.test(t||'');let TLX=0;
+function tlShow(on){TLX=on?1:0;document.body.classList.toggle('tlocked',!!on);let b=$('tlk');if(on&&!b){b=document.createElement('div');b.id='tlk';b.className='nt tlk';const v=$('vm');v.insertBefore(b,v.firstChild);}
+ if(b){b.style.display=on?'':'none';if(on)b.textContent='🔒 '+two(L.tlk,'This table is already being ordered from another phone. Ask that person to add your items, or ask the counter to free the table.').replace('{0}',PL||T);}}
+async function tlCheck(){if(!LVC||!TLK(T)){tlShow(0);return;}try{const j=await rq('tl/'+T);tlShow(!!(j&&j.d&&j.d!==DV&&Date.now()-(+j.t||0)<3*36e5));}catch(e){}}window.tlCheck=tlCheck;
+async function tlTake(){if(!LVC||!TLK(T))return true;try{await rq('tl/'+T,'PUT',{d:DV,t:{'.sv':'timestamp'}});tlShow(0);return true;}catch(e){if(/HTTP 40[13]/.test(String(e&&e.message))){tlShow(1);return false;}return true;}}
+async function send(pm){if(busy)return;if(TLX){tlShow(1);return;}paintAv();const t=upd();if(!t)return;snd();const k=String(Math.floor(Date.now()/1000)%100).padStart(2,'0');const ks=Object.keys(cart).filter(n=>cart[n]>0);
+ const code='PRO1|'+T+'|'+ks.map(n=>OP[n].oa?OP[n].k+'*'+Math.round(cart[n]*OP[n].p*100)/100:OP[n].k+'.'+cart[n]).join(',')+'|'+k;
+ const o={t:Date.now(),T,pl:PL,k,code,tot:t,pm,its:ks.map(n=>[OP[n].n+(OP[n].l?' · '+OP[n].l:''),OP[n].oa?'':cart[n],Math.round(cart[n]*OP[n].p*100)/100])};
+ if(LVC){busy=1;$('ok').disabled=$('oc').disabled=true;if(!(await tlTake())){busy=0;$('ok').disabled=$('oc').disabled=false;return;}o.id=Math.random().toString(36).slice(2,12);
+  try{await rq('in/'+o.id,'PUT',{t:{'.sv':'timestamp'},tb:T,pm,ls:ks.map(n=>[decodeURIComponent(OP[n].k),cart[n]]),tot:t});o.s='wait';o.k='⏳';}catch(e){o.s='off';}
+  busy=0;$('ok').disabled=$('oc').disabled=false;}
+ const a=load();a.push(o);save(a);Object.keys(cart).forEach(n=>delete cart[n]);upd();$('sheet').style.display='none';showDone(o);paintTabs();watch();}
+$('ok').onclick=()=>send('upi');$('sok').onclick=()=>{$('sheet').style.display='none';send('upi');};$('oc').onclick=()=>send('cash');$('dqb').onclick=()=>send('dq');
+// లైవ్: కౌంటర్ నుంచి స్టేటస్ (టోకెన్ / రెడీ) — EventSource + 8 సె. బ్యాకప్ పోలింగ్
+const ES={},act=()=>load().filter(o=>o.id&&(o.s==='wait'||o.s==='pay'||o.s==='paid'||o.s==='tab'||(o.s==='ready'&&Date.now()-o.t<3*36e5)));
+function stApply(id,d){if(!d||typeof d!=='object'||!d.s)return;const a=load(),o=a.find(x=>x.id===id);if(!o)return;const was=o.s;o.s=d.s;if(d.tok)o.k=String(d.tok);if(d.tb)o.tb=String(d.tb);if(d.s==='pay'){o.q=String(d.q||'');o.pa=d.a;o.px=d.x;}if(d.pf)o.pf=1;else if(d.s!=='wait')delete o.pf;const call=d.c&&d.c!==o.c&&Math.abs(Date.now()-d.c)<3e5;if(d.c)o.c=d.c;save(a);
+ if(o.s==='ready'&&(o.s!==was||call))alarm(o);else if(o.s!==was&&(o.s==='paid'||o.s==='tab'||o.s==='rej'||o.s==='pay'))ding();if(CUR===id&&$('done').style.display==='block')showDone(o,1);paintTabs();if($('vo').style.display==='block')view('o');if(o.s!=='wait'&&o.s!=='pay'&&o.s!=='paid'&&o.s!=='tab'&&o.s!=='ready')watch();}
+async function poll1(id){try{stApply(id,await rq('st/'+id));}catch(e){}}
+function watch(){if(!LVC)return;const ids=act().map(o=>o.id);Object.keys(ES).forEach(id=>{if(!ids.includes(id)){try{ES[id].close();}catch(e){}delete ES[id];}});if(typeof EventSource==='undefined')return;
+ ids.forEach(id=>{if(ES[id]&&ES[id].readyState!==2)return;try{const es=new EventSource(fbU(LVC.rb,LVC.p+'/st/'+id));ES[id]=es;es.addEventListener('put',e=>{try{const j=JSON.parse(e.data);if(j.path==='/')stApply(id,j.data);else poll1(id);}catch(x){}});es.addEventListener('patch',()=>poll1(id));}catch(e){}});}
+setInterval(()=>{if(!LVC||document.hidden)return;act().forEach(o=>{if(!ES[o.id]||ES[o.id].readyState!==1)poll1(o.id);});watch();},8000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LVC){act().forEach(o=>poll1(o.id));watch();}});
+$('more').onclick=()=>view('m');
+function paintTabs(){const n=load().length;$('to').textContent='🧾 My orders'+(n?' ('+n+')':'');}
+function view(v){$('done').style.display='none';$('vm').style.display=v==='m'?'block':'none';$('vo').style.display=v==='o'?'block':'none';$('tm').classList.toggle('on',v==='m');$('to').classList.toggle('on',v==='o');
+ if(v==='o'){const a=load().reverse(),here=a.filter(o=>o.T===T&&o.s!=='done'&&o.s!=='rej'),sum=Math.round(here.reduce((x,o)=>x+o.tot,0)*100)/100,nd=a.filter(o=>o.T===T&&o.s==='done').length;
+  $('vo').innerHTML=(here.length?'<div class="sum">'+esc(PL)+' · '+esc(two(L.open,'Open bill'))+': ₹'+sum+' ('+here.length+')</div>':'')+(nd?'<div class="sum" style="opacity:.75">✅ '+esc(two(L.settled,'Settled'))+': '+nd+'</div>':'')+(a.map((o,i)=>'<div class="oc"><div class="hd"><span>'+new Date(o.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+esc(o.pl)+'</span><span class="tk">#'+esc(o.k)+'</span></div><div>'+o.its.map(x=>esc(x[0])+(x[1]===''?' ₹'+x[2]:' × '+x[1])).join(', ')+'</div><div><b>₹'+o.tot+'</b></div>'+(o.id?'<span class="ls '+esc(o.s)+'">'+esc(stTxt(o))+'</span>':'')+'<button class="bt b" data-o="'+i+'">'+(o.id&&o.s!=='off'?'🔎 '+esc(two(L.status,'Status')):'🔳 '+esc(two(W.showqr,'Show QR')))+'</button></div>').join('')||'<p>—</p>');
+  $('vo').onclick=e=>{const b=e.target.closest('[data-o]');if(b)showDone(a[+b.dataset.o]);};}}
+$('tm').onclick=()=>view('m');$('to').onclick=()=>view('o');
+try{const c=JSON.parse(sessionStorage.getItem('prc'+SID)||'null');sessionStorage.removeItem('prc'+SID);if(c)Object.keys(c).forEach(n=>{if(OP[n]&&c[n]>0){cart[n]=c[n];}});}catch(e){}
+upd();paintTabs();watch();if(T)setT(T);else{$('h').textContent='🍺 '+SHOP;pickT();}document.title=SHOP;window.OP=OP;window.load=load;paintAv();}
+// v5.0: ఒకే కామన్ మెనూ పేజీ — ?s=<షాప్ ID> తో ఆ షాప్ మెనూ డేటాబేస్ నుంచి (ఫోన్‌లో కాష్ కూడా)
+function fbU(db,p,q){const b=new URL(db),u=new URL(b.origin+b.pathname.replace(/\/+$/,'')+'/'+p+'.json');b.searchParams.forEach((v,k)=>u.searchParams.set(k,v));if(q)for(const k in q)u.searchParams.set(k,q[k]);return u.toString();}
+function note(t){const d=document.createElement('div');d.className='nt';d.textContent=t;const v=$('vm');v.insertBefore(d,v.firstChild);}
+// v5.6: అందుబాటు (స్టాక్ అయిపోయిందా) లైవ్ — కానీ కస్టమర్ నిజంగా చూస్తున్నప్పుడే: 4 ని. ఏమీ ముట్టుకోకపోతే / స్క్రీన్ దాచితే కనెక్షన్ మూసేస్తాం,
+// ముట్టుకోగానే మళ్లీ. లక్షల ఫోన్లు రోజంతా కనెక్షన్లు పట్టుకోవు (Firebase పరిమితి ~2 లక్షలు / డేటాబేస్)
+function avLive(P){let es=null,idle=0;const stop=()=>{clearTimeout(idle);if(es){try{es.close();}catch(e){}es=null;}},arm=()=>{clearTimeout(idle);idle=setTimeout(stop,4*60000);};
+ const ap=(e,mg)=>{let j;try{j=JSON.parse(e.data);}catch(x){return;}if(!j||typeof j.path!=='string')return;const ps=j.path.split('/').filter(Boolean);
+  if(!ps.length)AV=mg?Object.assign({},AV,j.data||{}):(j.data&&typeof j.data==='object'?j.data:{});else if(j.data==null)delete AV[ps[0]];else AV[ps[0]]=j.data;if(ONAV)ONAV();};
+ const start=()=>{if(es||document.hidden||typeof EventSource==='undefined')return;try{es=new EventSource(fbU(P,'pr/s/'+SID+'/av'));}catch(e){es=null;return;}const me=es;
+  es.addEventListener('put',e=>ap(e,0));es.addEventListener('patch',e=>ap(e,1));es.onerror=()=>{if(me.readyState===2&&es===me){es=null;setTimeout(start,15000+Math.random()*15000);}};arm();};
+ ['pointerdown','scroll','keydown'].forEach(v=>addEventListener(v,()=>{if(es)arm();else start();},{passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});start();}
+async function boot(){
+ if(IT){IT.forEach(i=>{if(i.a!=null)AV[i.id]=i.a;});main();return;}
+ const msg=t=>{$('h').textContent='🍺 Menu';$('list').innerHTML='';$('hi').textContent=t;$('bar').style.display='none';};
+ msg('⏳ Loading menu…');
+ let P=PF0||{};try{const r=await fetch('platform.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.db)P=Object.assign({},P,j);}}catch(e){}
+ if(!P.db){msg(SID?'⚠️ Menu service is not set up yet — please ask at the counter.':'⚠️ This QR code is incomplete — please ask at the counter.');return;}
+ if(!SID){   // v5.3.1: షాప్ ID లేని QR → డైరెక్టరీ నుంచి షాప్ వెతుకు (ఒక్కటే ఉంటే నేరుగా తెరువు, ఎక్కువ ఉంటే ఎంచుకో)
+  let dd=null;try{const r=await fetch(fbU(P.db,'pr/dir',{shallow:'true'}),{cache:'no-store'});if(r.ok){const st=await r.json();dd={};if(st&&typeof st==='object')for(const k of Object.keys(st).slice(0,6)){const r2=await fetch(fbU(P.db,'pr/dir/'+k,{orderBy:'"$key"',limitToFirst:'60'}),{cache:'no-store'});if(r2.ok)dd[k]=await r2.json();}}}catch(e){}
+  const L=[];if(dd&&typeof dd==='object')for(const st in dd){const g=dd[st];if(g&&typeof g==='object')for(const id in g)if(/^[A-Z]{2,3}-[A-Z0-9]{4,10}$/.test(id))L.push([id,String((g[id]||{}).n||id),String((g[id]||{}).c||'')]);}
+  const go=id=>{const u=new URL(location.href);u.searchParams.set('s',id);location.replace(u.toString());};
+  if(L.length===1){go(L[0][0]);return;}
+  if(!L.length){msg(dd===null?'⚠️ Menu not available right now — check your internet, or ask at the counter.':'⚠️ This shop is not open for online orders yet — please ask at the counter. (షాప్ యజమాని: యాప్‌లో వ్యాపారం → 🏪 ఆన్‌లైన్ షాప్ లో రిజిస్టర్ చేయండి)');return;}
+  msg('🏪 Choose your shop / మీ షాప్ ఎంచుకోండి');L.sort((a,b)=>a[1].localeCompare(b[1]));
+  L.forEach(([id,n,c])=>{const b=document.createElement('button');b.type='button';b.className='shp';b.style.cssText='display:block;width:100%;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #e3c9a6;background:#fff;text-align:left;font-size:16px';const t=document.createElement('b');t.textContent=n;const sm=document.createElement('small');sm.style.cssText='display:block;color:#8a6a4a;margin-top:2px';sm.textContent=(c?c+' · ':'')+id;b.append(t,sm);b.onclick=()=>go(id);$('list').appendChild(b);});
+  return;
+ }
+ // v5.3.3: నెట్ స్లో అయితే వేచి ఉండకుండా — టైమ్‌అవుట్ తర్వాత ఫోన్‌లో సేవ్ అయిన మెనూ కాపీ వాడు
+ const tf=(u,ms)=>{const c=typeof AbortController==='function'?new AbortController():null,h=setTimeout(()=>{try{c&&c.abort();}catch(e){}},ms);return fetch(u,c?{cache:'no-store',signal:c.signal}:{cache:'no-store'}).finally(()=>clearTimeout(h));};
+ // v5.6: 1 లక్ష షాపులు — షాప్ డేటా వేరే డేటాబేస్ (షార్డ్) లో ఉండొచ్చు: ?d=N లేదా pr/shops/<ID>/d
+ let DB0=P.db;const SH=Array.isArray(P.dbs)?P.dbs:[];if(SH.length){const dr=(new URLSearchParams(location.search).get('d')||'').replace(/\D/g,'');let dn=dr?Number(dr):-1;if(dn<0){try{const r=await tf(fbU(P.db,'pr/shops/'+SID+'/d'),5000);if(r.ok)dn=Number(await r.json())||0;}catch(e){dn=0;}}if(dn>0&&SH[dn-1])DB0=SH[dn-1];}
+ const CK='pr_m_'+SID;let d=null,old=null;try{old=JSON.parse(localStorage.getItem(CK)||'null');}catch(e){}
+ if(old&&old.v&&old.t){try{const r=await tf(fbU(DB0,'pr/s/'+SID+'/menu/t'),2500);if(!r.ok||(await r.json())===old.t)d=old;}catch(e){d=old;}}      // మెనూ మారకపోతే పూర్తి డౌన్‌లోడ్ వద్దు; నెట్ నెమ్మదిగా ఉంటే వెంటనే సేవ్ చేసిన మెనూ
+ if(!d)try{const r=await tf(fbU(DB0,'pr/s/'+SID+'/menu'),old&&old.v?5000:15000);if(r.ok)d=await r.json();}catch(e){}
+ if(d&&d.v){try{localStorage.setItem(CK,JSON.stringify(d));}catch(e){}}else d=old&&old.v?old:null;
+ if(!d){msg('⚠️ Menu not available right now — check your internet, or ask at the counter.');return;}
+ try{const r=await tf(fbU(DB0,'pr/s/'+SID+'/av'),3500);if(r.ok)AV=(await r.json())||{};}catch(e){}
+ IT=Array.isArray(d.items)?d.items:Object.values(d.items||{});IT.forEach(i=>{if(i.z&&!Array.isArray(i.z))i.z=Object.values(i.z);});UPI=d.upi||'';SHOP=d.shop||'Menu';W=d.W||{};W.lv={rb:DB0,p:'pr/s/'+SID};
+ $('bar').style.display='';main();avLive(DB0);setTimeout(()=>{if(window.tlCheck)window.tlCheck();},50);
+ try{const r=await tf(fbU(DB0,'pr/s/'+SID+'/on'),6000),o=r.ok?await r.json():null;if(!o||!o.t||Date.now()-o.t>12*60000){OFFL=1;note('⚠️ '+two((W.lt||{}).off,'The counter is offline right now — after ordering, show your order QR at the counter.'));}}catch(e){}
+}
+boot();
+</script></body></html>

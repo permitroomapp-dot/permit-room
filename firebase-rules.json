@@ -1,0 +1,219 @@
+{
+  "rules": {
+    ".read": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))",
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "pr": {
+      "shops": {
+        "$sid": {
+          ".read": true,
+          ".write": "(auth != null && ((!data.exists() && newData.child('owner').val() === auth.uid) || (data.child('owner').val() === auth.uid && (!newData.exists() || newData.child('owner').val() === auth.uid)))) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+          ".validate": "newData.hasChildren(['owner', 'n', 'st']) && newData.child('owner').isString() && newData.child('n').isString() && newData.child('n').val().length <= 60 && newData.child('st').isString() && newData.child('st').val().length <= 3 && (!newData.child('dt').exists() || (newData.child('dt').isString() && newData.child('dt').val().length <= 40)) && (!newData.child('d').exists() || (newData.child('d').isNumber() && newData.child('d').val() >= 0 && newData.child('d').val() <= 64))"
+        }
+      },
+      "owners": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && root.child('pr/shops/' + newData.val() + '/owner').val() === auth.uid"
+        }
+      },
+      "dir": {
+        ".read": true,
+        "$st": {
+          "$sid": {
+            ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))"
+          }
+        }
+      },
+      "req": {
+        ".read": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))",
+        "$rid": {
+          ".write": "(auth != null && !data.exists() && newData.exists() && root.child('pr/shops/' + newData.child('sid').val() + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+          ".validate": "newData.hasChildren(['sid', 'sl', 'a', 't']) && newData.child('sid').isString() && newData.child('sl').isString() && newData.child('sl').val().length <= 4 && newData.child('a').isNumber() && (!newData.child('ref').exists() || (newData.child('ref').isString() && newData.child('ref').val().length <= 24))"
+        }
+      },
+      "tk": {
+        "$tid": {
+          ".read": true,
+          ".write": "(auth != null && !data.exists() && newData.exists() && newData.child('u').val() === auth.uid) || (data.exists() && !newData.exists())",
+          ".validate": "newData.hasChildren(['d', 'x', 'u']) && newData.child('d').isString() && newData.child('d').val().length <= 6000 && newData.child('x').isNumber() && newData.child('x').val() <= now + 300000 && newData.child('u').isString()"
+        }
+      },
+      "pay": {
+        ".read": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))",
+        "$moid": {
+          ".write": "((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))) && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['sid', 'sl', 'a'])"
+        }
+      },
+      "s": {
+        "$sid": {
+          "menu": {
+            ".read": true,
+            ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))"
+          },
+          "av": {
+            ".read": true,
+            ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash' || root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'stock'))) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))"
+          },
+          "sy": {
+            ".read": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now)) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+            ".write": "auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid",
+            "m": {
+              "$mid": {
+                ".write": "(!data.exists() && newData.exists() && ((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash'))) || (!data.exists() && newData.exists() && newData.child('d').val() > 0 && ((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'stock')))",
+                ".validate": "newData.hasChildren(['i', 'd']) && newData.child('i').isString() && newData.child('d').isNumber()"
+              }
+            },
+            "rs": {
+              "$dv": {
+                ".write": "((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash' || root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'wait'))"
+              }
+            },
+            "nq": {
+              ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash' || root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'stock' || root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'wait')))",
+              ".validate": "newData.isNumber()"
+            },
+            "pm": {
+              "$pid": {
+                ".write": "(!data.exists() && newData.exists() && ((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash'))) || (auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid)",
+                ".validate": "newData.hasChildren(['t', 'a', 'm']) && newData.child('a').isNumber() && newData.child('a').val() > 0 && newData.child('m').isString() && newData.child('m').val().length <= 6"
+              }
+            }
+          },
+          "seal": {
+            ".read": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+            "$d": {
+              "$dv": {
+                ".write": "!data.exists() && newData.exists() && ((auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash'))))",
+                ".validate": "newData.hasChildren(['h', 'n', 'net', 't']) && newData.child('h').isString() && newData.child('h').val().length <= 80 && newData.child('n').isNumber() && newData.child('net').isNumber()"
+              }
+            }
+          },
+          "on": {
+            ".read": true,
+            ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash'))) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))"
+          },
+          "in": {
+            ".read": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash'))) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+            "$oid": {
+              ".write": "(!data.exists() && newData.exists() && root.child('pr/shops/' + $sid).exists() && !root.child('admin/suspended/' + $sid).exists()) || (auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash'))) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+              ".validate": "newData.hasChildren(['t', 'tb', 'ls']) && newData.child('t').isNumber() && newData.child('tb').isString() && newData.child('tb').val().length <= 12"
+            }
+          },
+          "st": {
+            "$oid": {
+              ".read": true,
+              ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash'))) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))"
+            }
+          },
+          "tl": {
+            ".read": true,
+            "$tb": {
+              ".write": "(newData.exists() && root.child('pr/shops/' + $sid).exists() && (!data.exists() || data.child('d').val() === newData.child('d').val() || data.child('t').val() < now - 10800000)) || (auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash'))) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+              ".validate": "newData.hasChildren(['d', 't']) && newData.child('d').isString() && newData.child('d').val().length <= 24 && newData.child('t').isNumber() && $tb.length <= 8"
+            }
+          },
+          "na": {
+            ".read": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+            "$id": {
+              ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))) || (!data.exists() && newData.exists() && ((auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').exists() && root.child('pr/s/' + $sid + '/slots/' + root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() + '/till').val() > now) && (root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'cash' || root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'stock' || root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/r').val() === 'wait')))",
+              ".validate": "newData.hasChildren(['n', 'p', 't']) && newData.child('n').isString() && newData.child('n').val().length <= 60 && newData.child('p').isNumber() && (!newData.child('ph').exists() || (newData.child('ph').isString() && newData.child('ph').val().length <= 60000)) && (!newData.child('nt').exists() || (newData.child('nt').isString() && newData.child('nt').val().length <= 120))"
+            }
+          },
+          "staff": {
+            ".read": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid",
+              ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))) || (auth != null && auth.uid === $uid && ((!data.exists() && newData.exists() && root.child('pr/s/' + $sid + '/inv/' + newData.child('c').val() + '/x').val() > now && root.child('pr/s/' + $sid + '/inv/' + newData.child('c').val() + '/r').val() === newData.child('r').val() && root.child('pr/s/' + $sid + '/inv/' + newData.child('c').val() + '/sl').val() === newData.child('sl').val() && root.child('pr/s/' + $sid + '/inv/' + newData.child('c').val() + '/n').val() === newData.child('n').val()) || !newData.exists()))",
+              ".validate": "newData.hasChildren(['r', 'n', 'sl']) && (newData.child('r').val() === 'cash' || newData.child('r').val() === 'stock' || newData.child('r').val() === 'wait') && newData.child('n').isString() && newData.child('n').val().length <= 30 && newData.child('sl').isString() && newData.child('sl').val().length <= 4"
+            }
+          },
+          "inv": {
+            ".read": "auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid",
+            "$code": {
+              ".read": true,
+              ".write": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (auth != null && !newData.exists() && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/c').val() === $code)",
+              ".validate": "newData.hasChildren(['r', 'n', 'sl', 'x']) && newData.child('x').isNumber() && newData.child('x').val() <= now + 3600000 && newData.child('sl').isString()"
+            }
+          },
+          "slots": {
+            ".read": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || ((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
+            "$n": {
+              ".read": "auth != null && root.child('pr/s/' + $sid + '/staff/' + auth.uid + '/sl').val() === $n",
+              ".write": "((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))) || ($n === 'T' && !data.exists() && auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid && newData.child('tr').val() === true && newData.child('till').isNumber() && newData.child('till').val() <= now + 31 * 86400000)",
+              ".validate": "newData.hasChildren(['till']) && newData.child('till').isNumber()"
+            }
+          }
+        }
+      }
+    },
+    "admin": {
+      "appRegistry": {
+        ".read": true,
+        "$appId": {
+          ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))"
+        }
+      },
+      "remoteConfig": {
+        ".read": true,
+        "$appId": {
+          ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))"
+        }
+      },
+      "geoRegistry": {
+        ".read": true,
+        ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))"
+      },
+      "adCampaigns": {
+        ".read": true,
+        "$adId": {
+          ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))"
+        }
+      },
+      "broadcast": {
+        ".read": true,
+        ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))"
+      },
+      "dry": {
+        ".read": true,
+        ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))",
+        "$st": {
+          "$d": {
+            ".validate": "newData.isString() && newData.val().length <= 60 && $d.matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+          }
+        }
+      },
+      "suspended": {
+        "$sid": {
+          ".read": true,
+          ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))",
+          ".validate": "newData.hasChildren(['at', 'by']) && newData.child('at').isNumber() && newData.child('by').val() === auth.uid && (!newData.child('reason').exists() || (newData.child('reason').isString() && newData.child('reason').val().length <= 200))"
+        }
+      },
+      "systemConfig": {
+        ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))"
+      },
+      "surveys": {
+        ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))"
+      },
+      "notifications": {
+        ".write": "(auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))"
+      },
+      "marketHeatmap": {
+        ".write": false
+      },
+      "auditLog": {
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && (auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))",
+          ".validate": "newData.hasChildren(['time', 'cat', 'action', 'by']) && newData.child('by').val() === auth.uid && newData.child('time').isNumber() && newData.child('time').val() <= now + 60000 && newData.child('action').isString() && newData.child('action').val().length <= 80"
+        }
+      }
+    }
+  }
+}
