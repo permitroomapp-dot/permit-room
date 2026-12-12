@@ -1,0 +1,18 @@
+{
+  "db": "https://permit-room-pos-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "apiKey": "AIzaSyAmHdSW9nzhZjW5RplIW_o9xjyjcCl4yRA",
+  "site": "",
+  "_help": "Platform admin, one time: Firebase console -> Project settings -> General -> Web API key -> paste it into apiKey above. Shop owners never edit this file.",
+  "admUpi": "",
+  "admPh": "",
+  "payApi": "",
+  "dbs": [],
+  "_help_v56": "v5.6: payApi = Pay Worker URL (worker/README_TELUGU.txt). dbs = extra Firebase databases for 1 lakh shops (worker/SCALE_PLAN_TELUGU.txt); add \"dbNew\": 1 to put new shops there. Keep your own admUpi / admPh values.",
+  "gcid": "",
+  "trialDays": 7,
+  "_help_v561": "v5.6.1: gcid = Google OAuth Web Client ID (…apps.googleusercontent.com) for Google Drive backup. trialDays = free trial days for the first staff phone (0 = no trial, max 30).",
+  "otp": true,
+  "authDomain": "",
+  "_help_v564": "v5.6.4: otp=true turns on phone-number OTP at registration (needs Firebase Authentication > Phone enabled, github.io added to Authorized domains, Blaze plan for real SMS). authDomain optional (default <project>.firebaseapp.com).",
+  "_help_v565": "v5.6.5: otp=true = password-less owner register/login with phone OTP (needs Firebase Authentication > Phone enabled; Blaze plan for real SMS). Set false to keep the old email+password screens."
+}

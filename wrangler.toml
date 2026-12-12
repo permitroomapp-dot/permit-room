@@ -1,0 +1,23 @@
+# Permit Room Pay Worker — Cloudflare (free plan: 1 లక్ష రిక్వెస్ట్‌లు/రోజు; ఎక్కువైతే Workers Paid $5/నెల)
+name = "permit-room-pay"
+main = "pay-worker.js"
+compatibility_date = "2025-09-01"
+
+[vars]
+PG_ENV = "PROD"          # PhonePe PG టెస్ట్ కోసం "UAT"
+SLOT_FEE = "49"
+SLOT_DAYS = "30"
+# ORIGINS = "https://your-app.pages.dev"     # ఐచ్ఛికం: మీ యాప్ సైట్ మాత్రమే అనుమతి
+# FB_SHARDS = '["https://permit-room-s1.asia-southeast1.firebasedatabase.app"]'   # 1 లక్ష షాపులకు (ఐచ్ఛికం)
+
+[[kv_namespaces]]
+binding = "PRK"
+id = "PUT_YOUR_KV_ID_HERE"   # npx wrangler kv namespace create PRK
+
+# Secrets (కోడ్‌లో / GitHub లో ఎప్పుడూ పెట్టవద్దు):
+#   npx wrangler secret put MASTER_KEY        (openssl rand -base64 32)
+#   npx wrangler secret put FB_DB             (https://<project>-default-rtdb.<region>.firebasedatabase.app)
+#   npx wrangler secret put FB_API_KEY
+#   npx wrangler secret put ROBOT_EMAIL / ROBOT_PASS      (Firebase లో ప్రత్యేక యూజర్ + admins/<uid> = true)
+#   npx wrangler secret put PG_CLIENT_ID / PG_CLIENT_SECRET / PG_CLIENT_VERSION   (PhonePe PG డాష్‌బోర్డ్)
+#   npx wrangler secret put PG_WH_USER / PG_WH_PASS      (PhonePe డాష్‌బోర్డ్ → Webhook → అదే username/password)
