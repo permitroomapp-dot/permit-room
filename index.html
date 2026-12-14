@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Permit Room">
-<meta name="app-version" content="6.0.0">
+<meta name="app-version" content="6.1.0">
 <title>Permit Room</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -20,7 +20,8 @@ try{if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacInt
 var f=T[t].charAt(0),m=document.querySelector('meta[name="theme-color"]');if(t!=='retro')d.setAttribute('data-pr-theme',t);if(f==='d')d.setAttribute('data-pr-dark','');if(f==='l')d.setAttribute('data-pr-light','');if(m)m.setAttribute('content',T[t].replace(/^[dl]/,''))})();</script>
 <script>/* v5.7.4: Chrome "Install app" ప్రాంప్ట్‌ను మొదటి క్షణం నుంచే పట్టుకో · లాగిన్ కాని ఫోన్‌లో బిల్లింగ్ స్క్రీన్ ఫ్లాష్ కాకుండా ముందు పేజీ రంగు */
 (function(){try{window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e})}catch(e){}
-try{if(localStorage.getItem('pr_in')!=='1'&&location.hash!=='#board')document.documentElement.classList.add('pre-gate')}catch(e){}})();</script>
+try{if(localStorage.getItem('pr_in')!=='1'&&location.hash!=='#board')document.documentElement.classList.add('pre-gate')}catch(e){}
+try{if(location.hash!=='#board')document.documentElement.classList.add('booting')}catch(e){}})();</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--p:#c2410c;--pd:#7c2d12;--pl:#fed7aa;--px:#fff7ed;--bg:#f5f5f4;--bd:#e7e5e4;--tx:#1c1917;--mu:#78716c;--ok:#15803d;--er:#dc2626}
@@ -1678,10 +1679,25 @@ body.is-staff #hm-so{display:none!important}
 #k-full{margin:6px 0 2px;min-height:48px;font-size:15px;font-weight:800}
 .rcn{margin:0 0 10px!important;font-size:12px!important}
 #abk-card .kv .row b{text-align:right;font-weight:700}
+/* ===== v6.1 ప్రొఫెషనల్ స్ప్లాష్ (రిఫ్రెష్ చేసినా యాప్ లాగే) · 0 టేబుల్స్ · లైవ్ బ్యాకప్ ===== */
+html,body{overscroll-behavior-y:none}
+html.booting #gx-pre{display:flex;position:fixed;inset:0;z-index:2147483000;background:linear-gradient(165deg,var(--gx1),var(--gx2));pointer-events:none;animation:gxpre .3s ease 9s forwards}
+#gx-pre{flex-direction:column;align-items:center!important;justify-content:flex-start!important;gap:16px;padding-top:calc(env(safe-area-inset-top) + 68px)}
+#gx-pre b{color:#fff;font-size:24px;font-weight:900;text-align:center;padding:0 24px;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+#gx-pre b:empty{display:none}
+#gx-pre em{display:block;width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+#gx-pre em span{display:block;width:40%;height:100%;border-radius:4px;background:#fff;animation:gxld 1s ease-in-out infinite}
+@keyframes gxld{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+html.booting.booted #gx-pre{opacity:0;transition:opacity .25s ease}
+body.no-tbl #qs-t{display:none!important}
+#t-bill .tcard.tc-hide{display:none!important}
+.cb-dp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.cb-dp input{margin:0}
 </style>
 </head>
 <body>
-<div id="gx-pre" aria-hidden="true"><i>🍺</i></div>
+<div id="gx-pre" aria-hidden="true"><i>🍺</i><b id="gx-pre-n"></b><em><span></span></em></div>
+<script>try{var gn=localStorage.getItem('pr_shopn');if(gn)document.getElementById('gx-pre-n').textContent=gn}catch(e){}</script>
 <script>/* 2046: లేఅవుట్ మొదటి పెయింట్‌కి ముందే (మొబైల్ / డెస్క్‌టాప్ డ్యూయల్-పేన్) */(function(){var b=document.body,m='auto';try{m=localStorage.getItem('permit_layout_mode')||'auto'}catch(e){}if(m==='desktop')b.classList.add('force-desktop');else if(m==='mobile')b.classList.add('force-mobile');b.classList.add(m==='desktop'||(m!=='mobile'&&innerWidth>=768)?'lay-d':'lay-m')})();</script>
 <nav class="desktop-sidebar" id="desktop-sidebar" aria-label="Menu">
   <div class="sb-logo" aria-hidden="true">🍺<i>2046</i></div>
@@ -1960,7 +1976,7 @@ body.is-staff #hm-so{display:none!important}
     <div class="card">
       <h2 data-i18n="set_bill">🧾 బిల్లింగ్ & టోకెన్</h2>
       <div class="g3">
-        <div><label for="c-tables" data-i18n="n_tables">టేబుల్స్ సంఖ్య</label><input id="c-tables" type="number" inputmode="numeric" min="1" max="40" data-cfg="tables"></div>
+        <div><label for="c-tables" data-i18n="n_tables">టేబుల్స్ సంఖ్య</label><input id="c-tables" type="number" inputmode="numeric" min="0" max="40" data-cfg="tables" placeholder="0"></div>
         <div><label for="c-lowd" data-i18n="low_def">⚠️ తక్కువ స్టాక్ (≤)</label><input id="c-lowd" type="number" inputmode="numeric" min="0" max="999" placeholder="5" data-cfg="lowd"></div>
         <div><label for="c-pre" data-i18n="bill_pre">బిల్ ప్రిఫిక్స్</label><input id="c-pre" type="text" maxlength="8" data-cfg="pre"></div>
         <div><label for="c-seq" data-i18n="next_no">తదుపరి నంబర్</label><input id="c-seq" type="number" inputmode="numeric" min="1" data-cfg="seq"></div>
@@ -2054,7 +2070,7 @@ body.is-staff #hm-so{display:none!important}
       <h2 data-bzk="ab_h">🔄 ఆటో బ్యాకప్</h2>
       <p class="set-sub" data-bzk="ab_p"></p>
       <div class="kv" id="abk-st"></div>
-      <div class="acts"><button type="button" class="btn btn-p" id="abk-now" onclick="abkNow()" data-bzk="ab_now">☁️ ఇప్పుడే బ్యాకప్</button><button type="button" class="btn btn-sec" id="abk-rs" onclick="abkRsModal()" data-bzk="ab_rs">☁️ క్లౌడ్ నుంచి రీస్టోర్</button></div>
+      <div class="acts"><button type="button" class="btn btn-p" id="abk-now" onclick="abkNow()" data-bzk="ab_now">☁️ ఇప్పుడే బ్యాకప్</button><button type="button" class="btn btn-sec" id="abk-rs" onclick="cbRsModal()" data-bzk="ab_rs">☁️ క్లౌడ్ నుంచి రీస్టోర్</button></div>
     </div>
     <div class="card owner-only">
       <h2 data-i18n="cl_h">☁️ క్లౌడ్ బ్యాకప్ & రీస్టోర్</h2>
@@ -2079,7 +2095,7 @@ body.is-staff #hm-so{display:none!important}
       <button type="button" class="btn btn-danger full mt8" id="c-wipe" data-i18n="btn_wipe">🗑️ ఈ యాప్ డేటా మొత్తం తొలగించు</button>
       <div class="note left" data-i18n="iso_note"></div>
     </div>
-    <div class="note">Permit Room v6.0.0 · 2046 Edition · offline-first PWA</div>
+    <div class="note">Permit Room v6.1.0 · 2046 Edition · offline-first PWA</div>
   </section>
 </main>
 
@@ -2328,7 +2344,7 @@ $('blg').onclick=()=>W.L?pick('🌐 Language / भाषा / భాష',[['en',
 const plOf=t=>(t.charAt(0)==='P'?W.parcel+(t.length>1?' '+t.slice(1):''):W.table+' '+t.slice(1));let PL='';
 // v3.8: గోడ QR (టేబుల్ లేని లింక్) → ముందు టేబుల్ / పార్సిల్ ఎంచుకోవాలి
 function setT(t){T=t;PL=plOf(t);try{sessionStorage.setItem(TK,t)}catch(e){}setTimeout(()=>{try{tlCheck();}catch(e){}},0);$('h').innerHTML=esc('🍺 '+SHOP+' · '+PL)+(QT?'':' <button id="chg" style="margin-left:6px;border:1px solid #fff;background:none;color:#fff;border-radius:8px;padding:2px 8px">✎</button>');const c=$('chg');if(c)c.onclick=pickT;}
-function pickT(){$('vm').style.display=$('vo').style.display=$('done').style.display='none';$('tp').style.display='block';$('tp').innerHTML='<h2>📍 '+esc(two(W.table,'Table'))+'?</h2><div class="tg"><button data-t="P" class="pp">🛍️ '+esc(two(W.parcel,'Parcel'))+'</button>'+Array.from({length:W.nt||10},(_,i)=>'<button data-t="T'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>';}
+function pickT(){$('vm').style.display=$('vo').style.display=$('done').style.display='none';$('tp').style.display='block';$('tp').innerHTML='<h2>📍 '+esc(two(W.table,'Table'))+'?</h2><div class="tg"><button data-t="P" class="pp">🛍️ '+esc(two(W.parcel,'Parcel'))+'</button>'+Array.from({length:W.nt==null?10:W.nt},(_,i)=>'<button data-t="T'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>';}
 $('hi').textContent='👇 Tap + to add items';
 $('tp').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;setT(b.dataset.t);$('tp').style.display='none';view('m');};
 $('wt').textContent=two(W.total,'Total');$('qrb').textContent='📲 '+two((W.lt||{}).payqr,'Pay by UPI');$('pay').textContent='📲 '+two(W.payupi,'Pay with UPI');$('sl').textContent='📲 '+two(W.payupi,'Open UPI app');$('ok').textContent='✅ '+two(W.ipaid,'I have paid');$('wk').textContent=two(W.token,'TOKEN');if(W.lv){$('ok').textContent='📲 '+two((W.lt||{}).sendupi,'I paid by UPI — send order');$('oc').textContent='🏪 '+two((W.lt||{}).sendcash,'Pay at counter (cash / scan shop QR) — send order');}$('ws').textContent=two(W.showqr,'Show this QR at the counter');
@@ -2468,7 +2484,7 @@ function view(v){$('done').style.display='none';$('vm').style.display=v==='m'?'b
   $('vo').onclick=e=>{const b=e.target.closest('[data-o]');if(b)showDone(a[+b.dataset.o]);};}}
 $('tm').onclick=()=>view('m');$('to').onclick=()=>view('o');
 try{const c=JSON.parse(sessionStorage.getItem('prc'+SID)||'null');sessionStorage.removeItem('prc'+SID);if(c)Object.keys(c).forEach(n=>{if(OP[n]&&c[n]>0){cart[n]=c[n];}});}catch(e){}
-upd();paintTabs();watch();if(T)setT(T);else{$('h').textContent='🍺 '+SHOP;pickT();}document.title=SHOP;window.OP=OP;window.load=load;paintAv();}
+upd();paintTabs();watch();if(T)setT(T);else if(W.nt===0){$('h').textContent='🍺 '+SHOP;setT('P');view('m');}else{$('h').textContent='🍺 '+SHOP;pickT();}document.title=SHOP;window.OP=OP;window.load=load;paintAv();}
 // v5.0: ఒకే కామన్ మెనూ పేజీ — ?s=<షాప్ ID> తో ఆ షాప్ మెనూ డేటాబేస్ నుంచి (ఫోన్‌లో కాష్ కూడా)
 function fbU(db,p,q){const b=new URL(db),u=new URL(b.origin+b.pathname.replace(/\/+$/,'')+'/'+p+'.json');b.searchParams.forEach((v,k)=>u.searchParams.set(k,v));if(q)for(const k in q)u.searchParams.set(k,q[k]);return u.toString();}
 function note(t){const d=document.createElement('div');d.className='nt';d.textContent=t;const v=$('vm');v.insertBefore(d,v.firstChild);}
@@ -2516,7 +2532,7 @@ __ES__</body></html></script>
 <script>
 'use strict';
 
-const APP = { ns: 'PERMIT_ROOM_PRO_V1', lsp: 'PERMIT_ROOM_PRO_V1_', legacy: ['stock', 'orders'], file: 'permit_room', ver: '6.0.0', schema: 2 };
+const APP = { ns: 'PERMIT_ROOM_PRO_V1', lsp: 'PERMIT_ROOM_PRO_V1_', legacy: ['stock', 'orders'], file: 'permit_room', ver: '6.1.0', schema: 2 };
 const BOOT_T = Date.now();
 
 // ---------------------------------------------------------------- లోపాల నమోదు — ఏ లోపం వచ్చినా యాప్ ఆగదు, పని కొనసాగుతుంది
@@ -4285,7 +4301,7 @@ function assignCodes() {      // ఒకసారి + కొత్త ఐటమ�
   arr.forEach(it => { if (!it.cd) { it.cd = cdNext(it.c, arr, it); ch = true; } });
   if (ch) saveItems(arr);
 }
-const nTables = () => Math.min(40, Math.max(1, Math.floor(num(cfg().tables)) || 10));
+const nTables = () => { const v = cfg().tables; return v === '' || v == null ? 10 : Math.min(40, Math.max(0, Math.floor(num(v)))); };      // v6.1: 0 = టేబుల్స్ లేవు
 const getTab = tid => DB.get('tab:' + tid) || null;
 const putTab = t => DB.put('tab:' + t.tid, t);
 const liveTabs = () => DB.list('tab:').filter(t => t && ((t.lines || []).length || (t.pp || []).length));
@@ -4474,6 +4490,9 @@ function paintBSum() {
 function paintTables() {
   const live = {};
   liveTabs().forEach(t => { live[t.tid] = t; });
+  const nt0 = typeof noTbl === 'function' && noTbl();      // v6.1: 0 టేబుల్స్ → టేబుల్స్ కనిపించవు
+  document.body.classList.toggle('no-tbl', nt0);
+  if (nt0 && !isParcel(UI.tid) && !live[UI.tid]) { UI.tid = 'P'; try { DB.put('ui', { tid: 'P' }); } catch (e) {} }
   const ord = tids().filter(isParcel).concat(tids().filter(x => !isParcel(x)));      // v5.4.1: పార్సెల్ ముందు, తర్వాత టేబుల్ నంబర్లు
   const html = ord.map(tid => {
     const t = live[tid], busyT = !!t, p = isParcel(tid), c = t ? calc(t) : null;
@@ -4486,6 +4505,7 @@ function paintTables() {
   });
   const np = ord.filter(isParcel).length, addB = `<button type="button" class="tb add" data-act="newp" aria-label="${esc(tt('new_parcel'))}">➕<small>🛍️</small></button>`;
   $('tbls').innerHTML = html.slice(0, np).join('') + addB + html.slice(np).join('');
+  { const tc = $('tbls').closest('.tcard'); if (tc) tc.classList.toggle('tc-hide', nt0 && ord.length <= 1); }
   $('b-no').textContent = tt('bill_next', peekBillNo());
 }
 // v5.7.2: వర్గాలు = చిన్న ఫోటో టైల్స్ గ్రిడ్ (పక్కకు స్క్రోల్ లేదు) — నొక్కితే ఆ వర్గం ఐటమ్స్ మాత్రమే
@@ -4637,6 +4657,7 @@ function paintBanners() {
   if (PWA.upd) out.push(B('ok', '🔄 ' + esc(tt('bn_update')), [['upd', tt('bn_update_btn')]]));
   if (typeof sndNeedTap === 'function' && sndNeedTap()) out.push(B('warn snd', '🔊 ' + esc(tt('bn_snd')), [['snd', tt('bn_snd_btn')]]));
   if (typeof lvPending === 'function') { const n = lvPending().length; if (n) out.push(B('ok lvb', esc(lvT('lv_banner', n)), [['lv', bz('lv_view')]])); }
+  if (typeof cbBanners === 'function') cbBanners(out, B);      // v6.1 ☁️
   if (typeof soDue === 'function') { try { soDue().forEach(x => out.push(B('ok sob', esc(pfT('so_banner', x.n)), [['so:' + x.id, bz('so_bn_btn')]]))); } catch (e) {} }      // v5.9 🛒
   if (clockBad()) out.push(B('err', '⏰ ' + esc(tt('bn_clock'))));
   if (typeof dryBanner === 'function') { const dr = guard('dry', dryBanner); if (dr) out.push(B('warn', esc(dr))); }      // v5.6 🚫 డ్రై డే
@@ -6863,7 +6884,7 @@ function renderSettings() {
 function saveCfgField(el) {
   const k = el.dataset.cfg; let v = el.type === 'checkbox' ? el.checked : el.value;
   if (isStaff() && !el.dataset.staff) { renderSettings(); return; }
-  if (k === 'tables') v = Math.min(40, Math.max(1, Math.floor(num(v)) || 10));
+  if (k === 'tables') v = String(v).trim() === '' ? 10 : Math.min(40, Math.max(0, Math.floor(num(v))));
   else if (k === 'seq') v = Math.max(1, Math.floor(num(v)) || 1);
   else if (k === 'pre') v = String(v).trim().slice(0, 8) || 'PR-';
   else if (k === 'dlim') v = Math.max(0, Math.min(100, num(v)));
@@ -8252,7 +8273,7 @@ function vCommand(t) {
   if (m) {
     const n = vNumWord(m[1]);
     if (n == null) return null;
-    const max = Math.max(1, num(cfg().tables) || 10);
+    const max = nTables();
     if (n < 1 || n > max) { toast(esc(vT('v_tbl_bad', n)), false, 2500); vTone('miss'); return true; }
     if (UI.tid !== 'T' + n) selectTable('T' + n);
     vTone('cmd');
@@ -11551,7 +11572,7 @@ function qbLastT() {
 }
 function qbSeg(w) {
   const p = isParcel(UI.tid);
-  if (w === 'p') { if (!p) { try { localStorage.setItem('pr_lt', UI.tid); } catch (e) {} newParcel(); } }
+  if (w === 'p') { if (!p) { try { localStorage.setItem('pr_lt', UI.tid); } catch (e) {} newParcel(); } else if (noTbl()) { const t = getTab(UI.tid); if (t && t.lines.length) newParcel(); } }
   else if (p) selectTable(qbLastT());
 }
 function qbCustToggle() { const f = $('qb-cuf'); if (!f) return; f.hidden = !f.hidden; paintOrder(); if (!f.hidden) { const i = $('o-nm'); if (i) setTimeout(() => i.focus(), 60); } }
@@ -11577,12 +11598,12 @@ function qbHaptic() { try { if (cfg().hap !== false && navigator.vibrate) naviga
 function hstPaint() {
   const b = $('hdr-st'); if (!b) return;
   const on = navigator.onLine !== false, sh = typeof pfShop === 'function' ? pfShop() : null, bad = typeof FA === 'object' && FA.bad;
-  b.dataset.st = !on ? 'off' : (sh && bad) ? 'warn' : 'ok';
+  b.dataset.st = !on ? 'off' : (sh && (bad || (typeof CB === 'object' && CB.err === 'rules'))) ? 'warn' : 'ok';
   b.title = bz(on ? 'hs_on' : 'hs_off').replace(/^\S+\s/, ''); b.setAttribute('aria-label', b.title);
 }
 function hstTap() {
   const on = navigator.onLine !== false, sh = typeof pfShop === 'function' ? pfShop() : null, bad = typeof FA === 'object' && FA.bad, k = PRN.kind();
-  const L = [bz(on ? 'hs_on' : 'hs_off'), sh ? pfT('hs_cloud', sh.id) + (bad ? ' · ' + bz('hs_relog') : ' ✓') : bz('hs_local'), k === 'none' ? bz('hs_nopr') : pfT('hs_pr', PRN.name || k)];
+  const L = [bz(on ? 'hs_on' : 'hs_off'), sh ? pfT('hs_cloud', sh.id) + (bad ? ' · ' + bz('hs_relog') : ' ✓') : bz('hs_local'), k === 'none' ? bz('hs_nopr') : pfT('hs_pr', PRN.name || k), pfT('hs_bk', typeof cbStTxt === 'function' ? cbStTxt() : '')];
   toast(L.map(esc).join('<br>'), on && !bad, 4500);
   hstPaint();
 }
@@ -12151,7 +12172,7 @@ async function abkCloud(force) {        // ☁️ క్లౌడ్ — మా�
     await abkReq('pr/s/' + sh.id + '/bk/d/' + day, 'PUT', { at: now, d: day, ver: APP.ver, z, n: json.length, b: body });
     await abkReq('pr/s/' + sh.id + '/bk/last', 'PUT', { at: now, d: day, n: json.length });
     abkSet({ ct: now, cd: day, cerr: 0, crule: 0, cn: body.length });
-    try { const ks = await abkReq('pr/s/' + sh.id + '/bk/d', 'GET', undefined, { shallow: 'true' }); const ds = Object.keys(ks || {}).sort(); while (ds.length > 10) await abkReq('pr/s/' + sh.id + '/bk/d/' + ds.shift(), 'DELETE'); } catch (e) {}
+    try { const ks = await abkReq('pr/s/' + sh.id + '/bk/d', 'GET', undefined, { shallow: 'true' }); const ds = Object.keys(ks || {}).sort(); while (ds.length > 30) await abkReq('pr/s/' + sh.id + '/bk/d/' + ds.shift(), 'DELETE'); } catch (e) {}
     return true;
   } catch (e) {
     ABK.dirty = true; try { localStorage.setItem('pr_abk_d', '1'); } catch (x) {}
@@ -12169,7 +12190,7 @@ function abkPaint() {
   const S = abkGet(), sh = pfShop(), when = t => (bizYmd(t) === bizYmd(Date.now()) ? hm(t) : dmyhm(t));
   const ph = DB.mode !== 'idb' ? '⚠️ ' + tt(DB.mode === 'ls' ? 'bn_ls' : 'bn_mem') : S.pt ? pfT('ab_ok', when(S.pt)) : bz('ab_never');
   const cl = !sh ? bz('ab_nolog') : S.crule && S.cerr > num(S.ct) ? bz('ab_rules') : S.ct ? pfT('ab_ok', when(S.ct)) + (S.cn ? ' · ' + pfT('ab_size', Math.max(1, Math.round(S.cn / 1024))) : '') + (S.cerr > num(S.ct) ? ' · ' + bz('ab_err') : '') : S.cerr ? bz('ab_err') : bz('ab_never');
-  el.innerHTML = `<div class="row"><span>${esc(bz('ab_ph'))}</span><b>${esc(ph)}</b></div><div class="row"><span>${esc(bz('ab_cl'))}</span><b>${esc(cl)}</b></div>`;
+  el.innerHTML = `<div class="row"><span>${esc(bz('cb_live'))}</span><b>${esc(cbStTxt())}</b></div><div class="row"><span>${esc(bz('ab_ph'))}</span><b>${esc(ph)}</b></div><div class="row"><span>${esc(bz('ab_cl'))}</span><b>${esc(cl)}</b></div>`;
   const nb = $('abk-now'), rb = $('abk-rs'); if (nb) nb.hidden = !sh; if (rb) rb.hidden = !sh;
 }
 async function abkNow() {
@@ -12244,6 +12265,197 @@ async function instCheck() {
   const sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
   el.textContent = bad.length ? pfT('ic_bad', bad.join(', ')) : sw ? bz('ic_ok') : bz('ic_sw'); el.hidden = false;
 }
+// ================= v6.1 ☁️ లైవ్ క్లౌడ్ బ్యాకప్ — ప్రతి బిల్ / మార్పు సెకన్లలో క్లౌడ్‌కి (pr/s/<షాప్>/bk/k) · Chrome క్లియర్ అయినా లాగిన్ అవ్వగానే అంతా తిరిగి =================
+Object.assign(BZ, {
+  ab_p: ['ప్రతి బిల్ / మార్పు సెకన్లలో క్లౌడ్‌కి వెళ్తుంది (ఇంటర్నెట్ లేకపోతే ఫోన్‌లో దాచి, రాగానే పంపుతుంది). రోజువారీ కాపీలు 30 రోజులు. Chrome క్లియర్ చేసినా / ఫోన్ మారినా అదే నంబర్ + పాస్‌వర్డ్‌తో లాగిన్ అవ్వగానే అంతా తిరిగి వస్తుంది — బిల్ నంబర్ ఆగిన చోట నుంచే.', 'Every bill / change goes to the cloud within seconds (kept on the phone when offline and sent when back online). Daily copies for 30 days. Even after clearing Chrome or changing phones, log in with the same number + password and everything comes back — bill numbers continue where they stopped.'],
+  cb_live: ['☁️ లైవ్ క్లౌడ్ (ప్రతి బిల్ వెంటనే)', '☁️ Live cloud (every bill instantly)'],
+  cb_ok: ['✅ అంతా సేవ్ — {0}', '✅ All saved — {0}'], cb_pend: ['⏳ {0} మార్పులు పంపుతోంది…', '⏳ Sending {0} changes…'],
+  cb_off: ['⏳ ఇంటర్నెట్ రాగానే పంపుతుంది ({0} మార్పులు ఫోన్‌లో సురక్షితం)', '⏳ Will send when online ({0} changes kept safe on the phone)'],
+  cb_rules: ['❌ ఆగింది — Firebase రూల్స్ అప్‌డేట్ కావాలి', '❌ Stopped — Firebase rules need updating'],
+  cb_nolog: ['❌ ఆఫ్ — ఆన్‌లైన్ షాప్ లాగిన్ అవ్వండి', '❌ Off — log in to your online shop'],
+  cb_rules_bn: ['☁️ క్లౌడ్ బ్యాకప్ ఆగింది — డేటా ఈ ఫోన్‌లో మాత్రమే! Firebase రూల్స్ ఒక్కసారి అప్‌డేట్ చేయాలి', '☁️ Cloud backup stopped — data is only on this phone! Update the Firebase rules once'],
+  cb_nolog_bn: ['⚠️ డేటా ఈ ఫోన్‌లో మాత్రమే — Chrome క్లియర్ చేస్తే పోతుంది. లాగిన్ అయితే ప్రతి బిల్ క్లౌడ్‌లో సేవ్', '⚠️ Data is only on this phone — clearing Chrome erases it. Log in and every bill is saved to the cloud'],
+  cb_how: ['ఎలా?', 'How?'], cb_login: ['🔐 లాగిన్', '🔐 Log in'],
+  cb_how_h: ['☁️ క్లౌడ్ బ్యాకప్ ఆన్ చేయడం (ఒక్కసారే)', '☁️ Turn on cloud backup (one time)'],
+  cb_how_p: ['1) కంప్యూటర్/ఫోన్‌లో console.firebase.google.com → మీ ప్రాజెక్ట్ (permit-room-pos)\n2) Build → Realtime Database → Rules ట్యాబ్\n3) అక్కడ ఉన్నదంతా తీసేసి, మేము ఇచ్చిన firebase-rules.json లోని మొత్తం టెక్స్ట్ పేస్ట్ చేయండి\n4) Publish నొక్కండి\n5) ఇక్కడ "మళ్లీ ప్రయత్నించు" నొక్కండి — ✅ వస్తే పూర్తి', '1) On a computer/phone open console.firebase.google.com → your project (permit-room-pos)\n2) Build → Realtime Database → Rules tab\n3) Delete everything there and paste the whole text of the firebase-rules.json we gave you\n4) Tap Publish\n5) Tap "Try again" here — ✅ means done'],
+  cb_retry: ['🔄 మళ్లీ ప్రయత్నించు', '🔄 Try again'], cb_works: ['✅ క్లౌడ్ బ్యాకప్ పని చేస్తోంది', '✅ Cloud backup is working'],
+  cb_bring: ['☁️ మీ డేటా క్లౌడ్ నుంచి తిరిగి వస్తోంది…', '☁️ Bringing your data back from the cloud…'],
+  cb_latest: ['☁️ తాజా (లైవ్) — ఇప్పటి వరకు అన్నీ', '☁️ Latest (live) — everything up to now'],
+  cb_pickd: ['📅 ఏ రోజు బ్యాకప్ కావాలి?', '📅 Backup of which day?'], cb_go: ['↩️ ఆ రోజుది తెచ్చు', '↩️ Restore that day'],
+  cb_nod: ['ఆ రోజు బ్యాకప్ లేదు — దగ్గర రోజులు: {0}', 'No backup for that day — nearby days: {0}'],
+  cb_rs_q2: ['క్లౌడ్ లోని తాజా డేటాతో ఈ ఫోన్ డేటా మార్చాలా?', 'Replace this phone\'s data with the latest cloud data?'],
+  hs_bk: ['☁️ బ్యాకప్: {0}', '☁️ Backup: {0}']
+});
+Object.assign(I18N.te, { n_tables: 'టేబుల్స్ (0 = లేవు)' });
+Object.assign(I18N.en, { n_tables: 'Tables (0 = none)' });
+const CB = { q: null, busy: false, linking: false, mute: false, err: '', et: 0, touched: new Set() };
+const CB_SKIP = k => !k || k === 'ui' || String(k).startsWith('pq:');
+const cbEk = k => String(k).replace(/[%.$#\[\]\/]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+const cbDk = k => String(k).replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+const cbSt = () => { try { return JSON.parse(localStorage.getItem('pr_cb') || '{}') || {}; } catch (e) { return {}; } };
+const cbStSet = o => { try { localStorage.setItem('pr_cb', JSON.stringify(Object.assign(cbSt(), o))); } catch (e) {} };
+function cbQ() { if (!CB.q) { try { CB.q = JSON.parse(localStorage.getItem('pr_cbq') || '{}') || {}; } catch (e) { CB.q = {}; } } return CB.q; }
+let cbQT = 0, cbT = 0;
+function cbQSave(now) { clearTimeout(cbQT); const f = () => { try { localStorage.setItem('pr_cbq', JSON.stringify(cbQ())); } catch (e) {} }; if (now) f(); else cbQT = setTimeout(f, 200); }
+const cbOk = () => { try { const sh = pfShop(); return !!(sh && sh.id && cfg().fbr && !isStaff()); } catch (e) { return false; } };
+function cbMark(k, t) {
+  if (CB.mute || CB_SKIP(k) || !cbOk()) return;
+  cbQ()[k] = t || 1; if (CB.busy) CB.touched.add(k);
+  cbQSave(); cbSoon();
+}
+let cbAt = 0;
+function cbSoon(ms) {                  // త్రాటిల్: వరుస రాతల్లో కూడా 1.5 సె.లో తప్పక పంపుతుంది (టైమర్ మళ్లీ మళ్లీ వెనక్కి పోదు)
+  ms = ms == null ? 1500 : ms; const at = Date.now() + ms;
+  if (cbT && cbAt <= at) return;
+  clearTimeout(cbT); cbAt = at; cbT = setTimeout(() => { cbT = 0; cbFlush().catch(() => {}); }, ms);
+}
+(function () {                         // ప్రతి రాతా → క్యూ (ఫోన్‌లో గుర్తు; ఇంటర్నెట్ లేకపోయినా పోదు)
+  ['put', 'del'].forEach(f => { const o = DB[f]; DB[f] = function (k, ...a) { const r = o.call(this, k, ...a); try { cbMark(k); } catch (e) {} return r; }; });
+  const ob = DB.batch; DB.batch = function (ops) { const r = ob.call(this, ops); try { (ops || []).forEach(x => { if (x) cbMark(x.k); }); } catch (e) {} return r; };
+  const oa = DB.archMove; DB.archMove = function (moves, puts, dels) {
+    return oa.call(this, moves, puts, dels).then(r => { try { (moves || []).forEach(m => cbMark(m.k, 2)); (puts || []).forEach(p => cbMark(p.k)); (dels || []).forEach(k => cbMark(k)); } catch (e) {} return r; });
+  };
+})();
+function cbErr(e) {
+  const m = String((e && e.message) || e);
+  CB.err = /HTTP 40[13]|ermission/.test(m) ? 'rules' : 'net'; CB.et = Date.now();
+  try { paintBanners(); hstPaint(); } catch (x) {}
+}
+async function cbFlush() {
+  if (CB.busy || !cbOk() || navigator.onLine === false) return;
+  const sh = pfShop();
+  if (cbSt().sid !== sh.id) { await cbLink(); return; }
+  if (CB.err === 'rules' && Date.now() - CB.et < 5 * 6e4) { cbSoon(5 * 6e4); return; }
+  const q = cbQ(), keys = Object.keys(q);
+  if (!keys.length) { if (CB.err) { CB.err = ''; try { paintBanners(); hstPaint(); } catch (e) {} } return; }
+  CB.busy = true; CB.touched.clear();
+  let sent = [];
+  try {
+    for (let i = 0; i < keys.length;) {
+      const body = {}, part = []; let size = 0;
+      for (; i < keys.length && part.length < 300 && size < 1.5e6; i++) {
+        const k = keys[i], ek = cbEk(k); part.push(k);
+        if (q[k] === 2) { let v; try { v = await DB.archGet(k); } catch (e) {} body['a/' + ek] = v == null ? null : JSON.stringify(v); body['k/' + ek] = null; size += (body['a/' + ek] || '').length; }
+        else { let v = DB.get(k); if (k === 'cfg' && v) v = Object.assign({}, v, { fbr: '' }); body['k/' + ek] = v == null ? null : JSON.stringify(v); size += (body['k/' + ek] || '').length; }
+      }
+      body.m = { t: { '.sv': 'timestamp' }, dv: typeof ssDev === 'function' ? ssDev() : '', v: APP.ver, n: DB.count('o:') };
+      await abkReq('pr/s/' + sh.id + '/bk', 'PATCH', body);
+      sent = sent.concat(part);
+      part.forEach(k => { if (!CB.touched.has(k)) delete q[k]; });
+      cbQSave(true);
+    }
+    CB.err = ''; cbStSet({ lt: Date.now() });
+  } catch (e) { cbErr(e); cbSoon(CB.err === 'rules' ? 5 * 6e4 : 20000); }
+  finally {
+    CB.busy = false; cbQSave(true);
+    if (Object.keys(q).length && !CB.err) cbSoon(800);
+    try { abkPaint(); hstPaint(); if (!CB.err) paintBanners(); } catch (e) {}
+  }
+}
+async function cbLink() {               // ఈ ఫోన్ + ఈ షాప్ మొదటిసారి: క్లౌడ్‌లో ఉంటే తెచ్చు (ఫోన్ ఖాళీ అయితే) / లేకపోతే అంతా పంపు
+  const sh = pfShop(); if (!sh || CB.linking) return 'busy';
+  CB.linking = true; CB.busy = true;
+  let res = 'linked';
+  try {
+    const m = await abkReq('pr/s/' + sh.id + '/bk/m', 'GET');
+    const localHas = DB.count('o:') > 0 || DB.count('ds:') > 0;
+    if (!localHas) {
+      if (m) { CB.busy = false; CB.linking = false; await cbRestore(); return 'restored'; }
+      const last = await abkReq('pr/s/' + sh.id + '/bk/last', 'GET').catch(() => null);           // v6.0 రోజువారీ బ్యాకప్ మాత్రమే ఉంటే
+      if (last && last.d) { CB.busy = false; CB.linking = false; busy(true, '☁️'); await abkApply(await abkLoad(last.d)); return 'restored'; }
+    } else if (m) {                     // రెండు చోట్లా డేటా: క్లౌడ్‌లో ఉండి ఫోన్‌లో లేనివి తెచ్చు
+      const kk = (await abkReq('pr/s/' + sh.id + '/bk/k', 'GET')) || {}, ops = [];
+      Object.keys(kk).forEach(ek => { const k = cbDk(ek); if (k === 'cfg' || CB_SKIP(k) || DB.get(k) !== undefined) return; try { ops.push({ k, v: JSON.parse(kk[ek]) }); } catch (e) {} });
+      if (ops.length) { CB.mute = true; try { DB.batch(ops); } finally { CB.mute = false; } try { refreshAll(); } catch (e) {} }
+    }
+    const q = cbQ(); DB.keys('').forEach(k => { if (!CB_SKIP(k)) q[k] = 1; });
+    if (DB.mode === 'idb') { try { await DB.archScan(k => { q[k] = 2; }); } catch (e) {} }
+    cbQSave(true); cbStSet({ sid: sh.id, at: Date.now() }); CB.err = '';
+  } catch (e) { cbErr(e); res = 'err'; }
+  finally { CB.busy = false; CB.linking = false; }
+  if (res === 'linked') cbSoon(300); else cbSoon(CB.err === 'rules' ? 5 * 6e4 : 20000);
+  return res;
+}
+async function cbRestore() {            // క్లౌడ్ తాజా డేటా → ఈ ఫోన్ (లాగిన్ వివరాలు ఈ ఫోన్‌వే)
+  const sh = pfShop(); if (!sh) return false;
+  busy(true, bz('cb_bring'));
+  try {
+    const kk = (await abkReq('pr/s/' + sh.id + '/bk/k', 'GET')) || {}, data = {};
+    Object.keys(kk).forEach(ek => { try { data[cbDk(ek)] = JSON.parse(kk[ek]); } catch (e) {} });
+    if (!Object.keys(data).length) { busy(false); return false; }
+    const c = cfg(); data.cfg = Object.assign({}, data.cfg || {}, { sh: c.sh, fbr: c.fbr, lon: c.lon, dev: c.dev || (data.cfg || {}).dev });
+    CB.mute = true;
+    await DB.replaceAll(data);
+    try {
+      const aa = (await abkReq('pr/s/' + sh.id + '/bk/a', 'GET')) || {}, mv = [];
+      Object.keys(aa).forEach(ek => { try { mv.push({ k: cbDk(ek), v: JSON.parse(aa[ek]) }); } catch (e) {} });
+      for (let i = 0; i < mv.length; i += 400) await DB.archMove(mv.slice(i, i + 400), [], []);
+    } catch (e) {}
+    CB.q = {}; try { localStorage.setItem('pr_cbq', '{}'); localStorage.setItem('pr_in', '1'); localStorage.removeItem('pr_abk_d'); } catch (e) {}
+    cbStSet({ sid: sh.id, at: Date.now(), lt: Date.now() });
+    toast(tt('d_restored'), true); setTimeout(() => location.reload(), 900);
+    return true;
+  } catch (e) { CB.mute = false; busy(false); throw e; }
+}
+async function cbAfterLogin() { try { if (!cbOk()) return; await cbLink(); } catch (e) {} }
+function cbStTxt() {
+  if (!pfShop()) return bz('cb_nolog');
+  if (CB.err === 'rules') return bz('cb_rules');
+  const n = Object.keys(cbQ()).length, st = cbSt();
+  if (n) return pfT(navigator.onLine === false || CB.err === 'net' ? 'cb_off' : 'cb_pend', n);
+  return st.lt ? pfT('cb_ok', bizYmd(st.lt) === bizYmd(Date.now()) ? hm(st.lt) : dmyhm(st.lt)) : pfT('cb_pend', '…');
+}
+function cbHow() {
+  openModal(`<div id="cb-how"><h3>${esc(bz('cb_how_h'))}</h3><div class="note left" style="white-space:pre-line;font-size:14px;line-height:1.6">${esc(bz('cb_how_p'))}</div>` +
+    `<div class="acts"><button type="button" class="btn btn-p" id="cb-rt" style="grid-column:1/-1">${esc(bz('cb_retry'))}</button></div></div>`);
+  $('cb-rt').onclick = async () => {
+    CB.err = ''; CB.et = 0; busy(true, '☁️');
+    try { await abkReq('pr/s/' + pfShop().id + '/bk/m', 'GET'); busy(false); closeModal(); toast(bz('cb_works'), true, 4000); cbSoon(100); }
+    catch (e) { busy(false); cbErr(e); toast(esc(CB.err === 'rules' ? bz('cb_rules') : String((e && e.message) || e).slice(0, 80)), false, 6000); }
+  };
+}
+function cbBanners(out, B) {            // paintBanners లోపల నుంచి
+  try {
+    if (isStaff()) return;
+    if (pfShop()) { if (CB.err === 'rules') out.push(B('err', esc(bz('cb_rules_bn')), [['cbhow', bz('cb_how')]])); return; }
+    let dz = ''; try { dz = localStorage.getItem('pr_cbnb') || ''; } catch (e) {}
+    if (DB.count('o:') > 0 && dz !== bizYmd(Date.now())) out.push(B('warn', esc(bz('cb_nolog_bn')), [['cblogin', bz('cb_login')], ['cbnb', '✕']]));
+  } catch (e) {}
+}
+// ---- 📅 రోజు ఎంచుకుని రీస్టోర్ (లైవ్ తాజా + రోజువారీ బ్యాకప్‌లు)
+async function cbRsModal() {
+  if (staffBlock()) return;
+  const sh = pfShop(); if (!sh) return;
+  busy(true, '☁️'); let ds = [], live = null;
+  try {
+    live = await abkReq('pr/s/' + sh.id + '/bk/m', 'GET').catch(() => null);
+    const ks = await abkReq('pr/s/' + sh.id + '/bk/d', 'GET', undefined, { shallow: 'true' }); ds = Object.keys(ks || {}).sort().reverse();
+  } catch (e) { busy(false); cbErr(e); toast(esc(CB.err === 'rules' ? bz('cb_rules') : String((e && e.message) || e).slice(0, 80)), false, 7000); return; }
+  busy(false);
+  const td = bizYmd(Date.now());
+  openModal(`<div id="abk-rsm"><h3>${esc(bz('ab_rs_h'))}</h3>` +
+    (live ? `<button type="button" class="btn btn-p full" data-abl="1" style="margin-bottom:10px">${esc(bz('cb_latest'))}</button>` : '') +
+    `<label for="cb-dt">${esc(bz('cb_pickd'))}</label><div class="cb-dp"><input id="cb-dt" type="date" value="${esc(ds[0] || td)}" max="${esc(td)}"><button type="button" class="btn btn-sec" id="cb-dgo">${esc(bz('cb_go'))}</button></div>` +
+    `<div class="kv" style="margin-top:10px">` + (ds.map(d => `<div class="row"><span>☁️ ${esc(dmy(dayRange(d)[0]))}</span><b><button type="button" class="ib" data-abd="${esc(d)}">↩️</button></b></div>`).join('') || `<div class="empty">${esc(bz('ab_rs_none'))}</div>`) +
+    `</div></div>`);
+  const go = async d => {
+    if (!confirm(pfT('ab_rs_q', dmy(dayRange(d)[0])))) return;
+    busy(true, '☁️');
+    try { await abkApply(await abkLoad(d)); } catch (er) { busy(false); toast(esc(pfT('ab_fail', String((er && er.message) || er).slice(0, 80))), false, 7000); }
+  };
+  $('abk-rsm').onclick = async e => {
+    if (e.target.closest('[data-abl]')) { if (!confirm(bz('cb_rs_q2'))) return; try { await cbRestore(); } catch (er) { toast(esc(pfT('ab_fail', String((er && er.message) || er).slice(0, 80))), false, 7000); } return; }
+    if (e.target.closest('#cb-dgo')) {
+      const d = $('cb-dt').value; if (!d) return;
+      if (ds.includes(d)) { go(d); return; }
+      const near = ds.slice().sort((a, b) => Math.abs(dayRange(a)[0] - dayRange(d)[0]) - Math.abs(dayRange(b)[0] - dayRange(d)[0])).slice(0, 3).map(x => dmy(dayRange(x)[0]));
+      toast(esc(pfT('cb_nod', near.join(', ') || '—')), false, 6000); return;
+    }
+    const b = e.target.closest('[data-abd]'); if (b) go(b.dataset.abd);
+  };
+}
+// ---- 🪑 0 టేబుల్స్ = టేబుల్స్ అసలు చూపించం (కౌంటర్ / పార్సిల్ మాత్రమే)
+const noTbl = () => nTables() === 0;
 // ---- 📷 ముందు పేజీలో QR స్కాన్: స్టాఫ్ చేరిక (#join=) / ఓనర్ ఇంకో ఫోన్ (#ol=)
 let PF_SCAN = null;
 function pfScanStop() { if (PF_SCAN) { try { PF_SCAN(); } catch (e) {} PF_SCAN = null; } const b = $('pf-scan'); if (b) b.hidden = true; }
@@ -12400,7 +12612,7 @@ async function pfAdopt(a, sid) {
   if (typeof hdrPaint === 'function') hdrPaint();
   unlockModal(); PF_GATE = false; closeModal(); toast(esc(pfT('pf_in', sid)), true, 6000); beep('ok');
   pfAfterLogin();
-  setTimeout(abkAfterLogin, 800);              // v6.0: కొత్త ఫోన్ → క్లౌడ్ బ్యాకప్ నుంచి డేటా ఆటోమేటిక్‌గా
+  setTimeout(cbAfterLogin, 800);              // v6.0: కొత్త ఫోన్ → క్లౌడ్ బ్యాకప్ నుంచి డేటా ఆటోమేటిక్‌గా
 }
 async function pfLogin() {
   if (PF_GO) return;
@@ -14979,12 +15191,16 @@ function safeBoot() {                     // boot() లో DB.init() తర్�
 function bootDone() {                     // boot() చివర
   window.__prReady = 1;
   try { gxInFlag(); gxTabRestore(); pfGate(); } catch (e) {} gxPre(false);
+  try { localStorage.setItem('pr_shopn', shopName()); const de = document.documentElement; de.classList.add('booted'); setTimeout(() => de.classList.remove('booting', 'booted'), 260); } catch (e) {}      // v6.1 స్ప్లాష్ మెల్లగా మాయం
   try { hstPaint(); qbDensPaint(); setInterval(hstPaint, 30000); } catch (e) {}      // v5.7.4: లాగిన్ కాకపోతే వెంటనే ముందు పేజీ; అయితే చివరి ట్యాబ్
   try {                                 // v5.9 🛒 రోజువారీ సప్లయర్ ఆర్డర్ — సమయానికి బ్యానర్ / 🔔
     setInterval(soTick, 30000); setTimeout(soTick, 4000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') soTick(); });
     soHash(); window.addEventListener('hashchange', soHash);
     setTimeout(abkTick, 15000); setInterval(abkTick, 5 * 6e4);                 // v6.0 🔄 ఆటో బ్యాకప్
+    setTimeout(() => cbFlush().catch(() => {}), 2500); setInterval(() => cbFlush().catch(() => {}), 60000);      // v6.1 ☁️ లైవ్
+    window.addEventListener('online', () => cbSoon(500));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') cbSoon(0); });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') abkTick(); });
   } catch (e) {}
   setTimeout(() => { try { localStorage.setItem('pr_bootn', '0'); } catch (e) {} }, 2500);          // v5.7: 15 → 2.5 సె. (త్వరగా మళ్లీ తెరిస్తే తప్పుడు సేఫ్ మోడ్ వచ్చేది)
@@ -15040,7 +15256,7 @@ function migCfg() {
 }
 function fatal(e) {
   try { console.error(e); } catch (x) {}
-  try { document.documentElement.classList.remove('pre-gate'); } catch (x) {}
+  try { document.documentElement.classList.remove('pre-gate', 'booting'); } catch (x) {}
   const box = document.createElement('div');
   box.className = 'fatal';
   box.innerHTML = `<div><h2>⚠️ యాప్ ప్రారంభం కాలేదు / App failed to start</h2><p>మీ డేటా ఫోన్‌లో భద్రంగా ఉంది. "మళ్లీ తెరువు" నొక్కండి. సమస్య కొనసాగితే "డేటా డౌన్‌లోడ్" తో బ్యాకప్ తీసుకోండి.</p><small>${esc((e && (e.stack || e.message)) || e)}</small>` +
@@ -15091,6 +15307,9 @@ async function boot() {
     else if (a === 'noinst') { DB.put('noInst', 1); paintBanners(); }
     else if (a === 'lv') lvOpen();
     else if (a.indexOf('so:') === 0) soOpen(a.slice(3));
+    else if (a === 'cbhow') cbHow();
+    else if (a === 'cblogin') gxOpen('login');
+    else if (a === 'cbnb') { try { localStorage.setItem('pr_cbnb', bizYmd(Date.now())); } catch (e) {} paintBanners(); }
     else if (a === 'snd') { sndUnlock(); setTimeout(() => { sndMark(); beep('ok'); }, 200); }
   });
   $('pb-card').addEventListener('click', e => { const t = e.target.closest('[data-tk]'); if (t) { tokModal(t.dataset.tk); return; } if (e.target.closest('[data-pbx]')) openBoard(); });

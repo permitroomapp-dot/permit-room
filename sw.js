@@ -2,7 +2,7 @@
    • యాప్ ఫైల్స్ ఫోన్‌లోనే కాష్ — ఇంటర్నెట్ లేకపోయినా వెంటనే ఓపెన్
    • ఇంటర్నెట్ ఉన్నప్పుడు నేపథ్యంలో కొత్త వెర్షన్ చెక్ — యాప్ "అప్‌డేట్" బటన్ చూపిస్తుంది (బిల్ మధ్యలో ఆటో రీలోడ్ అవ్వదు)
    • మీ డేటా (బిల్లులు, స్టాక్) IndexedDB లో ఉంటుంది — ఈ కాష్ తో సంబంధం లేదు */
-const VER = 'pr-5.9.1';
+const VER = 'pr-6.1.0';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const EXT = 'ext-cdn-v1';
 
@@ -63,6 +63,8 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
+  // v6.0: /api/… (మేనిఫెస్ట్ / ఐకాన్లు) — కాష్ చేయం (?icon=192 / ?icon=512 / ?n= అన్నీ ఒకటిగా కలిసిపోకుండా)
+  if (u.origin === location.origin && u.pathname.startsWith('/api/')) return;
   if (r.mode === 'navigate' && u.origin === location.origin) {
     e.respondWith((async () => {
       const cached = await shell();
