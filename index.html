@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Permit Room">
-<meta name="app-version" content="5.9.0">
+<meta name="app-version" content="6.0.0">
 <title>Permit Room</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1666,6 +1666,18 @@ body.lay-d #qb-dens{display:flex}
 .so-acts .btn-wa{grid-column:1/-1;min-height:50px;font-size:16px}
 .sysb.sob .btn{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
 body.is-staff #hm-so{display:none!important}
+/* ===== v6.0 🔢 ఐటమ్స్ క్రమం · 📊 పూర్తి రిపోర్ట్ · 🔄 ఆటో బ్యాకప్ ===== */
+#io .io-l{max-height:58vh;overflow:auto;margin:8px 0;border:1.5px solid var(--q-line);border-radius:14px;padding:4px 10px;background:var(--q-soft)}
+#io .io-c{position:sticky;top:-4px;z-index:1;margin:6px -10px 2px;padding:7px 10px;background:var(--q-soft);font-size:13px;font-weight:800;color:var(--q-tx);border-bottom:1px solid var(--q-line)}
+#io .io-r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--q-line);font-size:14px;color:var(--q-tx);cursor:pointer}
+#io .io-r:last-child{border-bottom:0}
+#io .io-r.off{opacity:.5}
+#io .io-r input{width:64px;flex:none;margin:0;text-align:center;font-size:16px;font-weight:800;padding:6px 4px}
+#io .io-r span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+#io .io-r em{font-style:normal;font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:6px;background:var(--q-card);border:1px solid var(--q-line);color:var(--mu)}
+#k-full{margin:6px 0 2px;min-height:48px;font-size:15px;font-weight:800}
+.rcn{margin:0 0 10px!important;font-size:12px!important}
+#abk-card .kv .row b{text-align:right;font-weight:700}
 </style>
 </head>
 <body>
@@ -1842,6 +1854,7 @@ body.is-staff #hm-so{display:none!important}
       <button type="button" data-p="7" data-i18n="per_7">7 రోజులు</button>
       <button type="button" data-p="30" data-i18n="per_30">30 రోజులు</button>
       <button type="button" data-p="mon" data-i18n="per_mon">ఈ నెల</button>
+      <button type="button" data-p="yr" data-i18n="per_yr">1 సంవత్సరం</button>
       <button type="button" data-p="all" data-i18n="per_all">అన్నీ</button>
       <button type="button" data-p="cus" data-i18n="per_cus">📅 తేదీలు</button>
     </div>
@@ -1850,6 +1863,8 @@ body.is-staff #hm-so{display:none!important}
       <div><label for="k-ct" data-i18n="per_to">వరకు</label><input id="k-ct" type="date"></div>
     </div>
     <div class="sum krng" id="k-rng"></div>
+    <button type="button" class="btn btn-p full" id="k-full" onclick="repCsvAll()" data-bzk="rc_btn">⬇️ పూర్తి రిపోర్ట్ డౌన్‌లోడ్ (CSV)</button>
+    <div class="note left rcn" data-bzk="rc_sub"></div>
     <div class="dash" id="k-dash"></div>
     <div class="kcols">
     <div class="card dc-card">
@@ -2028,11 +2043,18 @@ body.is-staff #hm-so{display:none!important}
         <button type="button" class="btn btn-sec" id="c-upd">🔄 <span data-i18n="upd_chk">అప్‌డేట్ చెక్</span></button>
       </div>
       <div class="note left" id="c-appinfo"></div>
+      <div class="note left" id="c-inst" hidden></div>
     </div>
     <div class="card owner-only">
       <h2 data-i18n="set_sec">🛡️ భద్రత</h2>
       <div class="acts"><button type="button" class="btn btn-sec" id="c-pin">🔑 <span data-i18n="pin_change">ఓనర్ పిన్ మార్చు</span></button><button type="button" class="btn btn-sec" id="c-staff">🧑‍💼 <span data-i18n="to_staff_btn">స్టాఫ్ మోడ్‌కు మారు</span></button></div>
       <div class="note left" data-i18n="sec_note"></div>
+    </div>
+    <div class="card owner-only" id="abk-card">
+      <h2 data-bzk="ab_h">🔄 ఆటో బ్యాకప్</h2>
+      <p class="set-sub" data-bzk="ab_p"></p>
+      <div class="kv" id="abk-st"></div>
+      <div class="acts"><button type="button" class="btn btn-p" id="abk-now" onclick="abkNow()" data-bzk="ab_now">☁️ ఇప్పుడే బ్యాకప్</button><button type="button" class="btn btn-sec" id="abk-rs" onclick="abkRsModal()" data-bzk="ab_rs">☁️ క్లౌడ్ నుంచి రీస్టోర్</button></div>
     </div>
     <div class="card owner-only">
       <h2 data-i18n="cl_h">☁️ క్లౌడ్ బ్యాకప్ & రీస్టోర్</h2>
@@ -2057,7 +2079,7 @@ body.is-staff #hm-so{display:none!important}
       <button type="button" class="btn btn-danger full mt8" id="c-wipe" data-i18n="btn_wipe">🗑️ ఈ యాప్ డేటా మొత్తం తొలగించు</button>
       <div class="note left" data-i18n="iso_note"></div>
     </div>
-    <div class="note">Permit Room v5.9.0 · 2046 Edition · offline-first PWA</div>
+    <div class="note">Permit Room v6.0.0 · 2046 Edition · offline-first PWA</div>
   </section>
 </main>
 
@@ -2494,7 +2516,7 @@ __ES__</body></html></script>
 <script>
 'use strict';
 
-const APP = { ns: 'PERMIT_ROOM_PRO_V1', lsp: 'PERMIT_ROOM_PRO_V1_', legacy: ['stock', 'orders'], file: 'permit_room', ver: '5.9.0', schema: 2 };
+const APP = { ns: 'PERMIT_ROOM_PRO_V1', lsp: 'PERMIT_ROOM_PRO_V1_', legacy: ['stock', 'orders'], file: 'permit_room', ver: '6.0.0', schema: 2 };
 const BOOT_T = Date.now();
 
 // ---------------------------------------------------------------- లోపాల నమోదు — ఏ లోపం వచ్చినా యాప్ ఆగదు, పని కొనసాగుతుంది
@@ -4425,12 +4447,11 @@ function appNameSync() {
   const n = String(cfg().shop || '').trim(); if (n === APPN.n) return; APPN.n = n;
   const am = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (am) am.setAttribute('content', (n || 'Permit Room').slice(0, 40));
   const lk = document.querySelector('link[rel="manifest"]'); if (!lk || !/^https?:$/.test(location.protocol)) return;
-  if (!n) { lk.setAttribute('href', 'manifest.webmanifest'); return; }
-  const url = '/api/manifest?n=' + encodeURIComponent(n.slice(0, 40));
+  const url = '/api/manifest' + (n ? '?n=' + encodeURIComponent(n.slice(0, 40)) : '');      // v6.0: పేరు లేకపోయినా — ఐకాన్లు ఫంక్షన్ లోపలే
   const set = () => { if (APPN.n === n) lk.setAttribute('href', url); };
   if (APPN.ok === true) { set(); return; }
   if (APPN.ok === false || !navigator.onLine) return;
-  fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { APPN.ok = !!(j && j.name); if (APPN.ok) set(); }).catch(() => {});   // ఫంక్షన్ అప్‌లోడ్ చేయకపోతే పాత మేనిఫెస్ట్ అలాగే
+  fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(async j => { let ok = !!(j && j.name && j.icons && j.icons[0]); if (ok) { try { const ir = await fetch(j.icons[0].src, { cache: 'no-store' }); ok = ir.ok && /image/.test(ir.headers.get('content-type') || ''); } catch (e) { ok = false; } } APPN.ok = ok; if (APPN.ok) set(); }).catch(() => {});      // v6.0: ఐకాన్ కూడా వస్తేనే (లేకపోతే Chrome: This app cannot be installed)   // ఫంక్షన్ అప్‌లోడ్ చేయకపోతే పాత మేనిఫెస్ట్ అలాగే
 }
 function refreshBadges() {
   const run = liveTabs().length, low = items().filter(isLow).length;
@@ -4482,14 +4503,14 @@ function paintCats(boxId, cur) {           // v5.8: పిల్స్ (చు�
 function paintItems() {             // v5.8: Quick Tiffin శైలి ఫోటో కార్డులు
   const q = normTxt($('b-q').value), res = reserved(), t = getTab(UI.tid), inQ = {};
   ((t && t.lines) || []).forEach(l => { inQ[l.id] = l.oa ? rs(lineAmt(l)) : fq(r4(num(inQ[l.id]) + num(l.q))); });
-  let list = items().filter(itOn);
+  let list = itSorted(items().filter(itOn));          // v6.0 🔢 ఓనర్ ఇచ్చిన క్రమ సంఖ్య (1 = మొదట)
   if (q) {
     list = list.filter(it => matchItem(it, q));
     const rank = it => { const n = normTxt(it.n), e = normTxt(it.e), cd = normTxt(it.cd || ''); return cd && cd === q ? -1 : (n.startsWith(q) || e.startsWith(q)) ? 0 : (n.split(' ').concat(e.split(' ')).some(w => w.startsWith(q)) ? 1 : 2); };
     list = list.map((it, i) => [rank(it), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
   } else if (UI.cat === 'pop') { const ids = popIds(); list = ids.map(id => list.find(x => x.id === id)).filter(Boolean); }
   else if (UI.cat !== 'all') list = list.filter(it => it.c === UI.cat);
-  const grp = !q && UI.cat === 'all', ci = c => { const i = CATS.findIndex(x => x[0] === c); return i < 0 ? 999 : i; };
+  const grp = !q && UI.cat === 'all', ci = catRank();
   if (grp) list = list.map((it, i) => [ci(it.c), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);      // "అన్నీ": వర్గాల వారీగా, ప్రతి వర్గం కొత్త వరుసలో
   const cnt = {}; if (grp) list.forEach(it => { cnt[it.c] = (cnt[it.c] || 0) + 1; });
   let lastC = null;
@@ -4600,7 +4621,7 @@ function paintBill() {
 
 // ---- సిస్టమ్ హెచ్చరికలు (బ్యాకప్, గడియారం, ప్రింటర్, అప్‌డేట్…)
 const clockBad = () => Date.now() + 10 * 60000 < (DB.get('maxT') || 0);
-function backupDue() { const c = cfg(); return DB.count('o:') > 0 && Date.now() - (c.bk || 0) > 3 * 864e5; }
+function backupDue() { const c = cfg(); return DB.count('o:') > 0 && DB.mode !== 'idb' && !pfShop() && Date.now() - (c.bk || 0) > 3 * 864e5; }      // v6.0: ఆటో బ్యాకప్ — రోజూ గుర్తు చేయం
 const UVC = { v: -1, r: [] };
 function unverified() {
   if (UVC.v === DB.ver) return UVC.r;
@@ -6424,6 +6445,7 @@ function itemModal(id) {
     (showSl ? `<div class="full2"><label for="ie-sl">${esc(tt('item_slip', langName(sl)))}</label><input id="ie-sl" data-sl="${esc(sl)}" value="${esc((it.L && it.L[sl]) || '')}" placeholder="${esc(tt('item_slip_ph', it.n ? slipName({ n: it.n, e: it.e }, sl) : '…'))}" dir="${isRtlLang(sl) ? 'rtl' : 'auto'}" autocomplete="off" class="notranslate" translate="no"></div>` : '') +
     `<div class="full2"><label>📷 ${esc(tt('ph_lbl'))}</label><div class="phw"><span id="ie-ph">${phHtml(it, 64)}</span><button type="button" class="btn btn-sm btn-sec" id="ie-phb">${esc(tt('ph_pick'))}</button><button type="button" class="btn btn-sm btn-sec" id="ie-phx"${it.img ? '' : ' hidden'}>✕ ${esc(tt('ph_rm'))}</button><input type="file" id="ie-phf" accept="image/*" hidden></div></div>` +
     `<div><label for="ie-cd">${esc(tt('cd_lbl'))}</label><input id="ie-cd" value="${esc(it.cd || '')}" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="${esc(cdNext(it.c || 'other', null, id ? it : null))}" style="text-transform:uppercase;font-family:ui-monospace,monospace"></div>` +
+    `<div><label for="ie-so">${esc(bz('io_lbl'))}</label><input id="ie-so" type="number" inputmode="numeric" min="0" step="1" value="${num(it.so) > 0 ? num(it.so) : ''}" placeholder="1, 2, 3…"></div>` +
     `<div class="full2"><label for="ie-k">${tt('item_voice')}</label><input id="ie-k" value="${esc(it.k || '')}" placeholder="${esc(tt('item_voice_ph'))}" autocomplete="off"></div>` +
     ixlBox(it) +
     `<div><label for="ie-c">${tt('category')}</label><select id="ie-c">${CATS.map(([c, ic]) => `<option value="${c}"${c === it.c ? ' selected' : ''}>${ic} ${esc(catName(c))}</option>`).join('')}</select></div>` +
@@ -6507,6 +6529,7 @@ function saveItem(id) {
     if (IEPH.v) it.img = IEPH.v; else delete it.img;
     if (it.As && it.As !== ixlSrc(it)) { delete it.A; delete it.As; }        // పేరు మారితే పాత అనువాదాలు తీసేయి
   } else { const it = { id: newItemId(), n, e, c, p, s: s0, m, on, k, oa, nt, ch }; it.cd = cd0 || cdNext(c, arr); if (zs.length) it.zs = zs; if (IEPH.v) it.img = IEPH.v; setSl(it); arr.push(it); id = it.id; }
+  { const so = Math.min(99999, Math.max(0, Math.floor(num(($('ie-so') || {}).value)))), it2 = arr.find(x => x.id === id); if (it2) { if (so > 0) it2.so = so; else delete it2.so; } }      // v6.0 🔢
   saveItems(arr); closeModal(); refreshAll();
   toast(tt(id ? 'd_item_saved' : 'd_item_added', esc(n)));
   ixlAfterSave(id);                                                         // 🌐 23 భాషల్లో పేరు (బ్యాక్‌గ్రౌండ్)
@@ -6528,6 +6551,7 @@ function perRange(p) {
   if (p === '7') return [back(6), Infinity];
   if (p === '30') return [back(29), Infinity];
   if (p === 'mon') { const d = new Date(t0); d.setDate(1); return [d.getTime(), Infinity]; }
+  if (p === 'yr') return [back(364), Infinity];                     // v6.0: 1 సంవత్సరం (365 రోజులు)
   if (p === 'cus') {                     // v3.3: 📅 తేదీల మధ్య (వ్యాపార రోజు ప్రకారం)
     const td = bizYmd(Date.now()), f = UI.cf || td, t = UI.ct || td, lo = f <= t ? f : t, hi = f <= t ? t : f;
     return [dayRange(lo)[0], dayRange(hi)[1]];
@@ -6880,6 +6904,7 @@ function switchTab(tab) {
   if (tab === 'stock') guard('stock', renderStock);
   if (tab === 'khata') guard('khata', renderKhata);
   if (tab === 'set') { guard('set', renderSettings); guard('fold', () => { acctPaint(); foldApply(); }); guard('gd', () => { if (typeof _refreshCloudUI === 'function') _refreshCloudUI(); }); guard('uq', () => { if (typeof uqSlotPaint === 'function') uqSlotPaint(); }); guard('catsw', () => { if (typeof catSwPaint === 'function') catSwPaint(); }); }
+  if (tab === 'set') { guard('abk', abkPaint); instCheck().catch(() => {}); }
   if (tab === 'biz') guard('biz', renderBiz);
   guard('badges', refreshBadges); guard('bar', paintBar);
   window.scrollTo(0, 0);
@@ -6999,7 +7024,7 @@ const PWA = {
     const ua = navigator.userAgent || '';
     PWA.ios = !PWA.standalone && (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
     if (window.__bip) { PWA.deferred = window.__bip; PWA.canInstall = true; }          // v5.7.4: బూట్ కంటే ముందే వచ్చిన ప్రాంప్ట్
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; PWA.deferred = e; PWA.canInstall = true; PWA.refresh(); });
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; PWA.deferred = e; PWA.canInstall = true; PWA.refresh(); try { gxInstPaint(); } catch (x) {} });
     window.addEventListener('appinstalled', () => { PWA.deferred = null; window.__bip = null; PWA.canInstall = false; PWA.standalone = true; toast('📲 ' + tt('app_installed'), true, 3000); PWA.refresh(); try { gxInstPaint(); } catch (e) {} });
     window.addEventListener('online', () => PWA.net()); window.addEventListener('offline', () => PWA.net()); PWA.net();
     if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
@@ -8511,12 +8536,12 @@ Object.assign(VNUM, {
    📥 ఐటమ్స్ ఇంపోర్ట్: CSV (ప్రివ్యూ + కాలమ్ మ్యాపింగ్) · ఫోటో OCR (ఎడిట్ స్క్రీన్) — సేవ్ చేయడానికి ముందు ప్రతి వరుసను చూసి సరిచేయవచ్చు
    =========================================================================== */
 const IMP = { kind: '', cells: [], hdr: true, map: [], rows: [], src: '', lang: 'tel+eng' };
-const IMP_F = ['n', 'e', 'p', 's', 'm', 'c', 'k', 'ch', 'oa', 'nt', 'x'];
+const IMP_F = ['n', 'e', 'p', 's', 'm', 'c', 'k', 'ch', 'oa', 'nt', 'so', 'x'];
 const HDR_PAT = [
   ['nt', /(no.?stock.?track|no.?track|untrack|ట్రాక్ వద్దు)/i], ['m', /(min|reorder|కనీస|न्यूनतम)/i], ['ch', /chip/i], ['oa', /(open|ఓపెన్)/i],
   ['e', /(english|ఇంగ్లీష్)/i], ['k', /(voice|keyword|alias|వాయిస్)/i], ['c', /(categor|^type$|^group$|విభాగం|వర్గం|श्रेणी)/i],
   ['p', /(price|rate|mrp|cost|ధర|రేటు|कीमत|दाम|भाव|விலை|ಬೆಲೆ|വില)/i], ['s', /(stock|qty|quantity|opening|balance|స్టాక్|స్టాకు|నిల్వ|स्टॉक|मात्रा)/i],
-  ['n', /(name|item|product|particular|పేరు|ఐటమ్|वस्तु|नाम|आइटम|பெயர்|ಹೆಸರು|പേര്)/i]
+  ['n', /(name|item|product|particular|పేరు|ఐటమ్|वस्तु|नाम|आइटम|பெயர்|ಹೆಸರು|പേര్)/i], ['so', /(^\s*order|sort|position|క్రమ|వరుస)/i]
 ];
 function parseMoney(x) {                    // ఖాళీ → null · చెల్లని విలువ → NaN (₹210, Rs.210, 210/- అన్నీ సరే)
   let t = asciiDigits(String(x == null ? '' : x)).trim();
@@ -8591,7 +8616,7 @@ function impDetect(cells) {                  // హెడర్ ఉందా? (�
   IMP.map = hdr ? impMapFromHeader(r0, cells.slice(1)) : guessMap(cells);
   while (IMP.map.length < Math.max(...cells.map(r => r.length))) IMP.map.push('x');
 }
-function impNewRow() { return { n: '', e: '', p: '', s: '', m: '', c: '', k: '', ch: '', oa: false, nt: false, inc: true, v: { st: 'err', msg: '' } }; }
+function impNewRow() { return { n: '', e: '', p: '', s: '', m: '', c: '', k: '', ch: '', so: '', oa: false, nt: false, inc: true, v: { st: 'err', msg: '' } }; }
 function impBuildCsvRows() {
   const data = IMP.hdr ? IMP.cells.slice(1) : IMP.cells;
   IMP.rows = data.map(cells => {
@@ -8612,7 +8637,7 @@ function impVal(r, arr, seen) {
   if (p == null && !ex) { v.st = 'err'; v.msg = tt('imp_e_price0'); return v; }
   if (Number.isNaN(s0) || Number.isNaN(m) || (s0 != null && s0 > 1e7)) { v.st = 'err'; v.msg = tt('imp_e_stock'); return v; }
   if (r.oa && !((p != null ? p : num(ex && ex.p)) > 0)) { v.st = 'err'; v.msg = tt('v_oa_price'); return v; }
-  Object.assign(v, { p, s: s0, m, e: r.e.trim(), k: r.k.trim(), c: parseCat(r.c), ch: String(r.ch || '').trim() });
+  Object.assign(v, { p, s: s0, m, e: r.e.trim(), k: r.k.trim(), c: parseCat(r.c), ch: String(r.ch || '').trim(), so: Math.min(99999, Math.max(0, Math.floor(num(r.so)))) });
   if (ex) { v.st = 'upd'; v.id = ex.id; v.msg = tt('imp_upd_note', iname(ex)); }
   seen.add(key);
   return v;
@@ -8687,13 +8712,14 @@ function impApply() {
       if (r.oa) it.oa = true;
       if (r.nt) it.nt = true;
       if (v.ch) it.ch = v.ch;
+      if (v.so > 0) it.so = v.so;
       const oa = isOA(it), st = x => oa ? r2(Math.max(0, x)) : Math.max(0, Math.floor(x));
       if (v.s != null) it.s = st(v.s);                 // ఖాళీ స్టాక్ గడి → ఉన్న స్టాక్ మారదు
       if (v.m != null) it.m = st(v.m);
       nu++;
     } else {
       const oa = !!r.oa && num(v.p) > 0, st = x => oa ? r2(Math.max(0, x || 0)) : Math.max(0, Math.floor(x || 0));
-      arr.push({ id: newItemId(), n: v.n, e: v.e || '', c: v.c || catGuess(v.n), p: r2(v.p), s: st(v.s), m: st(v.m), on: true, k: v.k || '', oa, nt: !!r.nt, ch: oa ? v.ch || '' : '' });
+      arr.push({ id: newItemId(), n: v.n, e: v.e || '', c: v.c || catGuess(v.n), p: r2(v.p), s: st(v.s), m: st(v.m), on: true, k: v.k || '', oa, nt: !!r.nt, ch: oa ? v.ch || '' : '', ...(v.so > 0 ? { so: v.so } : {}) });
       nn++;
     }
   }
@@ -8708,8 +8734,8 @@ async function impFromCsv(file) {
   IMP.kind = 'csv'; IMP.cells = cells; impDetect(cells); impBuildCsvRows(); impRender();
 }
 function itemsCsv() {
-  const rows = [['Name', 'English name', 'Price', 'Stock', 'Min stock', 'Category', 'Voice words', 'Open amount (1/0)', 'No stock track (1/0)', 'Chips']];
-  items().forEach(it => rows.push([it.n, it.e || '', num(it.p), fq(it.s), num(it.m), it.c, it.k || '', it.oa ? 1 : 0, it.nt ? 1 : 0, it.ch || '']));
+  const rows = [['Name', 'English name', 'Price', 'Stock', 'Min stock', 'Category', 'Voice words', 'Open amount (1/0)', 'No stock track (1/0)', 'Chips', 'Order no']];
+  items().forEach(it => rows.push([it.n, it.e || '', num(it.p), fq(it.s), num(it.m), it.c, it.k || '', it.oa ? 1 : 0, it.nt ? 1 : 0, it.ch || '', num(it.so) > 0 ? num(it.so) : '']));
   saveCsv(rows, `permit_room_items_${ymd(Date.now())}.csv`);
   toast(tt('imp_exported'));
 }
@@ -11340,7 +11366,17 @@ function gxIhHtml() {
   if (and) return P('gx_ih_and') + P('gx_ih_and2');
   return P('gx_ih_pc');
 }
+// v5.9.1: 'p' = Chrome ఒక్క ట్యాప్ ఇన్‌స్టాల్ సిద్ధం · 'ios' = iPhone (ఆటో ఇన్‌స్టాల్ Apple అనుమతించదు) · 'wv' = WhatsApp లోపలి బ్రౌజర్ → Chrome లో తెరవాలి · '' = బటన్ దాచు
+function gxInstMode() {
+  if (gxStandalone()) return '';
+  if ((typeof PWA === 'object' && PWA.deferred) || window.__bip) return 'p';
+  const ua = navigator.userAgent || '';
+  if (/; wv\)|WhatsApp|FBAN|FBAV|Instagram|Line\/|Snapchat|GSA\//i.test(ua)) return 'wv';
+  if ((typeof PWA === 'object' && PWA.ios) || /iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  return '';
+}
 function gxInstPaint() {
+  const b0 = document.querySelector('#pf-f [data-pf="inst"]'); if (b0 && !gxStandalone()) { b0.hidden = !gxInstMode(); if (b0.hidden) { const h0 = $('gx-ih'); if (h0) h0.hidden = true; } }
   if (!gxStandalone()) return;
   const b = document.querySelector('#pf-f [data-pf="inst"]'); if (b) b.remove();
   const h = $('gx-ih'); if (h) h.remove();
@@ -11349,6 +11385,7 @@ async function gxInst() {
   if (typeof PWA !== 'object') return;
   if (!PWA.deferred && window.__bip) { PWA.deferred = window.__bip; PWA.canInstall = true; }
   if (PWA.deferred) { try { await PWA.install(); } catch (e) {} window.__bip = null; gxInstPaint(); return; }      // Chrome స్వంత "Install app" డైలాగ్
+  if (!gxInstMode()) { gxInstPaint(); return; }      // v5.9.1: సూచనల టెక్స్ట్ వద్దు — ఇన్‌స్టాల్ వీలు లేకపోతే బటనే దాగుతుంది
   const ih = $('gx-ih'); if (!ih) return;
   if (!ih.hidden) { ih.hidden = true; return; }
   ih.innerHTML = gxIhHtml(); ih.hidden = false;
@@ -11385,7 +11422,7 @@ function gxForm(mode) {
   const go = k => `<button type="button" class="gx-go" data-pf="go">${esc(bz(k))}</button>`;
   const msg = `<div id="pf-msg" class="gx-msg" role="status" aria-live="polite"></div>`;
   const later = front ? `<button type="button" class="gx-link gx-mut" data-pf="later" data-keep="1" id="gx-later"${gxLaterOk() ? '' : ' hidden'}>${esc(bz('gx_later'))}</button>` : '';
-  const inst = gxStandalone() ? '' : `<button type="button" class="gx-inst" data-pf="inst" data-keep="1">${esc(bz('gx_inst'))}</button><div id="gx-ih" class="gx-ih" hidden></div>`;
+  const inst = gxStandalone() ? '' : `<button type="button" class="gx-inst" data-pf="inst" data-keep="1"${gxInstMode() ? '' : ' hidden'}>${esc(bz('gx_inst'))}</button><div id="gx-ih" class="gx-ih" hidden></div>`;
   const scan = `<button type="button" class="gx-out gx-out2" data-pf="scan">${esc(bz('gx_scan'))}</button>` +
     `<div id="pf-scan" class="gx-scan" hidden><div class="gx-note">${esc(bz('pf_scan_h'))}</div><video id="pf-sv" playsinline muted></video>` +
     `<div class="gx-row"><label class="gx-out gx-sm">🖼 ${esc(bz('pf_scan_ph'))}<input type="file" accept="image/*" id="pf-sf" hidden></label><button type="button" class="gx-out gx-sm" data-pf="scanx">✕</button></div></div>` +
@@ -11646,7 +11683,7 @@ function phSheet(focus) {
   const sec = (w, h, n, extra) => `<div class="phz-sec" data-w="${w}"><div class="phz-h"><b>${esc(h)}</b><small>${esc(n)}</small></div>${oo(w)}${sz(w)}${extra || ''}</div>`;
   openModal(`<div id="phz"><h3>${esc(bz('phz_h'))}</h3>` +
     sec('b', bz('phz_b'), bz('phz_bn'), phone ? `<div class="phz-h2">${esc(bz('phz_cols'))}</div><div class="phz-oo phz-c" role="group">${[3, 4].map(n => `<button type="button" data-phz="c:${n}">${n}</button>`).join('')}</div>` : '') +
-    `<div class="note left">💡 ${esc(bz('phz_tip'))}</div>` +
+    `<div class="note left">💡 ${esc(bz('phz_tip'))}</div>` + (own ? `<button type="button" class="btn btn-sec full" onclick="ioArrange()" style="margin:4px 0 6px">🔢 ${esc(bz('io_btn'))}</button>` : '') +
     (own ? sec('m', bz('phz_m'), bz('phz_mn'), `<div class="note left">📲 ${esc(bz('phz_mtip'))}</div>`) : '') +
     `<div class="acts"><button type="button" class="btn btn-p" data-phz="x:" style="grid-column:1/-1">${esc(bz('phz_ok'))}</button></div></div>`);
   $('phz').onclick = e => {
@@ -11914,6 +11951,299 @@ function soTick() {
     const c = $('so-card'); if (c) c.outerHTML = soCard();
   } catch (e) {}
 }
+// ================= v6.0 🔢 ఐటమ్ క్రమ సంఖ్య · 📊 పూర్తి రిపోర్ట్ CSV · 🔄 ఆటో బ్యాకప్ (ఫోన్ + క్లౌడ్, మీరు ఏమీ చేయక్కర్లేదు) =================
+Object.assign(BZ, {
+  io_btn: ['ఐటమ్స్ క్రమం (నంబర్)', 'Item order (numbers)'], io_h: ['ఐటమ్స్ క్రమం — నంబర్ ఇవ్వండి', 'Item order — give numbers'],
+  io_tip: ['1 ఇచ్చిన ఐటమ్ ముందు, తర్వాత 2, 3… బిల్లింగ్‌లో, కస్టమర్ మెనూలో ఇదే క్రమం. ఖాళీ = నంబర్ ఇచ్చిన వాటి తర్వాత. వర్గాలు కూడా చిన్న నంబర్ ఉన్న వర్గం ముందు వస్తుంది.', 'Item 1 comes first, then 2, 3… — same order in billing and the customer menu. Blank = after the numbered ones. A category with a smaller number also comes first.'],
+  io_auto: ['1, 2, 3… ఇప్పటి వరుసలో', '1, 2, 3… in current order'], io_clr: ['నంబర్లు తీసేయి', 'Clear numbers'], io_save: ['💾 క్రమం సేవ్', '💾 Save order'],
+  io_done: ['✅ క్రమం సేవ్ అయింది — బిల్లింగ్ & మెనూలో ఇదే వరుస', '✅ Order saved — billing & menu now follow it'],
+  io_lbl: ['🔢 క్రమ సంఖ్య (1 = మొదట)', '🔢 Order no. (1 = first)'],
+  rc_btn: ['⬇️ పూర్తి రిపోర్ట్ డౌన్‌లోడ్ (CSV)', '⬇️ Download full report (CSV)'],
+  rc_sub: ['ఎంచుకున్న కాలానికి: సారాంశం · రోజు వారీ · ఐటమ్స్ · ఖర్చులు · కస్టమర్లు · సప్లయర్లు · అన్ని బిల్లులు — Excel / Google Sheets లో తెరుచుకుంటుంది', 'For the selected period: summary · day-wise · items · expenses · customers · suppliers · all bills — opens in Excel / Google Sheets'],
+  rc_title: ['పూర్తి రిపోర్ట్', 'Full report'], rc_per: ['కాలం', 'Period'], rc_gen: ['తయారైంది', 'Generated'], rc_sum: ['సారాంశం', 'Summary'],
+  rc_newdue: ['ఈ కాలంలో కొత్త బకాయి', 'New dues in this period'], rc_mode: ['విధానం', 'Mode'], rc_amt: ['మొత్తం (₹)', 'Amount (₹)'],
+  rc_days: ['రోజు వారీ', 'Day-wise'], rc_cat: ['కేటగిరీ', 'Category'], rc_note: ['వివరం', 'Note'], rc_cats: ['కేటగిరీ వారీ అమ్మకాలు', 'Category-wise sales'],
+  rc_excat: ['ఖర్చులు — కేటగిరీ వారీ', 'Expenses by category'], rc_exl: ['ఖర్చుల వివరాలు', 'Expense details'],
+  rc_cust: ['కస్టమర్లు (ఈ కాలం + ప్రస్తుత బకాయి)', 'Customers (this period + current dues)'], rc_cname: ['కస్టమర్', 'Customer'], rc_ph: ['ఫోన్', 'Phone'],
+  rc_cbills: ['బిల్లులు', 'Bills'], rc_camt: ['అమ్మకం', 'Sales'], rc_cpaid: ['వసూలు', 'Paid'], rc_cdue: ['మొత్తం బకాయి (ఇప్పుడు)', 'Total due (now)'], rc_last: ['చివరి సారి', 'Last visit'],
+  rc_sup: ['సప్లయర్ లావాదేవీలు', 'Supplier transactions'], rc_supn: ['సప్లయర్', 'Supplier'], rc_type: ['రకం', 'Type'], rc_buy: ['కొనుగోలు', 'Purchase'], rc_pay: ['చెల్లింపు', 'Payment'],
+  rc_supbal: ['సప్లయర్ బాకీ (ఇప్పుడు)', 'Supplier balance (now)'], rc_total: ['మొత్తం', 'Total'], rc_time: ['సమయం', 'Time'],
+  rc_arch: ['గమనిక: ఆర్కైవ్ అయిన పాత బిల్లుల ఒక్కో వివరం ఖాతా → 🗄️ ఆర్కైవ్ CSV లో (టోటల్స్ పైన ఉన్నాయి)', 'Note: line-by-line archived old bills are in Accounts → 🗄️ Archive CSV (totals are included above)'],
+  rc_done: ['⬇️ రిపోర్ట్ డౌన్‌లోడ్ అయింది — Excel / Google Sheets లో తెరవండి', '⬇️ Report downloaded — open it in Excel / Google Sheets'],
+  ab_h: ['🔄 ఆటో బ్యాకప్ — మీరు ఏమీ చేయక్కర్లేదు', '🔄 Auto backup — nothing for you to do'],
+  ab_p: ['యాప్ తెరిచి ఉన్నప్పుడు 2 గంటలకు ఒకసారి (మార్పులు ఉంటేనే) ఆటోమేటిక్‌గా బ్యాకప్. ఫోన్ మారినా అదే నంబర్ + పాస్‌వర్డ్‌తో లాగిన్ అయితే డేటా ఆటోమేటిక్‌గా తిరిగి వస్తుంది.', 'Backs up automatically every 2 hours while the app is open (only when something changed). On a new phone, log in with the same number + password and the data comes back automatically.'],
+  ab_ph: ['📱 ఈ ఫోన్‌లో', '📱 On this phone'], ab_cl: ['☁️ క్లౌడ్ (ఆన్‌లైన్)', '☁️ Cloud (online)'],
+  ab_ok: ['✅ {0}', '✅ {0}'], ab_never: ['ఇంకా లేదు — కొద్ది సేపట్లో', 'Not yet — in a little while'],
+  ab_nolog: ['ఆన్‌లైన్ షాప్ లాగిన్ అయితే ఆన్ అవుతుంది', 'Turns on when you log in to your online shop'],
+  ab_rules: ['⚠️ Firebase రూల్స్ అప్‌డేట్ కావాలి (కొత్త firebase-rules.json) — అప్పటి వరకు ఫోన్ బ్యాకప్ మాత్రమే', '⚠️ Firebase rules need updating (new firebase-rules.json) — phone backup only until then'],
+  ab_err: ['⏳ ఇంటర్నెట్ వచ్చాక మళ్లీ ప్రయత్నిస్తుంది', '⏳ Will retry when the internet is back'],
+  ab_now: ['☁️ ఇప్పుడే బ్యాకప్', '☁️ Back up now'], ab_rs: ['☁️ క్లౌడ్ నుంచి రీస్టోర్', '☁️ Restore from cloud'],
+  ab_rs_h: ['☁️ క్లౌడ్ బ్యాకప్‌లు — రోజు ఎంచుకోండి', '☁️ Cloud backups — pick a day'], ab_rs_none: ['క్లౌడ్‌లో ఇంకా బ్యాకప్ లేదు', 'No cloud backup yet'],
+  ab_rs_q: ['{0} నాటి బ్యాకప్‌తో ఈ ఫోన్ డేటా మార్చాలా? (ఇప్పటి డేటా పోతుంది)', 'Replace this phone\'s data with the backup from {0}? (current data will be replaced)'],
+  ab_done: ['☁️ బ్యాకప్ పూర్తి — {0}', '☁️ Backup done — {0}'], ab_fail: ['☁️ బ్యాకప్ కాలేదు: {0}', '☁️ Backup failed: {0}'],
+  ab_back: ['☁️ మీ పాత డేటా ({0}) క్లౌడ్ నుంచి తిరిగి వస్తోంది…', '☁️ Bringing back your data ({0}) from the cloud…'],
+  ab_size: ['{0} KB', '{0} KB']
+});
+Object.assign(I18N.te, { imp_f_so: 'క్రమ సంఖ్య', per_yr: '1 సంవత్సరం' });
+Object.assign(I18N.en, { imp_f_so: 'Order no', per_yr: '1 year' });
+
+// ---------------- 🔢 ఐటమ్ క్రమ సంఖ్య (it.so: 1 = మొదట) — బిల్లింగ్ + కస్టమర్ మెనూ
+const ioK = it => { const v = num(it && it.so); return v > 0 ? v : 1e9; };
+function itSorted(arr) { return arr.map((it, i) => [it, i]).sort((a, b) => ioK(a[0]) - ioK(b[0]) || a[1] - b[1]).map(x => x[0]); }
+function catRank(list) {             // చిన్న నంబర్ ఉన్న వర్గం ముందు; నంబర్ లేని వర్గాలు పాత క్రమంలో
+  const m = {}; (list || items()).forEach(it => { const v = ioK(it); if (v < 1e9) { const c = it.c || 'other'; if (!(c in m) || v < m[c]) m[c] = v; } });
+  const r = {}; CATS.forEach(([c], i) => { r[c] = (c in m ? m[c] : 1e9) * 1000 + i; });
+  return c => (c in r ? r[c] : 1e13);
+}
+function ioArrange() {
+  if (staffBlock()) return;
+  const all = items(), cr = catRank(all);
+  const list = itSorted(all).map((it, i) => [it, i]).sort((a, b) => cr(a[0].c) - cr(b[0].c) || a[1] - b[1]).map(x => x[0]);
+  let lastC = null;
+  openModal(`<div id="io"><h3>🔢 ${esc(bz('io_h'))}</h3><div class="note left">${esc(bz('io_tip'))}</div><div class="io-l">` +
+    list.map(it => {
+      const hd = it.c !== lastC ? `<div class="io-c">${esc(catIcon(it.c))} ${esc(String(catName(it.c)).split(' / ')[0])}</div>` : ''; lastC = it.c;
+      return hd + `<label class="io-r${it.on === false ? ' off' : ''}"><input type="number" inputmode="numeric" min="0" step="1" data-io="${esc(it.id)}" value="${num(it.so) > 0 ? num(it.so) : ''}" placeholder="—" aria-label="${esc(iname(it))}"><span>${esc(iname(it))}${it.cd ? ` <em translate="no">${esc(it.cd)}</em>` : ''}</span></label>`;
+    }).join('') +
+    `</div><div class="acts io-acts"><button type="button" class="btn btn-sec" data-ioa="auto">${esc(bz('io_auto'))}</button><button type="button" class="btn btn-sec" data-ioa="clr">${esc(bz('io_clr'))}</button>` +
+    `<button type="button" class="btn btn-p" data-ioa="save" style="grid-column:1/-1">${esc(bz('io_save'))}</button></div></div>`);
+  $('io').onclick = e => {
+    const b = e.target.closest('[data-ioa]'); if (!b) return;
+    const ins = [...document.querySelectorAll('#io [data-io]')];
+    if (b.dataset.ioa === 'auto') { ins.forEach((x, i) => { x.value = i + 1; }); return; }
+    if (b.dataset.ioa === 'clr') { ins.forEach(x => { x.value = ''; }); return; }
+    const v = {}; ins.forEach(x => { const n = Math.floor(num(x.value)); v[x.dataset.io] = n > 0 ? Math.min(n, 99999) : 0; });
+    const arr = items(); arr.forEach(it => { if (!(it.id in v)) return; if (v[it.id] > 0) it.so = v[it.id]; else delete it.so; });
+    saveItems(arr); closeModal(); refreshAll(); toast(bz('io_done'), true, 3500);
+  };
+}
+
+// ---------------- 📊 పూర్తి రిపోర్ట్ CSV (ఎంచుకున్న కాలం: ఈరోజు / నిన్న / 7 / 30 / ఈ నెల / 1 సంవత్సరం / అన్నీ / తేదీలు)
+function repDays(a, b) {
+  const m = {}, g = d => m[d] || (m[d] = { n: 0, s: 0, c: 0, md: {}, x: 0 });
+  const pay = (r, mo, v) => { r.c += v; r.md[mo] = (r.md[mo] || 0) + v; };
+  const da = a > 0 ? bizYmd(a) : '0000', db = b === Infinity ? '9999' : bizYmd(b - 1);
+  for (const ds of DB.list('ds:')) {
+    if (!ds || ds.d < da || ds.d > db) continue;
+    const r = g(ds.d); r.n += num(ds.n); r.s += num(ds.s); r.x += num(ds.pc);
+    Object.keys(ds.c || {}).forEach(k => pay(r, k, num(ds.c[k])));
+  }
+  for (const x of allBills()) {
+    if (!x || x.x) continue;
+    if (!x.imp && x.t >= a && x.t < b) { const r = g(bizYmd(x.t)); r.n++; r.s += num(x.net); }
+    for (const p of x.pays || []) if (p.t >= a && p.t < b) pay(g(bizYmd(p.t)), p.m, num(p.a));
+  }
+  for (const p of DB.list('pc:')) if (p && !p.del && p.t >= a && p.t < b) g(bizYmd(p.t)).x += num(p.a);
+  for (const c of DB.list('cu:')) for (const p of (c && c.obp) || []) if (p.t >= a && p.t < b) pay(g(bizYmd(p.t)), p.m, num(p.a));
+  return Object.keys(m).sort().map(d => Object.assign({ d }, m[d]));
+}
+function repCsvAll() {
+  const [a, b] = perRange(UI.per), s = stats(a, b), now = Date.now();
+  const perL = UI.per === 'today' || UI.per === 'yday' ? dmy(a) : UI.per === 'all' ? tt('per_all') : `${dmy(a)} → ${dmy(Math.min(b - 1, now))}`;
+  const dueSum = r2(allBills().reduce((x, y) => x + billDue(y), 0) + cuObDueSum()), avg = s.n ? r2(s.sales / s.n) : 0;
+  const R = [], sec = t => { R.push([], ['== ' + t + ' ==']); };
+  const modes = [...new Set(MODES.concat(Object.keys(s.modes)))];
+  R.push([shopName() + ' — ' + bz('rc_title')], [bz('rc_per'), perL], [bz('rc_gen'), dmyhm(now)], ['Permit Room POS v' + APP.ver]);
+  sec(bz('rc_sum'));
+  R.push([tt('k_sales'), s.sales], [tt('k_coll'), s.coll], [tt('k_nbills'), s.n], [tt('k_avg'), avg], [tt('k_disc_given'), s.disc],
+    [tt('k_exp'), s.pc], [tt('k_net'), r2(s.sales - s.pc)], [bz('rc_newdue'), s.dueNew], [tt('k_dues'), dueSum]);
+  if (s.xN) R.push([tt('k_cancelled'), s.xN, s.xAmt]);
+  if (s.kcol) R.push([tt('dc_kcol'), s.kcol]);
+  sec(tt('k_modes')); R.push([bz('rc_mode'), bz('rc_amt')]); modes.forEach(m => R.push([modeTxt(m), r2(s.modes[m] || 0)]));
+  const days = repDays(a, b);
+  if (days.length) {
+    sec(bz('rc_days')); R.push([tt('csv_date'), tt('k_nbills'), tt('k_sales')].concat([tt('k_coll')], modes.map(m => modeTxt(m)), [tt('k_exp'), tt('k_net')]));
+    const T = { n: 0, s: 0, c: 0, x: 0, md: {} };
+    days.forEach(d => {
+      R.push([dmy(dayRange(d.d)[0]), d.n, r2(d.s), r2(d.c)].concat(modes.map(m => r2(d.md[m] || 0)), [r2(d.x), r2(d.s - d.x)]));
+      T.n += d.n; T.s += d.s; T.c += d.c; T.x += d.x; modes.forEach(m => { T.md[m] = (T.md[m] || 0) + (d.md[m] || 0); });
+    });
+    R.push([bz('rc_total'), T.n, r2(T.s), r2(T.c)].concat(modes.map(m => r2(T.md[m] || 0)), [r2(T.x), r2(T.s - T.x)]));
+  }
+  const ir = itemRows(s);
+  if (ir.length) {
+    sec(tt('k_items')); R.push([tt('k_item'), bz('rc_cat'), tt('k_q'), tt('k_amt')]);
+    const cs = {};
+    ir.forEach(r => { const it = itemById(r.id), c = (it && it.c) || 'other'; cs[c] = r2((cs[c] || 0) + r.amt); R.push([inameS(r), String(catName(c)).split(' / ')[0], fq(r.q), r.amt]); });
+    sec(bz('rc_cats')); R.push([bz('rc_cat'), tt('k_amt')]);
+    Object.keys(cs).sort((x, y) => cs[y] - cs[x]).forEach(c => R.push([String(catName(c)).split(' / ')[0], cs[c]]));
+  }
+  const ex = exList(a, b).sort((x, y) => x.t - y.t);
+  if (ex.length || s.pc) {
+    sec(bz('rc_excat')); R.push([bz('rc_cat'), bz('rc_amt')]);
+    Object.keys(s.xcat).sort((x, y) => s.xcat[y] - s.xcat[x]).forEach(c => R.push([xcName(c), r2(s.xcat[c])]));
+    if (ex.length) {
+      sec(bz('rc_exl')); R.push([tt('csv_date'), bz('rc_time'), bz('rc_cat'), bz('rc_mode'), bz('rc_note'), bz('rc_amt')]);
+      ex.forEach(p => R.push([dmy(p.t), hm(p.t), xcName(p.cat), xmTxt(p.m), p.n || '', num(p.a)]));
+    }
+  }
+  const inP = t => t >= a && t < b;
+  const cus = Array.from(cuIdx().values()).map(c => {
+    const bs = c.bills.filter(x => inP(x.t));
+    const paid = r2(c.bills.reduce((t, x) => t + (x.pays || []).filter(p => inP(p.t)).reduce((u, p) => u + num(p.a), 0), 0) + ((c.rec && c.rec.obp) || []).filter(p => inP(p.t)).reduce((u, p) => u + num(p.a), 0));
+    return { c, n: bs.length, amt: r2(bs.reduce((t, x) => t + num(x.net), 0)), paid };
+  }).filter(r => r.n || r.paid || r.c.bal > 0).sort((x, y) => y.amt - x.amt || y.c.bal - x.c.bal);
+  if (cus.length) {
+    sec(bz('rc_cust')); R.push([bz('rc_cname'), bz('rc_ph'), bz('rc_cbills'), bz('rc_camt'), bz('rc_cpaid'), bz('rc_cdue'), bz('rc_last')]);
+    cus.forEach(r => R.push([r.c.n, r.c.ph || '', r.n, r.amt, r.paid, r.c.bal, r.c.lt ? dmy(r.c.lt) : '']));
+  }
+  const vend = (DB.get('vend') || []).filter(v => v && Array.isArray(v.tx));
+  const vtx = []; vend.forEach(v => v.tx.forEach(t => { if (inP(num(t.t))) vtx.push([num(t.t), v.n, t.type, num(t.a)]); }));
+  if (vtx.length || vend.length) {
+    sec(bz('rc_sup')); R.push([tt('csv_date'), bz('rc_time'), bz('rc_supn'), bz('rc_type'), bz('rc_amt')]);
+    vtx.sort((x, y) => x[0] - y[0]).forEach(t => R.push([dmy(t[0]), hm(t[0]), t[1], bz(t[2] === 'buy' ? 'rc_buy' : 'rc_pay'), t[3]]));
+    R.push([], [bz('rc_supn'), bz('rc_supbal')]);
+    vend.forEach(v => R.push([v.n, r2(v.tx.reduce((x, t) => x + (t.type === 'buy' ? num(t.a) : -num(t.a)), 0))]));
+  }
+  const bl = allBills().filter(x => x && inP(x.t)).sort((x, y) => x.t - y.t);
+  sec(tt('k_bills')); R.push(billCsvHead()); bl.forEach(x => R.push(billCsvRow(x)));
+  if (DB.list('ds:').some(ds => ds && ds.d >= (a > 0 ? bizYmd(a) : '0000') && ds.d <= (b === Infinity ? '9999' : bizYmd(b - 1)))) R.push([], [bz('rc_arch')]);
+  const tag = { today: 'today', yday: 'yesterday', '7': '7days', '30': '30days', mon: 'month', yr: '1year', all: 'all', cus: 'dates' }[UI.per] || UI.per;
+  saveCsv(R, `${APP.file}_report_${tag}_${ymd(now)}.csv`);
+  toast(bz('rc_done'), true, 3500);
+}
+
+// ---------------- 🔄 ఆటో బ్యాకప్: ఫోన్ లోపల (రోజువారీ స్నాప్‌షాట్, చివరి 7 రోజులు) + క్లౌడ్ (pr/s/<షాప్>/bk, చివరి 10 రోజులు)
+const ABK = { busy: false, dirty: false };
+const abkGet = () => { try { return JSON.parse(localStorage.getItem('pr_abk') || '{}') || {}; } catch (e) { return {}; } };
+const abkSet = o => { try { localStorage.setItem('pr_abk', JSON.stringify(Object.assign(abkGet(), o))); } catch (e) {} };
+(function () {                         // ఏ మార్పు వచ్చినా "బ్యాకప్ కావాలి" గుర్తు
+  const mk = k => { if (k === 'ui' || ABK.dirty) return; ABK.dirty = true; try { localStorage.setItem('pr_abk_d', '1'); } catch (e) {} };
+  ['put', 'del', 'batch'].forEach(f => { const o = DB[f]; if (typeof o !== 'function') return; DB[f] = function (...a) { const r = o.apply(this, a); try { mk(f === 'batch' ? '' : a[0]); } catch (e) {} return r; }; });
+})();
+const abkDirty = () => { try { return ABK.dirty || localStorage.getItem('pr_abk_d') === '1'; } catch (e) { return ABK.dirty; } };
+async function blobB64(blob) { const u = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(blob); }); return u.slice(u.indexOf(',') + 1); }
+function b64Blob(s) { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u]); }
+async function abkReq(path, method, body, q) {
+  const P = plat(); if (!P.db) throw new Error('NO_DB');
+  const sm = /^pr\/s\/([A-Z]{2,3}-[A-Z0-9]{4,10})(\/|$)/.exec(path), base = sm && pfDbs().length ? await pfDbFor(sm[1]) : P.db;
+  const go = async force => {
+    const qq = Object.assign({}, q || {}, { auth: await faToken(force) }); if (!qq.auth) throw new Error('NO_LOGIN');
+    const c = new AbortController(), to = setTimeout(() => c.abort(), 90000);
+    let r; try { r = await fetch(fbUrl(base, path, qq), { method: method || 'GET', body: body === undefined ? undefined : JSON.stringify(body), signal: c.signal, cache: 'no-store' }); } finally { clearTimeout(to); }
+    if (r.status === 401 && !force) return go(true);
+    if (!r.ok) { let m = 'HTTP ' + r.status; try { const j = await r.json(); if (j && j.error) m += ' ' + j.error; } catch (e) {} throw new Error(m); }
+    return r.json();
+  };
+  return go(false);
+}
+async function abkPhone(force) {        // 📱 ఫోన్ లోపల — 2 గంటలకు ఒకసారి ఈరోజు స్నాప్‌షాట్ తాజా
+  const S = abkGet(), day = bizYmd(Date.now());
+  if (DB.mode !== 'idb') return false;
+  if (!force && S.pd === day && Date.now() - num(S.pt) < 2 * 36e5) return false;
+  try { await SNAP.take(true); abkSet({ pt: Date.now(), pd: day }); return true; } catch (e) { return false; }
+}
+async function abkCloud(force) {        // ☁️ క్లౌడ్ — మార్పులు ఉంటేనే, 2 గంటలకు ఒకసారి
+  const sh = pfShop(); if (!sh || !sh.id || isStaff() || !navigator.onLine || ABK.busy) return false;
+  const S = abkGet(), now = Date.now();
+  if (!force) {
+    if (S.ct && !abkDirty()) return false;
+    if (S.ct && now - num(S.ct) < 2 * 36e5 && S.cd === bizYmd(now)) return false;
+    if (S.cerr && now - num(S.cerr) < (S.crule ? 12 : 0.25) * 36e5) return false;
+  }
+  ABK.busy = true;
+  try {
+    const day = bizYmd(now), dd = DB.dump(); if (dd.cfg) dd.cfg = Object.assign({}, dd.cfg, { fbr: '' });          // లాగిన్ టోకెన్ క్లౌడ్‌కు పంపం
+    const json = JSON.stringify({ app: APP.ns, v: 2, ver: APP.ver, schema: APP.schema, at: now, shop: shopName(), data: dd });
+    let z = 0, body = json;
+    if (window.CompressionStream) { try { body = await blobB64(await gzipText(json)); z = 1; } catch (e) { body = json; z = 0; } }
+    ABK.dirty = false; try { localStorage.removeItem('pr_abk_d'); } catch (e) {}
+    await abkReq('pr/s/' + sh.id + '/bk/d/' + day, 'PUT', { at: now, d: day, ver: APP.ver, z, n: json.length, b: body });
+    await abkReq('pr/s/' + sh.id + '/bk/last', 'PUT', { at: now, d: day, n: json.length });
+    abkSet({ ct: now, cd: day, cerr: 0, crule: 0, cn: body.length });
+    try { const ks = await abkReq('pr/s/' + sh.id + '/bk/d', 'GET', undefined, { shallow: 'true' }); const ds = Object.keys(ks || {}).sort(); while (ds.length > 10) await abkReq('pr/s/' + sh.id + '/bk/d/' + ds.shift(), 'DELETE'); } catch (e) {}
+    return true;
+  } catch (e) {
+    ABK.dirty = true; try { localStorage.setItem('pr_abk_d', '1'); } catch (x) {}
+    const m = String((e && e.message) || e);
+    abkSet({ cerr: Date.now(), crule: /HTTP 40[13]|ermission/.test(m) ? 1 : 0, cmsg: m.slice(0, 90) });
+    if (force) throw e;
+    return false;
+  } finally { ABK.busy = false; try { abkPaint(); } catch (e) {} }
+}
+async function abkTick(quick) {
+  try { if (!DB.ready) return; await abkPhone(false); await abkCloud(false); } catch (e) {}
+}
+function abkPaint() {
+  const el = $('abk-st'); if (!el) return;
+  const S = abkGet(), sh = pfShop(), when = t => (bizYmd(t) === bizYmd(Date.now()) ? hm(t) : dmyhm(t));
+  const ph = DB.mode !== 'idb' ? '⚠️ ' + tt(DB.mode === 'ls' ? 'bn_ls' : 'bn_mem') : S.pt ? pfT('ab_ok', when(S.pt)) : bz('ab_never');
+  const cl = !sh ? bz('ab_nolog') : S.crule && S.cerr > num(S.ct) ? bz('ab_rules') : S.ct ? pfT('ab_ok', when(S.ct)) + (S.cn ? ' · ' + pfT('ab_size', Math.max(1, Math.round(S.cn / 1024))) : '') + (S.cerr > num(S.ct) ? ' · ' + bz('ab_err') : '') : S.cerr ? bz('ab_err') : bz('ab_never');
+  el.innerHTML = `<div class="row"><span>${esc(bz('ab_ph'))}</span><b>${esc(ph)}</b></div><div class="row"><span>${esc(bz('ab_cl'))}</span><b>${esc(cl)}</b></div>`;
+  const nb = $('abk-now'), rb = $('abk-rs'); if (nb) nb.hidden = !sh; if (rb) rb.hidden = !sh;
+}
+async function abkNow() {
+  if (staffBlock()) return;
+  busy(true, '☁️');
+  try { await abkPhone(true); if (await abkCloud(true)) toast(pfT('ab_done', hm(Date.now())), true, 3500); }
+  catch (e) { toast(esc(pfT('ab_fail', /HTTP 40[13]|ermission/.test(String(e && e.message)) ? bz('ab_rules') : String((e && e.message) || e).slice(0, 80))), false, 7000); }
+  finally { busy(false); abkPaint(); }
+}
+async function abkLoad(day) {
+  const sh = pfShop(); if (!sh) throw new Error('NO_LOGIN');
+  const r = await abkReq('pr/s/' + sh.id + '/bk/d/' + day, 'GET');
+  if (!r || !r.b) throw new Error('EMPTY');
+  return JSON.parse(r.z ? await blobText(b64Blob(r.b)) : r.b);
+}
+async function abkApply(obj) {          // లాగిన్ వివరాలు (ఈ ఫోన్‌వి) అలాగే ఉంచి మిగతా అంతా బ్యాకప్ నుంచి
+  const data = Object.assign({}, (obj && obj.data) || {}), c = cfg();
+  data.cfg = Object.assign({}, data.cfg || {}, { sh: c.sh, fbr: c.fbr, lon: c.lon });
+  await DB.replaceAll(data);
+  try { localStorage.setItem('pr_in', '1'); localStorage.removeItem('pr_abk_d'); } catch (e) {}
+  toast(tt('d_restored'), true); setTimeout(() => location.reload(), 900);
+}
+async function abkRsModal() {
+  if (staffBlock()) return;
+  const sh = pfShop(); if (!sh) return;
+  busy(true, '☁️'); let ds = [];
+  try { const ks = await abkReq('pr/s/' + sh.id + '/bk/d', 'GET', undefined, { shallow: 'true' }); ds = Object.keys(ks || {}).sort().reverse(); }
+  catch (e) { busy(false); toast(esc(pfT('ab_fail', /HTTP 40[13]|ermission/.test(String(e && e.message)) ? bz('ab_rules') : String((e && e.message) || e).slice(0, 80))), false, 7000); return; }
+  busy(false);
+  openModal(`<div id="abk-rsm"><h3>${esc(bz('ab_rs_h'))}</h3><div class="kv">` +
+    (ds.map(d => `<div class="row"><span>☁️ ${esc(dmy(dayRange(d)[0]))}</span><b><button type="button" class="ib" data-abd="${esc(d)}">↩️ ${esc(tt('btn_restore').replace(/^\S+\s*/, ''))}</button></b></div>`).join('') || `<div class="empty">${esc(bz('ab_rs_none'))}</div>`) +
+    `</div></div>`);
+  $('abk-rsm').onclick = async e => {
+    const b = e.target.closest('[data-abd]'); if (!b) return;
+    const d = b.dataset.abd; if (!confirm(pfT('ab_rs_q', dmy(dayRange(d)[0])))) return;
+    busy(true, '☁️');
+    try { const obj = await abkLoad(d); await abkApply(obj); }
+    catch (er) { busy(false); toast(esc(pfT('ab_fail', String((er && er.message) || er).slice(0, 80))), false, 7000); }
+  };
+}
+async function abkAfterLogin() {        // కొత్త ఫోన్‌లో లాగిన్ (బిల్లులు లేవు) → క్లౌడ్ బ్యాకప్ ఆటోమేటిక్‌గా తిరిగి
+  try {
+    const sh = pfShop(); if (!sh || isStaff()) return;
+    if (DB.count('o:') > 0 || DB.count('ds:') > 0) return;
+    const last = await abkReq('pr/s/' + sh.id + '/bk/last', 'GET');
+    if (!last || !last.d) return;
+    toast(esc(pfT('ab_back', dmy(dayRange(last.d)[0]))), true, 6000);
+    busy(true, '☁️');
+    const obj = await abkLoad(last.d);
+    if (DB.count('o:') > 0) { busy(false); return; }          // ఈ లోపల బిల్ వేస్తే మార్చం
+    await abkApply(obj);
+  } catch (e) { try { busy(false); } catch (x) {} }
+}
+// ---- 📲 ఇన్‌స్టాల్ చెక్ (సెట్టింగ్స్ → యాప్ సమాచారం): manifest + ఐకాన్ సర్వర్‌లో ఉన్నాయా
+Object.assign(BZ, {
+  ic_ok: ['📲 ఇన్‌స్టాల్ సిద్ధం ✅ — ముందు పేజీలో "Install app" నొక్కితే నేరుగా ఇన్‌స్టాల్', '📲 Ready to install ✅ — "Install app" on the front page installs directly'],
+  ic_bad: ['📲 ఇన్‌స్టాల్ కాదు ❌ — సర్వర్‌లో లేనిది: {0}. GitHub లో manifest.webmanifest, icon-192.png, icon-512.png, icon-maskable-512.png, api/manifest.js అప్‌లోడ్ చేయండి', '📲 Not installable ❌ — missing on the server: {0}. Upload manifest.webmanifest, icon-192.png, icon-512.png, icon-maskable-512.png, api/manifest.js to GitHub'],
+  ic_inst: ['📲 యాప్‌గా ఇన్‌స్టాల్ అయి ఉంది ✅', '📲 Installed as an app ✅'],
+  ic_sw: ['📲 ఆఫ్‌లైన్ ఇంజిన్ లోడ్ అవుతోంది — యాప్ ఒకసారి రీఫ్రెష్ చేయండి', '📲 Offline engine is loading — refresh the app once']
+});
+async function instCheck() {
+  const el = $('c-inst'); if (!el) return;
+  if (!/^https?:$/.test(location.protocol)) { el.hidden = true; return; }
+  if (gxStandalone()) { el.textContent = bz('ic_inst'); el.hidden = false; return; }
+  const bad = [];
+  try {
+    const lk = document.querySelector('link[rel="manifest"]'), r = await fetch(lk.href, { cache: 'no-store' }), j = await r.json();
+    const ic = (j.icons || [])[0]; if (!ic) throw new Error('icon');
+    const ir = await fetch(new URL(ic.src, lk.href).href, { cache: 'no-store' });
+    if (!ir.ok || !/image/.test(ir.headers.get('content-type') || '')) bad.push(String(ic.src).replace(/^.*\//, ''));
+  } catch (e) { bad.push('manifest'); }
+  const sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  el.textContent = bad.length ? pfT('ic_bad', bad.join(', ')) : sw ? bz('ic_ok') : bz('ic_sw'); el.hidden = false;
+}
 // ---- 📷 ముందు పేజీలో QR స్కాన్: స్టాఫ్ చేరిక (#join=) / ఓనర్ ఇంకో ఫోన్ (#ol=)
 let PF_SCAN = null;
 function pfScanStop() { if (PF_SCAN) { try { PF_SCAN(); } catch (e) {} PF_SCAN = null; } const b = $('pf-scan'); if (b) b.hidden = true; }
@@ -12070,6 +12400,7 @@ async function pfAdopt(a, sid) {
   if (typeof hdrPaint === 'function') hdrPaint();
   unlockModal(); PF_GATE = false; closeModal(); toast(esc(pfT('pf_in', sid)), true, 6000); beep('ok');
   pfAfterLogin();
+  setTimeout(abkAfterLogin, 800);              // v6.0: కొత్త ఫోన్ → క్లౌడ్ బ్యాకప్ నుంచి డేటా ఆటోమేటిక్‌గా
 }
 async function pfLogin() {
   if (PF_GO) return;
@@ -12214,9 +12545,9 @@ function menuData(withAv) {
   W.qrm = typeof qrMode === 'function' ? qrMode() : 'amt';
   W.phz = mphz();                                                            // v5.9 🖼 మెనూ కార్డ్ ఫోటో సైజు (off/s/m/l · డిఫాల్ట్ చిన్నవి)
   W.ul = cfg().ul === false ? 0 : 1;                                         // v5.7.1 📲 ఒక్క-ట్యాప్ UPI యాప్ బటన్లు
-  try { W.cats = CATS.filter(([c]) => catOn(c)).map(([c]) => { const loc = catName(c), en = (I18N.en || {})['cat_' + c] || c; return [c, catIcon(c), loc && loc !== en ? loc + ' / ' + en : en]; }); } catch (e) {}   // v5.7 కస్టమర్ మెనూలో కేటగిరీలు                     // v5.7 కస్టమర్‌కు ముందు చూపించే QR                                    // v5.6 షాప్ అసలు QR (సంతకంతో)
+  try { const crk = catRank(); W.cats = CATS.filter(([c]) => catOn(c)).sort((x, y) => crk(x[0]) - crk(y[0])).map(([c]) => { const loc = catName(c), en = (I18N.en || {})['cat_' + c] || c; return [c, catIcon(c), loc && loc !== en ? loc + ' / ' + en : en]; }); } catch (e) {}   // v5.7 కస్టమర్ మెనూలో కేటగిరీలు                     // v5.7 కస్టమర్‌కు ముందు చూపించే QR                                    // v5.6 షాప్ అసలు QR (సంతకంతో)
   const av = withAv ? avMap() : null;
-  const its = items().filter(itOn).map(i => {            // v5.1: అయిపోయినవి కూడా ("Sold out") — అందుబాటు av నుంచి
+  const its = itSorted(items().filter(itOn)).map(i => {            // v5.1: అయిపోయినవి కూడా ("Sold out") — అందుబాటు av నుంచి
 
     const n = slipName(i, lang), e = i.e || (/[ऀ-ൿ]/.test(i.n) ? TL(i.n) : '');
     const o = { id: i.id, n, e: e && e !== n ? e : '', p: num(i.p), c: String(i.c || 'other') }, zs = itemSizes(i);
@@ -13741,7 +14072,7 @@ function mtPaint() {
   const box = $('s-tools'); if (!box) return;
   const b = (fn, t) => `<button type="button" class="btn btn-sec btn-sm" onclick="${fn}">${esc(t)}</button>`;
   box.innerHTML = `<div class="mth">${esc(bz('mt'))}</div><div class="mtb">` + b('itemModal(\'\')', bz('mt_add')) + b('mtStock()', bz('mt_stock')) + b('mtRates()', bz('mt_rates')) +
-    b('mtDrinks()', bz('mt_drinks')) + b('mtCats()', bz('mt_cats')) + b('mtBulk()', bz('mt_bulk')) + b('phCycle()', mtT('mt_ph', bz('ph_' + phMode()))) + b('mtDefaults()', bz('mt_def')) + `</div>`;
+    b('mtDrinks()', bz('mt_drinks')) + b('mtCats()', bz('mt_cats')) + b('mtBulk()', bz('mt_bulk')) + b('phCycle()', mtT('mt_ph', bz('ph_' + phMode()))) + b('ioArrange()', '🔢 ' + bz('io_btn')) + b('mtDefaults()', bz('mt_def')) + `</div>`;
 }
 const mtRowName = it => `${it.cd ? `<em class="icd">${esc(it.cd)}</em>` : ''}${esc(iname(it))}`;
 function mtFilter(inp, list) {      // మోడల్‌లో వెతకడం
@@ -14653,6 +14984,8 @@ function bootDone() {                     // boot() చివర
     setInterval(soTick, 30000); setTimeout(soTick, 4000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') soTick(); });
     soHash(); window.addEventListener('hashchange', soHash);
+    setTimeout(abkTick, 15000); setInterval(abkTick, 5 * 6e4);                 // v6.0 🔄 ఆటో బ్యాకప్
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') abkTick(); });
   } catch (e) {}
   setTimeout(() => { try { localStorage.setItem('pr_bootn', '0'); } catch (e) {} }, 2500);          // v5.7: 15 → 2.5 సె. (త్వరగా మళ్లీ తెరిస్తే తప్పుడు సేఫ్ మోడ్ వచ్చేది)
   if (SAFE.on) setTimeout(() => { try { toast(bz('sf_on'), true, 12000); } catch (e) {} }, 1200);
