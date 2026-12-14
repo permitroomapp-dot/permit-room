@@ -2,7 +2,7 @@
    • యాప్ ఫైల్స్ ఫోన్‌లోనే కాష్ — ఇంటర్నెట్ లేకపోయినా వెంటనే ఓపెన్
    • ఇంటర్నెట్ ఉన్నప్పుడు నేపథ్యంలో కొత్త వెర్షన్ చెక్ — యాప్ "అప్‌డేట్" బటన్ చూపిస్తుంది (బిల్ మధ్యలో ఆటో రీలోడ్ అవ్వదు)
    • మీ డేటా (బిల్లులు, స్టాక్) IndexedDB లో ఉంటుంది — ఈ కాష్ తో సంబంధం లేదు */
-const VER = 'pr-5.7.4';
+const VER = 'pr-5.9.0';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const EXT = 'ext-cdn-v1';
 
@@ -91,4 +91,18 @@ self.addEventListener('fetch', e => {
       try { const res = await fetch(r); if (res.ok || res.type === 'opaque') c.put(r, res.clone()); return res; } catch (x) { return hit || Response.error(); }
     })());
   }
+});
+// v5.9 🛒 రోజువారీ సప్లయర్ ఆర్డర్ నోటిఫికేషన్ నొక్కితే → యాప్ ముందుకు + ఆ ఆర్డర్ తెరుచుకుంటుంది
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const so = (e.notification.data && e.notification.data.so) || '';
+  e.waitUntil((async () => {
+    const cs = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of cs) {
+      if (!c.url.startsWith(self.registration.scope) || /menu\.html/.test(c.url)) continue;      // కస్టమర్ మెనూ పేజీ కాదు, POS యాప్
+      try { if (so) c.postMessage({ t: 'so', id: so }); } catch (x) {}
+      try { return await c.focus(); } catch (x) { return; }
+    }
+    return clients.openWindow(new URL('./' + (so ? '#so=' + encodeURIComponent(so) : ''), self.registration.scope).href);
+  })());
 });

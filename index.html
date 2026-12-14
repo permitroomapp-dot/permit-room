@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Permit Room">
-<meta name="app-version" content="5.7.4">
+<meta name="app-version" content="5.9.0">
 <title>Permit Room</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1360,6 +1360,312 @@ html.pre-gate #gx-pre{display:flex;position:fixed;inset:0;z-index:2147483000;bac
 #modal.gx-on .gx-foot{color:rgba(255,255,255,.75)!important;text-align:center;font-size:12.5px;margin-top:14px}
 @media (min-width:700px){.gx{padding-top:3vh}}
 @media (max-width:360px){#modal.gx-on .gx-name{font-size:25px}#modal.gx-on .gx-card{padding:16px 14px 18px}.gx-g2{grid-template-columns:1fr}}
+/* ================= v5.8 🧾 2046 బిల్లింగ్ — Quick Tiffin ఫార్మాట్ =================
+   పైన టేబుల్ / పార్సిల్ చిప్స్ → బిల్ టేబుల్ (ITEM · QTY · RATE · TOTAL) → 💵 Cash / 🖨️ Cash+Print / 📲 UPI → ఫోటో ఐటమ్ గ్రిడ్
+   అన్ని థీమ్‌లలో పనిచేస్తుంది (రంగులు థీమ్ నుంచే). మొబైల్‌లో క్రమం CSS order తో — డెస్క్‌టాప్ (ఎడమ ఐటమ్స్ / కుడి బిల్) అలాగే */
+:root{--q-card:#fff;--q-line:#e6e9ef;--q-soft:#f3f5f8;--q-head:var(--gxb);--q-acc:var(--gxa);--q-vac:#eafaf0;--q-vac-b:#3cc56f;--q-vac-t:#14532d;--q-run:#fff2e6;--q-run-b:#fb8a3c;--q-run-t:#9a3412;--q-ring:#0f172a;--q-in:#16a34a;--q-nav:rgba(255,255,255,.94);--q-sh:0 1px 2px rgba(15,23,42,.05),0 10px 24px -14px rgba(15,23,42,.28);--q-tx:var(--tx)}
+[data-pr-light]{--q-card:var(--card,#fff)}
+[data-pr-dark]{--q-card:var(--glass);--q-line:var(--line);--q-soft:rgba(255,255,255,.05);--q-vac:rgba(34,197,94,.13);--q-vac-b:rgba(74,222,128,.55);--q-vac-t:#bbf7d0;--q-run:rgba(249,115,22,.16);--q-run-b:rgba(251,146,60,.75);--q-run-t:#fed7aa;--q-ring:#f8fafc;--q-in:#22c55e;--q-nav:rgba(6,11,24,.9);--q-sh:0 16px 36px -18px rgba(0,0,0,.75)}
+
+/* ---- హెడర్: షాప్ పేరు + "👑 ఓనర్ · తేదీ" · 🟢 స్థితి · 🖨️ · 👑 · ⋮ మెనూ (🎨 / 🌐 / 💻) */
+.top{gap:8px}
+.top h1 .nm{font-size:18px;font-weight:900;letter-spacing:.1px}
+.top h1 small{font-size:12.5px;font-weight:600;opacity:.95;margin-top:1px}
+html.is-phone .top .lg{display:none}
+.top .hb{min-width:42px;height:42px;border-radius:13px}
+#net-st{display:none!important}
+#hdr-st{background:#16a34a!important;border-color:rgba(255,255,255,.55)!important;padding:0}
+#hdr-st i{display:block;width:14px;height:14px;margin:auto;border-radius:50%;background:#bbf7d0;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 12px #86efac}
+#hdr-st[data-st="warn"]{background:#d97706!important}#hdr-st[data-st="warn"] i{background:#fde68a;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+#hdr-st[data-st="off"]{background:#b91c1c!important}#hdr-st[data-st="off"] i{background:#fecaca;box-shadow:0 0 0 3px rgba(255,255,255,.3);animation:pulse 1.6s infinite}
+#hdr-mn{font-size:22px;font-weight:900;min-width:38px;padding:0}
+.hdr-menu{position:absolute;right:10px;top:calc(100% - 6px);z-index:80;min-width:210px;padding:6px;border-radius:16px;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.08);box-shadow:0 22px 48px -14px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:2px}
+.hdr-menu[hidden]{display:none}
+[data-pr-dark] .hdr-menu{background:#0b1324;color:#e6f0ff;border-color:rgba(255,255,255,.1)}
+.hdr-menu .hb{display:flex!important;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:48px;min-width:0;padding:0 14px;border:0!important;border-radius:11px!important;background:none!important;color:inherit!important;font-size:15.5px!important;font-weight:800;box-shadow:none!important;text-align:left}
+.hdr-menu .hb b{font-size:20px}
+.hdr-menu .hb-t{display:inline!important;white-space:nowrap}
+.hdr-menu .hb:active,.hdr-menu .hb:hover{background:rgba(127,127,127,.12)!important}
+
+/* ---- మొబైల్ క్రమం: చిప్స్ → బిల్ → వాయిస్ → వర్గాలు / ఐటమ్స్ */
+body:not(.lay-d) #t-bill.on{display:flex;flex-direction:column}
+body:not(.lay-d) #t-bill>.bill-main{display:contents}
+body:not(.lay-d) #sys-banners{order:1}
+body:not(.lay-d) #b-sum{order:2}
+body:not(.lay-d) #pb-card{order:3}
+body:not(.lay-d) #t-bill .tcard{order:4}
+body:not(.lay-d) #o-card{order:5}
+body:not(.lay-d) #voice-box{order:6}
+body:not(.lay-d) #v-pend{order:7}
+body:not(.lay-d) #t-bill .icard{order:8}
+body:not(.lay-d) #o-bar{order:9}
+
+/* ---- టేబుల్ / పార్సిల్ చిప్స్ */
+#t-bill .tcard{padding:10px;border-radius:20px;margin-bottom:10px}
+#t-bill .tcard>.ch{display:none}
+#t-bill .tbls{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px;margin:0}
+#t-bill .tb.prc,#t-bill .tb.add{grid-column:auto}
+#t-bill .tb{position:relative;min-width:0;min-height:54px;padding:5px 3px;border-radius:14px;border:1.5px solid var(--q-vac-b);background:var(--q-vac);color:var(--q-vac-t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:900;box-shadow:none;transition:transform .12s ease}
+#t-bill .tb .tn{font-size:17px;line-height:1.05;color:inherit;font-weight:900;white-space:nowrap}
+#t-bill .tb .tn i{font-style:normal;font-size:10px;margin-left:2px}
+#t-bill .tb small{display:block;max-width:100%;font-size:10.5px;font-weight:800;color:inherit;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-bill .tb .tm{display:none}
+#t-bill .tb.run{background:var(--q-run);border-color:var(--q-run-b);color:var(--q-run-t)}
+#t-bill .tb.prc:not(.run){background:var(--q-soft);border-color:var(--q-line);color:var(--q-tx)}
+#t-bill .tb.add{background:transparent;border:1.5px dashed var(--q-line);color:var(--mu);font-size:15px}
+#t-bill .tb.on{outline:3px solid var(--q-ring);outline-offset:2px;z-index:1}
+#t-bill .tb:active{transform:scale(.94)}
+
+/* ---- బిల్ కార్డ్ */
+#o-card.qb-card{padding:12px;border-radius:22px;background:var(--q-card);border:1px solid var(--q-line);box-shadow:var(--q-sh);margin-bottom:12px;overflow:hidden}
+#o-card .qb-ch{display:none}
+.qb-top{display:flex;gap:8px;margin-bottom:10px}
+.qb-seg{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qb-seg button{min-width:0;min-height:50px;border-radius:15px;border:1.5px solid var(--q-line);background:var(--q-card);color:var(--q-tx);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;overflow:hidden;white-space:nowrap}
+.qb-seg button span{overflow:hidden;text-overflow:ellipsis}
+.qb-seg button.on{border-color:var(--q-head);background:color-mix(in srgb,var(--q-head) 13%,transparent);color:var(--q-head)}
+[data-pr-dark] .qb-seg button.on{color:#fff;background:color-mix(in srgb,var(--q-head) 45%,transparent)}
+.qb-x{flex:none;width:50px;border-radius:15px;border:1.5px solid var(--q-line);background:var(--q-card);color:var(--q-tx);font-size:22px;font-weight:900;line-height:1}
+.qb-th,#o-lines .ol{display:grid;grid-template-columns:minmax(0,1fr) 94px 44px 56px;gap:6px;align-items:center}
+.qb-th{margin:0 -12px;padding:10px 12px;background:var(--q-head);color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.qb-th span:nth-child(2){text-align:center}.qb-th span:nth-child(3),.qb-th span:nth-child(4){text-align:right}
+#o-lines .ol{padding:9px 0;border-bottom:1px solid var(--q-line);margin:0}
+#o-lines .ol .mn{min-width:0}
+#o-lines .ol .mn b{display:block;font-size:15px;font-weight:700;line-height:1.25;color:var(--q-tx);overflow-wrap:anywhere}
+#o-lines .ol .mn small{display:block;font-size:11px;color:var(--mu);margin-top:1px}
+#o-lines .qty{display:flex;align-items:center;justify-content:center;gap:2px}
+#o-lines .qty button{width:31px;height:34px;padding:0;border-radius:10px;border:1.5px solid var(--q-line);background:var(--q-soft);color:var(--q-tx);font-size:19px;font-weight:900;line-height:1}
+#o-lines .qty .q{width:28px;min-width:0;border:0;background:none;font-size:16px;font-weight:900;color:var(--q-tx);font-variant-numeric:tabular-nums}
+#o-lines .rt{text-align:right;font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+#o-lines .ol .am{min-width:0;text-align:right;font-size:15.5px;font-weight:900;color:var(--q-tx);font-variant-numeric:tabular-nums}
+#o-lines .ol.nw{animation:qnw .9s ease}
+@keyframes qnw{0%{background:color-mix(in srgb,var(--q-in) 22%,transparent)}100%{background:transparent}}
+#o-lines .empty{padding:20px 8px;text-align:center;color:var(--mu);font-size:15px;font-weight:600;border-bottom:1px solid var(--q-line)}
+.qb-cu{display:flex;align-items:center;gap:6px;width:100%;margin-top:9px;padding:9px 11px;border-radius:13px;border:1.5px dashed var(--q-line);background:transparent;color:var(--mu);font-size:13.5px;font-weight:700;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qb-cu i{margin-left:auto;font-style:normal}
+.qb-cu.has{border-style:solid;color:var(--q-tx)}
+.qb-cuf{margin-top:8px}
+#o-card #o-tot{margin:8px 0 0;font-size:13px;line-height:1.75;padding:8px 12px;border-radius:12px}
+.qb-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px -12px 0;padding:11px 14px;background:var(--q-soft);border-top:1px solid var(--q-line);border-bottom:1px solid var(--q-line)}
+.qb-sl{min-width:0}
+.qb-sl b{display:block;font-size:16.5px;font-weight:900;color:var(--q-tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qb-sl small,.qb-sl .cnt{display:inline;font-size:11.5px;color:var(--mu);font-weight:600}
+.qb-sl .cnt:not(:empty)::before{content:' · '}
+.qb-amt{flex:none;font-size:31px;line-height:1;font-weight:900;color:var(--q-acc);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+[data-pr-dark] .qb-amt{color:var(--pd);text-shadow:0 0 18px rgba(var(--a-rgb),.45)}
+.qb-amt.bump{animation:qbump .38s ease}
+@keyframes qbump{40%{transform:scale(1.14)}}
+.qb-a1{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;margin-top:12px}
+#o-card .qb-a1 .btn{min-height:64px;margin:0;padding:6px 4px;border:0;border-radius:15px;color:#fff!important;font-size:17px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 20px -12px rgba(0,0,0,.55);text-shadow:0 1px 1px rgba(0,0,0,.18)}
+#o-card .qb-a1 .btn>span{white-space:nowrap}
+#o-card .qb-a1 .qb-cashp{font-size:15px;letter-spacing:-.2px}
+#o-card .qb-a1 .btn small{font-size:13.5px;font-weight:800;opacity:.96;font-variant-numeric:tabular-nums}
+#o-card .qb-cash{background:linear-gradient(180deg,#24ad5d,#15803d)!important}
+#o-card .qb-cashp{background:linear-gradient(180deg,#18853f,#0c5a2a)!important}
+#o-card .qb-upi{background:linear-gradient(180deg,#3d86f7,#1d4ed8)!important}
+#o-card .qb-a1 .btn:disabled{opacity:.42;filter:saturate(.55);box-shadow:none}
+#o-card .qb-a1 .btn:not(:disabled):active,#o-card .qb-a2 .btn:not(:disabled):active{transform:scale(.96)}
+.qb-a2{display:flex;gap:8px;margin-top:8px}
+#o-card .qb-a2 .btn{flex:1 1 0;min-width:0;min-height:50px;margin:0;padding:4px 6px;border-radius:15px;border:1.5px solid var(--q-line);background:var(--q-card)!important;color:var(--q-tx)!important;font-size:14.5px;font-weight:800;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#o-card .qb-a2 .btn:disabled{opacity:.45}
+#o-card .qb-a2 .qb-f{flex:0 0 54px;font-size:19px}
+#o-card .qb-a2 #o-pay b{font-size:inherit;margin-left:2px}
+body.st-wait #qb-cashp,body.st-wait .qb-a1{display:none!important}
+body.st-wait #o-card .qb-a2{flex-wrap:wrap}
+body.st-wait #o-card .qb-a2 #o-pay{order:-1;flex:1 1 100%;min-height:60px;font-size:17px;font-weight:900;border:0;color:#fff!important;background:linear-gradient(180deg,#3d86f7,#1d4ed8)!important}
+#o-card #o-last{margin-top:10px;border-radius:14px}
+
+/* ---- వాయిస్ (చిన్నగా) */
+body:not(.lay-d) #voice-box{padding:8px 12px;gap:10px;border-radius:18px;margin:0 0 10px}
+body:not(.lay-d) #voice-box .voice-btn{width:46px;height:46px;min-width:46px;font-size:21px}
+
+/* ---- వర్గాలు (పిల్స్, పక్కకు స్క్రోల్ లేదు) + వెతుకు + త్వరిత బటన్లు */
+body:not(.lay-d) #t-bill .icard{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:2px 0 0}
+body:not(.lay-d) #t-bill .icard::before{display:none!important}
+body:not(.lay-d) #t-bill .icard>.ch,body:not(.lay-d) #t-bill .icard>.note{display:none}
+.cat-row.cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;overflow:visible}
+.cat-pills .cat-btn.ct{display:inline-flex;flex-direction:row;align-items:center;gap:7px;min-height:44px;margin:0;padding:5px 15px 5px 6px;border-radius:999px;border:1.5px solid var(--q-head);background:var(--q-card);color:var(--q-tx);font-size:15px;font-weight:800;white-space:nowrap;box-shadow:none}
+.cat-pills .ct .ctp{width:32px;height:32px;flex:none;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--q-soft)}
+.cat-pills .ct .ctp .ph{width:32px!important;height:32px!important;border-radius:50%!important;margin:0!important}
+.cat-pills .ct .cte{font-style:normal;font-size:19px;line-height:32px}
+.cat-pills .ct .ctn{display:inline;font-weight:800}
+.cat-pills .ct.on{background:var(--q-head);border-color:var(--q-head);color:#fff}
+.cat-pills .ct.on .ctp{background:rgba(255,255,255,.22)}
+.cat-pills .ct:active{transform:scale(.96)}
+#t-bill .srch{gap:8px;margin-bottom:10px}
+#t-bill .srch input{min-height:48px;border-radius:15px;font-size:16px}
+.qdn{flex:none;width:52px;border-radius:15px;border:1.5px solid var(--q-line);background:var(--q-card);color:var(--q-tx);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:1px}
+.qdn small{font-size:11px;font-weight:900}
+body.lay-d .qdn{display:none}
+#t-bill .rush{flex-wrap:wrap;overflow:visible;gap:8px;padding:0;margin:0 0 10px;background:none!important;border:0!important;box-shadow:none!important}
+#t-bill .rush .rush-b{border-radius:999px;min-height:42px;padding:6px 14px;font-weight:800}
+
+/* ---- ఐటమ్ గ్రిడ్: ఫోటో కార్డులు, ఎంచుకుంటే ఆకుపచ్చ అంచు + సంఖ్య + − బటన్, ✏️ త్వరిత ఎడిట్ (ఓనర్) */
+#items-grid{align-items:start}
+body:not(.lay-d) #items-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#items-grid .ich{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:6px 2px -2px;font-size:15px;font-weight:900;color:var(--q-tx)}
+#items-grid .ich:first-child{margin-top:0}
+#items-grid .ich small{font-size:11.5px;font-weight:800;color:var(--mu);background:var(--q-soft);border:1px solid var(--q-line);border-radius:999px;padding:1px 8px}
+#items-grid .ich::after{content:'';flex:1;height:1px;background:var(--q-line)}
+body:not(.lay-d) #items-grid.q3{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#items-grid .ic{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:0;margin:0;padding:0!important;border-radius:16px;border:1.5px solid var(--q-line);background:var(--q-card);overflow:hidden;box-shadow:var(--q-sh);text-align:left;transition:transform .12s ease,box-shadow .2s ease,border-color .2s ease}
+#items-grid .ic .nmb{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;flex:1 1 auto;margin:0;padding:0 0 8px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#items-grid .ic .ph{display:block;width:100%!important;height:auto!important;aspect-ratio:1/1!important;margin:0!important;border-radius:0!important;background-color:var(--q-soft)}
+#items-grid .ic .nm{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:7px 7px 0;font-size:12.5px;font-weight:800;line-height:1.22;color:var(--q-tx);overflow-wrap:anywhere}
+#items-grid.q3 .ic .nm{font-size:14px}
+#items-grid .ic .pr{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 7px 0;margin-top:auto}
+#items-grid .ic .pr b{font-size:16px;font-weight:900;color:var(--q-acc);white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-pr-dark] #items-grid .ic .pr b{color:var(--pd)}
+#items-grid .ic .pr b i{font-size:10px;font-style:normal;font-weight:700;opacity:.85}
+#items-grid .ic .pr small{max-width:100%;font-size:10.5px;font-weight:700;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#items-grid .ic .pr small:empty{display:none}
+#items-grid .ic.in{border-color:var(--q-in);box-shadow:0 0 0 1.5px var(--q-in),0 12px 26px -14px var(--q-in)}
+#items-grid .ic .qb{position:absolute;top:6px;left:6px;right:auto;z-index:3;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--q-in);color:#fff;font:900 13px/26px system-ui,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.28);animation:qpop .3s ease}
+@keyframes qpop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+#items-grid .ic .icm{position:absolute;right:6px;top:0;margin-top:calc(100% - 44px);z-index:3;width:38px;height:38px;padding:0;border-radius:50%;border:0;background:#fff;color:#dc2626;font-size:26px;font-weight:900;line-height:38px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#items-grid .ic .ice{position:absolute;top:6px;right:6px;z-index:3;width:28px;height:28px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.93);font-size:13px;line-height:28px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#items-grid .ic .icd{position:absolute;left:6px;top:0;margin:calc(100% - 25px) 0 0!important;z-index:2;padding:2px 6px;border-radius:7px;background:rgba(15,23,42,.72)!important;color:#fff!important;font:800 10px/1.3 var(--f-num)!important;letter-spacing:.03em}
+#items-grid .ic.in .icd,#items-grid .ic.in .ph0 em{visibility:hidden}
+#items-grid .ic .lowb{top:6px;left:50%;transform:translateX(-50%);font-size:9.5px;padding:1px 6px;white-space:nowrap}
+#items-grid .ic.out .ph{filter:grayscale(1);opacity:.5}
+#items-grid .ic.out .pr small{color:var(--er);font-weight:800}
+#items-grid .ic:active{transform:scale(.97)}
+#items-grid .ic.fl{animation:qfl .6s ease}
+@keyframes qfl{0%{box-shadow:0 0 0 0 rgba(22,163,74,.75)}100%{box-shadow:0 0 0 16px rgba(22,163,74,0)}}
+#items-grid .ph0{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(150deg,#e5e7eb,#9ca3af)}
+#items-grid .ph0 b{font-size:34px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+#items-grid.q3 .ph0 b{font-size:42px}
+#items-grid .ph0 em{font:800 10.5px/1 var(--f-num);font-style:normal;letter-spacing:.04em;padding:3px 7px;border-radius:7px;background:rgba(0,0,0,.28);color:#fff}
+#items-grid .ph0[data-c="liq"]{background:linear-gradient(150deg,#fde7c8,#c2410c)}
+#items-grid .ph0[data-c="beer"]{background:linear-gradient(150deg,#fef3c7,#d97706)}
+#items-grid .ph0[data-c="food"]{background:linear-gradient(150deg,#fee2e2,#dc2626)}
+#items-grid .ph0[data-c="drink"]{background:linear-gradient(150deg,#e0e7ff,#4f46e5)}
+#items-grid .ph0[data-c="water"]{background:linear-gradient(150deg,#e0f2fe,#0284c7)}
+#items-grid .ic .chps{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 6px 7px;margin:0}
+#items-grid.q3 .ic.oa:not(.zs) .chps{grid-template-columns:repeat(3,1fr)}
+#items-grid .ic .chp{display:flex;align-items:center;justify-content:center;gap:3px;min-height:30px;margin:0;padding:2px;border-radius:10px;border:1.5px solid var(--q-head);background:color-mix(in srgb,var(--q-head) 8%,var(--q-card));color:var(--q-head);font-size:12.5px;font-weight:900;white-space:nowrap}
+[data-pr-dark] #items-grid .ic .chp{background:rgba(255,255,255,.04);color:var(--pd);border-color:rgba(var(--a-rgb),.45)}
+#items-grid .ic .chp.o{grid-column:1/-1;border-style:dashed}
+#items-grid .ic.zs .chps{grid-template-columns:1fr}
+#items-grid .ic.zs .chp{justify-content:space-between;padding:2px 8px;font-size:12px}
+#items-grid .ic .chp:active{transform:scale(.94)}
+body.lay-d #items-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+
+/* ---- కింద బిల్ బార్ (స్క్రోల్ చేసినప్పుడు) + నావిగేషన్ — గ్లాస్ */
+.obar{left:10px;right:10px;border-radius:18px;background:var(--q-head);box-shadow:0 16px 34px -12px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.obar b{font-size:17px;font-variant-numeric:tabular-nums}
+body.has-bar .stfab{bottom:calc(142px + env(safe-area-inset-bottom))}
+.bnav{background:var(--q-nav)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--q-line)}
+.bnav button{font-size:12px;font-weight:700}
+.bnav button b{font-size:22px}
+.bnav button.on{color:var(--q-acc)}
+[data-pr-dark] .bnav button.on{color:var(--pd)}
+.bnav button.on:before{left:22%;right:22%;height:3px;background:var(--q-head)}
+
+/* ---- మొత్తం యాప్: మెత్తని మూలలు + నీడలు (లైట్ థీమ్‌లు) */
+html:not([data-pr-dark]) .card{border-radius:18px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 22px -16px rgba(15,23,42,.22)}
+html:not([data-pr-dark]) input,html:not([data-pr-dark]) select,html:not([data-pr-dark]) textarea{border-radius:12px}
+@media (max-width:360px){.qb-th,#o-lines .ol{grid-template-columns:minmax(0,1fr) 88px 0 52px;gap:4px}.qb-th span:nth-child(3),#o-lines .rt{visibility:hidden}.qb-amt{font-size:27px}#o-card .qb-a1 .btn{font-size:15.5px}}
+/* ================= v5.9 🖼 ఫోటో సైజులు — పెద్ద (ph-l) · మధ్యస్థ (ph-m, డిఫాల్ట్) · చిన్న (ph-s) · ఆఫ్ (ph-off) =================
+   బిల్లింగ్ ఐటమ్ కార్డులు: M / S = మధ్యలో చిన్న చతురస్ర ఫోటో (కత్తిరించదు, సాగదీయదు) · ఆఫ్ = పైన వర్గం రంగు పట్టీ + పేరు
+   సంఖ్య బ్యాడ్జ్ / − / ✏️ / కోడ్ — ప్రతి సైజులోనూ పేరు మీద పడకుండా */
+#items-grid .ic[data-c="liq"]{--cc:#c2410c}#items-grid .ic[data-c="beer"]{--cc:#d97706}#items-grid .ic[data-c="food"]{--cc:#dc2626}#items-grid .ic[data-c="drink"]{--cc:#4f46e5}#items-grid .ic[data-c="water"]{--cc:#0284c7}
+#items-grid .ic .icd0{display:none}
+#items-grid .ic.low .pr small{color:#c2410c;font-weight:800}
+[data-pr-dark] #items-grid .ic.low .pr small{color:#fbbf24}
+body.ph-m #items-grid{--phw:64%}
+body.ph-s #items-grid{--phw:40%}
+body.ph-m #items-grid .ic .nmb>.ph,body.ph-s #items-grid .ic .nmb>.ph{width:var(--phw)!important;height:auto!important;aspect-ratio:1/1!important;margin:8px auto 0!important;border-radius:14px!important;box-shadow:0 6px 14px -9px rgba(0,0,0,.55)}
+body.ph-s #items-grid .ic .nmb>.ph{min-width:32px;margin-top:7px!important;border-radius:10px!important}
+body.ph-m #items-grid .ic .nm,body.ph-s #items-grid .ic .nm{text-align:center;padding-top:6px}
+body.ph-m #items-grid .ic .pr,body.ph-s #items-grid .ic .pr{align-items:center}
+body.ph-m #items-grid .ph0 b{font-size:24px}
+body.ph-m #items-grid.q3 .ph0 b{font-size:30px}
+body.ph-s #items-grid .ph0 b{font-size:16px}
+body.ph-s #items-grid.q3 .ph0 b{font-size:21px}
+body.ph-m #items-grid .ph0 em,body.ph-s #items-grid .ph0 em{display:none}
+body.ph-m #items-grid .ic .icd,body.ph-s #items-grid .ic .icd{display:block;top:5px;left:4px;margin:0!important}
+body.ph-m #items-grid .ic .nmb>.ph{margin-top:10px!important}
+body.ph-m #items-grid .ic .qb{top:4px;left:4px;height:24px;min-width:24px;padding:0 6px;border-radius:12px;font-size:13px;line-height:24px}
+body.ph-m #items-grid .ic .icm{top:3px;right:3px;margin-top:0;width:30px;height:30px;font-size:21px;line-height:29px}
+body.ph-m #items-grid .ic .ice{top:4px;right:4px;width:26px;height:26px;font-size:12px;line-height:26px}
+/* S: ఫోటో చిన్నది — బ్యాడ్జ్ / − / ✏️ / కోడ్ ఫోటోకు రెండు పక్కల ఖాళీలో (ఫోటోను కప్పవు) */
+body.ph-s #items-grid .ic .qb{top:8px;left:3px;height:20px;min-width:20px;padding:0 5px;border-radius:10px;font-size:11.5px;line-height:20px}
+body.ph-s #items-grid .ic .icm{top:6px;right:2px;margin-top:0;width:25px;height:25px;font-size:19px;line-height:24px}
+body.ph-s #items-grid .ic .ice{top:7px;right:3px;width:22px;height:22px;font-size:11px;line-height:22px}
+body.ph-s #items-grid .ic .icd{top:9px;left:3px;padding:1px 4px;font-size:9px!important;letter-spacing:0}
+body.ph-m #items-grid .ic.in .ice,body.ph-s #items-grid .ic.in .ice,body.ph-off #items-grid .ic.in .ice{display:none}
+body.ph-m #items-grid .ic .lowb,body.ph-s #items-grid .ic .lowb,body.ph-off #items-grid .ic .lowb{display:none}
+body.ph-off #items-grid .ic .nmb>.ph{display:none!important}
+body.ph-off #items-grid .ic .nmb{padding-top:26px}
+body.ph-off #items-grid .ic::before{content:'';position:absolute;left:0;right:0;top:0;height:26px;background:color-mix(in srgb,var(--cc,#64748b) 15%,var(--q-card));border-bottom:1px solid color-mix(in srgb,var(--cc,#64748b) 30%,transparent);pointer-events:none}
+body.ph-off #items-grid .ic::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--cc,#64748b);pointer-events:none}
+body.ph-off #items-grid .ic .nm{font-size:13px;padding-top:6px}
+body.ph-off #items-grid.q3 .ic .nm{font-size:14.5px}
+body.ph-off #items-grid .ic .icd{display:block;top:5px;left:5px;margin:0!important}
+body.ph-off #items-grid .ic .qb{top:3px;left:4px;height:20px;min-width:20px;padding:0 6px;border-radius:10px;font-size:12px;line-height:20px}
+body.ph-off #items-grid .ic .icm{top:1px;right:2px;margin-top:0;width:24px;height:24px;font-size:19px;line-height:23px}
+body.ph-off #items-grid .ic .ice{top:2px;right:3px;width:22px;height:22px;font-size:11px;line-height:22px;background:transparent;box-shadow:none}
+body.lay-d #qb-dens{display:flex}
+#qb-dens small{margin-left:1px}
+
+/* ---- 🖼 ఫోటోలు & వ్యూ షీట్ (బిల్లింగ్ / కస్టమర్ మెనూ కార్డ్) */
+#phz .phz-sec{border:1.5px solid var(--q-line);border-radius:16px;padding:12px;margin:10px 0;background:var(--q-soft)}
+#phz .phz-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+#phz .phz-h b{font-size:15px;color:var(--q-tx)}
+#phz .phz-h small{font-size:11.5px;color:var(--mu);font-weight:700;text-align:right}
+#phz .phz-oo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+#phz .phz-oo button{min-height:44px;border-radius:12px;border:1.5px solid var(--q-line);background:var(--q-card);color:var(--q-tx);font-size:14px;font-weight:800}
+#phz .phz-oo button.on{background:var(--q-head);border-color:var(--q-head);color:#fff}
+#phz .phz-sz{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;transition:opacity .2s}
+#phz .phz-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-height:80px;padding:8px 4px;border-radius:12px;border:1.5px solid var(--q-line);background:var(--q-card);color:var(--q-tx);font-size:13px;font-weight:800}
+#phz .phz-b.on{border-color:var(--q-head);box-shadow:inset 0 0 0 2px var(--q-head)}
+#phz .phz-i{display:flex;align-items:center;justify-content:center;width:40px;height:40px}
+#phz .phz-i i{display:block;width:26px;height:26px;border-radius:6px;background:linear-gradient(150deg,#fde68a,#f97316)}
+#phz .phz-i.zs i{width:15px;height:15px;border-radius:4px}
+#phz .phz-i.zl i{width:38px;height:38px;border-radius:8px}
+#phz .phz-sec.isoff .phz-sz{opacity:.45}
+#phz .phz-h2{font-size:13px;font-weight:800;margin:10px 0 6px;color:var(--q-tx)}
+#phz .phz-c{margin-bottom:0}
+
+/* ---- 🛒 రోజువారీ సప్లయర్ ఆర్డర్ */
+.so-sub{margin:-2px 0 10px;font-size:12.5px;color:var(--mu);line-height:1.45}
+.so-r{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--q-line);border-radius:14px;background:var(--q-card);margin:0 0 8px}
+.so-r.due{border-color:#16a34a;box-shadow:inset 0 0 0 1px #16a34a;background:color-mix(in srgb,#16a34a 8%,var(--q-card))}
+.so-ri{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.so-ri b{font-size:15px;color:var(--q-tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-ri small{font-size:12px;color:var(--mu);line-height:1.35}
+.so-sd{font-style:normal;font-size:12px;font-weight:800;color:var(--mu)}
+.so-sd.due{color:#15803d}.so-sd.ok{color:#0f766e}
+[data-pr-dark] .so-sd.due{color:#4ade80}[data-pr-dark] .so-sd.ok{color:#5eead4}
+.so-ra{display:flex;gap:6px;flex:none}
+.so-r button.so-wa{margin:0;border:0;border-radius:11px;padding:10px 12px;background:#16a34a;color:#fff;font-size:13.5px;font-weight:800}
+.so-r button.so-e{margin:0;border:1.5px solid var(--q-line);border-radius:11px;padding:8px 10px;background:var(--q-soft);font-size:14px}
+.so-card button.so-add{display:block;width:100%;margin:4px 0 0;padding:11px;border-radius:12px;border:1.5px dashed var(--q-head);background:transparent;color:var(--q-tx);font-size:14px;font-weight:800}
+.so-empty{margin:0 0 8px;padding:12px;border:1.5px dashed var(--q-line);border-radius:12px;color:var(--mu);font-size:13px;text-align:center}
+#so-ed .so-ir{display:grid;grid-template-columns:minmax(0,1fr) 60px 92px 34px;gap:6px;margin:0 0 6px}
+#so-ed .so-ir input,#so-ed .so-ir select{min-width:0;margin:0;padding-left:8px;padding-right:4px}
+#so-ed .so-ix{border:0;border-radius:10px;background:var(--q-soft);color:#dc2626;font-size:15px;font-weight:900}
+.so-dw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.so-dw button{min-height:40px;padding:0;border-radius:10px;border:1.5px solid var(--q-line);background:var(--q-card);color:var(--q-tx);font-size:12px;font-weight:800}
+.so-dw button.on{background:var(--q-head);border-color:var(--q-head);color:#fff}
+.so-chk{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:13px;color:var(--q-tx)}
+.so-chk input{width:20px;height:20px;flex:none;margin:0}
+.so-pvd{margin:10px 0 4px;padding:8px 10px;border:1.5px solid var(--q-line);border-radius:12px;background:var(--q-soft)}
+.so-pvd summary{font-size:13px;font-weight:800;color:var(--q-tx);cursor:pointer}
+.so-pvd pre{margin:8px 0 0;padding:10px 12px;border-radius:10px 10px 10px 2px;background:#dcf8c6;color:#111b21;font:13.5px/1.45 system-ui,sans-serif;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+#so-snd .so-meta{margin:-4px 0 10px;font-size:12.5px;color:var(--mu)}
+#so-snd .so-ok{color:#16a34a}
+#so-snd .so-tr{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--q-line)}
+#so-snd .so-tn{font-size:14.5px;font-weight:800;color:var(--q-tx);overflow-wrap:anywhere}
+#so-snd .so-tr.z .so-tn{opacity:.45;text-decoration:line-through}
+#so-snd .so-st{display:flex;align-items:center;gap:4px}
+#so-snd .so-st button{width:36px;height:36px;padding:0;border-radius:10px;border:1.5px solid var(--q-line);background:var(--q-card);color:var(--q-tx);font-size:19px;font-weight:900}
+#so-snd .so-st input{width:56px;height:36px;margin:0;padding:0 2px;text-align:center;font-size:15px;font-weight:800}
+#so-snd .so-tr small{font-size:12px;font-weight:700;color:var(--mu);overflow-wrap:anywhere}
+.so-acts .btn-wa{grid-column:1/-1;min-height:50px;font-size:16px}
+.sysb.sob .btn{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+body.is-staff #hm-so{display:none!important}
 </style>
 </head>
 <body>
@@ -1380,27 +1686,29 @@ html.pre-gate #gx-pre{display:flex;position:fixed;inset:0;z-index:2147483000;bac
   <h1><span class="nm" id="hdr-name" dir="auto">Permit Room</span><small id="hdr-sub" dir="auto"></small></h1>
   <span class="hud-clock" id="hud-clock" aria-hidden="true"></span>
   <span class="net" id="net-st" title="Offline" hidden>📴</span>
-  <button type="button" id="headerLayoutToggleBtn" class="hb hb-x" onclick="toggleDeviceLayout()" title="డెస్క్‌టాప్ వ్యూకి మారండి" aria-label="డెస్క్‌టాప్ వ్యూకి మారండి"><b>💻</b><span class="hb-t">డెస్క్‌టాప్</span></button>
-  <button type="button" id="theme-toggle-btn" class="hb hb-x" onclick="openThemePicker()" title="థీమ్ మార్చండి" aria-label="థీమ్ మార్చండి"><b>🎨</b><span class="hb-t" data-i18n="hb_theme">థీమ్</span></button>
-  <button type="button" class="hb" id="lang-open" aria-label="Language">🌐</button>
+  <button type="button" class="hb hst" id="hdr-st" data-st="ok" aria-label="Status"><i></i></button>
   <button type="button" class="hb pr" id="bt-btn" aria-label="Printer" data-st="off">🖨️<i class="dot"></i><i class="bdg" id="pr-q" hidden></i></button>
   <button type="button" class="hb" id="role-btn" aria-label="Owner / Staff"></button>
+  <button type="button" class="hb hmn" id="hdr-mn" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button>
+  <div class="hdr-menu" id="hdr-menu" role="menu" hidden>
+    <button type="button" id="theme-toggle-btn" class="hb hb-x" onclick="openThemePicker()" title="థీమ్ మార్చండి" aria-label="థీమ్ మార్చండి"><b>🎨</b><span class="hb-t" data-i18n="hb_theme">థీమ్</span></button>
+    <button type="button" class="hb" id="lang-open" aria-label="Language"><b>🌐</b><span class="hb-t" data-bzk="hm_lang">భాష</span></button>
+    <button type="button" class="hb" id="hm-ph" aria-label="Photo size"><b>🖼</b><span class="hb-t" data-bzk="hm_ph">ఫోటో సైజు</span></button>
+    <button type="button" class="hb" id="hm-so" aria-label="Daily order"><b>🛒</b><span class="hb-t" data-bzk="so_hd">రోజువారీ ఆర్డర్</span></button>
+    <button type="button" id="headerLayoutToggleBtn" class="hb hb-x" onclick="toggleDeviceLayout()" title="డెస్క్‌టాప్ వ్యూకి మారండి" aria-label="డెస్క్‌టాప్ వ్యూకి మారండి"><b>💻</b><span class="hb-t">డెస్క్‌టాప్</span></button>
+  </div>
 </header>
 
 <main class="wrap">
   <!-- ============ 1. బిల్లింగ్ ============ -->
-  <section id="t-bill" class="tab on app-container">
+  <section id="t-bill" class="tab on app-container qt">
    <div class="bill-main items-grid-container">
     <div id="sys-banners"></div>
     <div class="bsum" id="b-sum"></div>
     <div class="card pcard" id="pb-card" hidden></div>
-    <div class="card">
-      <div class="ch"><h2 data-i18n="tables_h">📍 టేబుల్ ఎంచుకోండి</h2><span class="sid" id="b-no"></span></div>
+    <div class="card tcard">
+      <div class="ch"><h2 data-i18n="tables_h">📍 టేబుల్ ఎంచుకోండి</h2></div>
       <div class="tbls" id="tbls"></div>
-      <div class="g2">
-        <div><label for="o-nm" data-i18n="cust_name">కస్టమర్ పేరు (ఐచ్ఛికం)</label><input id="o-nm" type="text" autocomplete="off" data-i18n-ph="cust_name_ph" placeholder="బకాయి ఉంటే పేరు"></div>
-        <div><label for="o-ph" data-i18n="mobile">మొబైల్ (WhatsApp)</label><input id="o-ph" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" data-i18n-ph="ph_10" placeholder="10 అంకెలు"></div>
-      </div>
     </div>
 
     <div class="voice-box" id="voice-box">
@@ -1438,10 +1746,10 @@ html.pre-gate #gx-pre{display:flex;position:fixed;inset:0;z-index:2147483000;bac
     </div>
     <div class="vp" id="v-pend" hidden></div>
 
-    <div class="card">
+    <div class="card icard">
       <div class="ch"><h2 data-i18n="items_h">🍻 లిక్కర్ & స్నాక్స్</h2><span class="cnt" id="it-cnt"></span></div>
-      <div class="cat-row cat-grid" id="b-cats"></div>
-      <div class="srch"><input id="b-q" type="search" enterkeyhint="done" autocomplete="off" data-i18n-ph="item_search" placeholder="🔍 ఐటమ్ వెతకండి"><button type="button" id="b-qx" class="qx" aria-label="Clear" hidden>✕</button></div>
+      <div class="cat-row cat-pills" id="b-cats"></div>
+      <div class="srch"><input id="b-q" type="search" enterkeyhint="done" autocomplete="off" data-i18n-ph="item_search" placeholder="🔍 ఐటమ్ వెతకండి"><button type="button" id="b-qx" class="qx" aria-label="Clear" hidden>✕</button><button type="button" id="qb-dens" class="qdn" aria-label="Photos &amp; view">🖼<small>M</small></button></div>
       <div id="evening-rush-bar" class="rush" role="group" aria-label="Evening rush">
         <button type="button" class="rush-b hot" onclick="addQuickPermitEssentials('combo_set')" data-i18n="rush_combo">⚡ సోడా+గ్లాస్+వాటర్ (₹25)</button>
         <button type="button" class="rush-b" onclick="addQuickPermitEssentials('glass')" data-i18n="rush_glass">+ జంబో గ్లాస్ (₹5)</button>
@@ -1454,19 +1762,35 @@ html.pre-gate #gx-pre{display:flex;position:fixed;inset:0;z-index:2147483000;bac
 
    </div>
 
-    <div class="card billing-cart-panel" id="o-card">
-      <div class="ch"><h2 id="o-title"></h2><span class="cnt" id="o-meta"></span></div>
-      <div id="o-lines"></div>
-      <div class="bill-tot" id="o-tot" hidden></div>
-      <div class="payq">
-        <button type="button" class="btn btn-cash" id="o-cash">💵 <span data-i18n="q_cash">నగదు</span></button>
-        <button type="button" class="btn btn-upi" id="o-upi">📱 <span data-i18n="q_upi">UPI QR</span></button>
+    <div class="card billing-cart-panel qb-card" id="o-card">
+      <div class="qb-top">
+        <div class="qb-seg" role="group">
+          <button type="button" id="qs-t" data-qs="t" aria-pressed="true">🪑 <span id="qs-tl">టేబుల్</span></button>
+          <button type="button" id="qs-p" data-qs="p" aria-pressed="false">🛍️ <span id="qs-pl">పార్సిల్</span></button>
+        </div>
+        <button type="button" class="qb-x" id="o-more" data-bzk-aria="qb_opts" aria-label="More">⋯</button>
       </div>
-      <button type="button" class="btn btn-p full big" id="o-pay">💳</button>
-      <div class="btn-row mt8">
-        <button type="button" class="btn btn-sec btn-sm" id="o-pre">🧾 <span data-i18n="btn_pre">ప్రీ-బిల్</span></button>
-        <button type="button" class="btn btn-sec btn-sm" id="o-kot" hidden>🍳 KOT</button>
-        <button type="button" class="btn btn-sec btn-sm" id="o-more">⋯ <span data-i18n="btn_more">మరిన్ని</span></button>
+      <div class="ch qb-ch"><h2 id="o-title"></h2></div>
+      <div class="qb-th" aria-hidden="true"><span data-bzk="qb_item">ఐటమ్</span><span data-bzk="qb_qty">సంఖ్య</span><span data-bzk="qb_rate">ధర</span><span data-bzk="qb_tot">మొత్తం</span></div>
+      <div id="o-lines"></div>
+      <button type="button" class="qb-cu" id="qb-cu">👤</button>
+      <div class="g2 qb-cuf" id="qb-cuf" hidden>
+        <div><label for="o-nm" data-i18n="cust_name">కస్టమర్ పేరు (ఐచ్ఛికం)</label><input id="o-nm" type="text" autocomplete="off" data-i18n-ph="cust_name_ph" placeholder="బకాయి ఉంటే పేరు"></div>
+        <div><label for="o-ph" data-i18n="mobile">మొబైల్ (WhatsApp)</label><input id="o-ph" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" data-i18n-ph="ph_10" placeholder="10 అంకెలు"></div>
+      </div>
+      <div class="bill-tot" id="o-tot" hidden></div>
+      <div class="qb-sum"><div class="qb-sl"><b id="qb-tok"></b><small id="b-no"></small><span class="cnt" id="o-meta"></span></div><b class="qb-amt" id="qb-amt">₹0</b></div>
+      <div class="qb-a1">
+        <button type="button" class="btn btn-cash qb-cash" id="o-cash"><span>💵 <span data-i18n="q_cash">నగదు</span></span><small id="qb-ca">₹0</small></button>
+        <button type="button" class="btn qb-cashp" id="qb-cashp"><span>🖨️ <span data-bzk="qb_cp">నగదు + ప్రింట్</span></span><small data-bzk="qb_rc">రసీదు</small></button>
+        <button type="button" class="btn btn-upi qb-upi" id="o-upi">📲 UPI<small>QR</small></button>
+      </div>
+      <div class="qb-a2">
+        <button type="button" class="btn qb-s" id="qb-clr">🗑️ <span data-bzk="qb_clr">క్లియర్</span></button>
+        <button type="button" class="btn qb-s" id="o-pre">🧾 <span data-i18n="btn_pre">ప్రీ-బిల్</span></button>
+        <button type="button" class="btn qb-s" id="o-kot" hidden>🍳 KOT</button>
+        <button type="button" class="btn qb-s" id="o-pay">💳</button>
+        <button type="button" class="btn qb-s qb-f" id="qb-find" aria-label="Search">🔍</button>
       </div>
       <div id="o-last" class="banner mt8" hidden></div>
       <div class="kbd-hint" data-i18n-html="kbd_hint"><kbd>F2</kbd> కొత్త బిల్ · <kbd>Enter</kbd> చెల్లింపు &amp; ప్రింట్ · <kbd>F8</kbd> క్లౌడ్ బ్యాకప్</div>
@@ -1733,7 +2057,7 @@ html.pre-gate #gx-pre{display:flex;position:fixed;inset:0;z-index:2147483000;bac
       <button type="button" class="btn btn-danger full mt8" id="c-wipe" data-i18n="btn_wipe">🗑️ ఈ యాప్ డేటా మొత్తం తొలగించు</button>
       <div class="note left" data-i18n="iso_note"></div>
     </div>
-    <div class="note">Permit Room v5.7.4 · 2046 Edition · offline-first PWA</div>
+    <div class="note">Permit Room v5.9.0 · 2046 Edition · offline-first PWA</div>
   </section>
 </main>
 
@@ -1941,6 +2265,7 @@ const QR = (() => {
 #cats button.on{border-color:var(--a);background:var(--a);color:#fff}
 #cats .ctp{width:46px;height:46px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #cats .ctp .ph{width:46px!important;height:46px!important;border-radius:12px}
+body.mz-off .r>.ph{display:none}body.mz-s .r>.ph{width:54px;height:54px;border-radius:10px}body.mz-s .r{padding-top:7px;padding-bottom:7px}body.mz-m .r>.ph{width:74px;height:74px;border-radius:11px}body.mz-m .r{padding-top:8px;padding-bottom:8px}
 #cats .cte{font-style:normal;font-size:34px;line-height:46px}
 #cats .ctn{display:flex;flex-direction:column}#cats .ctn small{font-size:11px;opacity:.8;font-weight:600}
 .cgh{display:none!important}
@@ -1989,12 +2314,14 @@ $('wt').textContent=two(W.total,'Total');$('qrb').textContent='📲 '+two((W.lt|
 const CR={};(W.cats||[]).forEach((c,k)=>{CR[c[0]]=k;});IT=IT.map((x,k)=>[x,k]).sort((a,b)=>((CR[a[0].c]??99)-(CR[b[0].c]??99))||a[1]-b[1]).map(x=>x[0]);
 const OP=[];IT.forEach(i=>{if(i.z&&i.z.length)i.z.forEach((z,j)=>OP.push({k:encodeURIComponent(i.id)+'@'+j,id:i.id,u:Number(z[2])>0?Number(z[2]):1,n:i.n,l:z[0],p:z[1]}));else OP.push({k:encodeURIComponent(i.id),id:i.id,u:1,n:i.n,l:'',p:i.p,oa:i.oa?1:0});});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const pic=i=>i.im?'<i class="ph" style="background-image:url('+i.im+')"></i>':(i.ph!=null?'<i class="ph" style="background-image:url('+PHS+');background-size:'+PHC[0]*100+'% '+PHC[1]*100+'%;background-position:'+((i.ph%PHC[0])/(PHC[0]-1)*100).toFixed(3)+'% '+(Math.floor(i.ph/PHC[0])/(PHC[1]-1)*100).toFixed(3)+'%"></i>':'');
+// v5.9: ఫోటో సైజు షాప్ ఎంచుకున్నది (W.phz = off/s/m/l; డిఫాల్ట్ చిన్నవి → ఒకే స్క్రీన్‌లో ఎక్కువ ఐటమ్స్)
+const MZ=['off','s','m','l'].includes(W.phz)?W.phz:'s';['off','s','m','l'].forEach(z=>document.body.classList.toggle('mz-'+z,z===MZ));
+const pic=i=>MZ==='off'?'':i.im?'<i class="ph" style="background-image:url('+i.im+')"></i>':(i.ph!=null?'<i class="ph" style="background-image:url('+PHS+');background-size:'+PHC[0]*100+'% '+PHC[1]*100+'%;background-position:'+((i.ph%PHC[0])/(PHC[0]-1)*100).toFixed(3)+'% '+(Math.floor(i.ph/PHC[0])/(PHC[1]-1)*100).toFixed(3)+'%"></i>':'');
 const qb=n=>'<div class="q"><button data-d="-1" data-i="'+n+'">−</button><span id="c_'+n+'">0</span><button data-d="1" data-i="'+n+'">+</button></div>';
 const cdc=i=>i.cd?' <span class="cdc">'+esc(i.cd)+'</span>':'';
 let oi=0,lastC=null;const cIn=(W.cats||[]).filter(c=>IT.some(i=>i.c===c[0]));const hd=i=>{if(!cIn.length||i.c===lastC)return '';lastC=i.c;const c=cIn.find(x=>x[0]===i.c)||['other','📦','Other'];return '<div class="chd" id="cg_'+esc(c[0])+'">'+esc(c[1]+' '+c[2])+'</div>';};
 // v5.7.2: వర్గాలు = ఫోటో టైల్స్ గ్రిడ్ (పక్కకు స్క్రోల్ లేదు); నొక్కితే ఆ వర్గం ఐటమ్స్ మాత్రమే
-const cPic=c=>{const i=IT.find(x=>x.c===c&&(x.im||x.ph!=null));return i?pic(i):'<i class="cte">'+esc(c==='all'?'🍽️':(cIn.find(x=>x[0]===c)||[0,'📦'])[1])+'</i>';};
+const cPic=c=>{const i=MZ!=='off'&&IT.find(x=>x.c===c&&(x.im||x.ph!=null));return i?pic(i):'<i class="cte">'+esc(c==='all'?'🍽️':(cIn.find(x=>x[0]===c)||[0,'📦'])[1])+'</i>';};
 const cNm=s=>{const p=String(s).split(' / ');return '<b>'+esc(p[0])+'</b>'+(p[1]?'<small>'+esc(p[1])+'</small>':'');};
 $('cats').innerHTML=cIn.length>1?[['all','🍽️',two((W.lt||{}).all,'All')]].concat(cIn).map(c=>'<button data-cg="'+esc(c[0])+'"'+(c[0]==='all'?' class="on"':'')+'><span class="ctp">'+cPic(c[0])+'</span><span class="ctn">'+cNm(c[2])+'</span></button>').join(''):'';$('cats').style.display=cIn.length>1?'':'none';
 $('list').innerHTML=IT.map(i=>{const H=hd(i);if(i.z&&i.z.length)return H+'<div class="r">'+pic(i)+'<div><b class="in">'+esc(i.n)+'</b>'+cdc(i)+'<small>'+(i.e?esc(i.e):'')+'</small></div></div>'+i.z.map(z=>'<div class="zi"><span>'+esc(z[0])+'<em class="av" id="a_'+oi+'"></em></span><b>₹'+z[1]+'</b>'+qb(oi++)+'</div>').join('');if(i.oa){const n=oi++,cs=(i.ch&&i.ch.length?i.ch:[1,2,3,5].map(m=>m*i.p));return H+'<div class="r oar">'+pic(i)+'<div><b class="in">'+esc(i.n)+'</b>'+cdc(i)+(i.e?'<small>'+esc(i.e)+'</small>':'')+'<span class="pz">₹'+i.p+' <small>/ '+esc(two((W.lt||{}).unit,'unit'))+'</small></span><em class="av" id="a_'+n+'"></em><b class="oas" id="c_'+n+'"></b></div></div><div class="oac" data-o="'+n+'">'+cs.map(v=>'<button data-oa="'+n+'" data-v="'+v+'">₹'+v+'</button>').join('')+'<button class="oo" data-oa="'+n+'" data-v="">'+esc(two((W.lt||{}).oth,'Other'))+'</button></div>';}
@@ -2167,7 +2494,7 @@ __ES__</body></html></script>
 <script>
 'use strict';
 
-const APP = { ns: 'PERMIT_ROOM_PRO_V1', lsp: 'PERMIT_ROOM_PRO_V1_', legacy: ['stock', 'orders'], file: 'permit_room', ver: '5.7.4', schema: 2 };
+const APP = { ns: 'PERMIT_ROOM_PRO_V1', lsp: 'PERMIT_ROOM_PRO_V1_', legacy: ['stock', 'orders'], file: 'permit_room', ver: '5.9.0', schema: 2 };
 const BOOT_T = Date.now();
 
 // ---------------------------------------------------------------- లోపాల నమోదు — ఏ లోపం వచ్చినా యాప్ ఆగదు, పని కొనసాగుతుంది
@@ -2621,6 +2948,8 @@ function applyI18n(lang) {
   $$('[data-i18n-html]').forEach(el => { el.innerHTML = tt(el.dataset.i18nHtml); });
   $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', tt(el.dataset.i18nAria)); });
   $$('[data-i18n-title]').forEach(el => { el.title = tt(el.dataset.i18nTitle); });
+  $$('[data-bzk]').forEach(el => { try { el.textContent = bz(el.dataset.bzk); } catch (e) {} });
+  $$('[data-bzk-aria]').forEach(el => { try { el.setAttribute('aria-label', bz(el.dataset.bzkAria)); } catch (e) {} });
   LANG_HOOKS.forEach(f => { try { f(); } catch (e) {} });
 }
 function printHtml(html) {
@@ -3866,6 +4195,7 @@ function applyRole() {
   const no = typeof stNo === 'function' ? stNo() : (typeof STAFF_NO !== 'undefined' ? STAFF_NO : []);
   if (isStaff() && typeof curTab !== 'undefined' && no.includes(curTab)) switchTab(typeof stHome === 'function' ? stHome() : 'bill');
   const b = $('role-btn'); if (b) { b.textContent = tt(isStaff() ? 'role_staff' : 'role_owner'); b.setAttribute('aria-label', tt(isStaff() ? 'role_staff_l' : 'role_owner_l')); }
+  try { if (DB.ready && $('hdr-sub')) hdrPaint(); } catch (e) {}
 }
 LANG_HOOKS.push(() => { if (DB.ready) applyRole(); });
 function toggleRole() {
@@ -4065,7 +4395,7 @@ function commitBill(tid, opt) {
     { k: 'o:' + no, v: b }, { k: 'items', v: arr }, { k: 'cfg', v: Object.assign(cfg(), { seq }) },
     { k: 'tok:' + day, v: tok }, { k: 'tab:' + tid, del: 1 }, { k: 'maxT', v: Math.max(now, DB.get('maxT') || 0) }
   ];
-  const job = (opt.print !== false && cf.ap !== false && PRN.kind() !== 'none') ? PRN.job('bill', no, null, { copies: Math.max(1, Math.min(3, Math.floor(num(cf.cp)) || 1)) }) : null;
+  const job = ((opt.print === true || (opt.print !== false && cf.ap !== false)) && PRN.kind() !== 'none') ? PRN.job('bill', no, null, { copies: Math.max(1, Math.min(3, Math.floor(num(cf.cp)) || 1)) }) : null;
   if (job) ops.push({ k: 'pq:' + job.id, v: job });
   if (b.bh && typeof jnOps === 'function') { try { ops.push(...jnOps('bill', no, b.net, '', b.bh)); } catch (e) {} }   // బిల్ + లెడ్జర్ ఎంట్రీ ఒకేసారి (అటామిక్)
   DB.batch(ops);
@@ -4085,7 +4415,7 @@ function hdrPaint() {
   $('hdr-name').textContent = shopName();
   let d = '';
   try { d = new Date().toLocaleDateString(LANG === 'te' ? 'te-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { d = dmy(Date.now()); }
-  $('hdr-sub').textContent = (String(c.sub || '').trim() || tt('hdr_sub')) + ' · ' + d;
+  $('hdr-sub').textContent = (typeof hdrRole === 'function' ? hdrRole() : (String(c.sub || '').trim() || tt('hdr_sub'))) + ' · ' + d;      // v5.8: పాత్ర · తేదీ
   document.title = shopName(); appNameSync();
   hdrDay = bizYmd(Date.now());
 }
@@ -4126,69 +4456,81 @@ function paintTables() {
   const ord = tids().filter(isParcel).concat(tids().filter(x => !isParcel(x)));      // v5.4.1: పార్సెల్ ముందు, తర్వాత టేబుల్ నంబర్లు
   const html = ord.map(tid => {
     const t = live[tid], busyT = !!t, p = isParcel(tid), c = t ? calc(t) : null;
-    const lbl = p ? '🛍️ ' + esc(tid === 'P' ? tt('parcel') : tt('parcel') + ' ' + tid.slice(1)) : esc(tid.slice(1));
+    const lbl = p ? '🛍️' + (tid === 'P' ? '' : esc(tid.slice(1))) : esc(tid.slice(1));      // v5.8 చిన్న చిప్స్
     const marks = t ? ((t.pp || []).length ? '💳' : '') + (t.pb ? '🧾' : '') : '';
     return `<button type="button" class="tb${tid === UI.tid ? ' on' : ''}${busyT ? ' run' : ''}${p ? ' prc' : ''}${t && (t.pp || []).length ? ' pp' : ''}" data-tid="${tid}" aria-pressed="${tid === UI.tid}">` +
       `<span class="tn">${lbl}${marks ? `<i>${marks}</i>` : ''}</span>` +
-      `<small>${busyT ? rs(c.rem || c.net) : p ? '&nbsp;' : esc(tt('free'))}</small>` +
+      `<small>${busyT ? rs(c.rem || c.net) : p ? esc(tt('parcel')) : esc(tt('free'))}</small>` +
       (busyT && t.t0 ? `<small class="tm">⏱ ${esc(ago(t.t0))}</small>` : '') + `</button>`;
   });
   const np = ord.filter(isParcel).length, addB = `<button type="button" class="tb add" data-act="newp" aria-label="${esc(tt('new_parcel'))}">➕<small>🛍️</small></button>`;
   $('tbls').innerHTML = html.slice(0, np).join('') + addB + html.slice(np).join('');
-  $('b-no').textContent = tt('bill_next', peekBillNo()) + ' · ' + tt('tok_next', peekToken());
+  $('b-no').textContent = tt('bill_next', peekBillNo());
 }
 // v5.7.2: వర్గాలు = చిన్న ఫోటో టైల్స్ గ్రిడ్ (పక్కకు స్క్రోల్ లేదు) — నొక్కితే ఆ వర్గం ఐటమ్స్ మాత్రమే
 function catPic(c) {
   if (c !== 'all') { for (const it of items()) { if (it.c === c && itOn(it)) { const h = typeof phHtml === 'function' ? phHtml(it, 40) : ''; if (h) return h; } } }
   return `<i class="cte">${c === 'all' ? '🍽️' : esc(catIcon(c))}</i>`;
 }
-function paintCats(boxId, cur) {
-  const present = new Set(items().filter(itOn).map(i => i.c));
-  if (cur !== 'all' && cur !== 'low' && !present.has(cur)) { if (boxId === 'b-cats') UI.cat = 'all'; else UI.scat = 'all'; cur = 'all'; }
-  const box = $(boxId); box.classList.add('cat-grid');
-  box.innerHTML = [['all', '🍽️']].concat(CATS.filter(([c]) => present.has(c))).map(([c]) =>
-    `<button type="button" class="cat-btn ct${c === cur ? ' on' : ''}" data-cat="${c}"><span class="ctp">${catPic(c)}</span><span class="ctn">${esc(c === 'all' ? tt('cat_all') : catName(c))}</span></button>`).join('');
+function paintCats(boxId, cur) {           // v5.8: పిల్స్ (చుట్టుకుంటాయి, పక్కకు స్క్రోల్ లేదు) + ⭐ పాపులర్
+  const present = new Set(items().filter(itOn).map(i => i.c)), pop = boxId === 'b-cats' && popIds().length >= 3;
+  if (cur !== 'all' && cur !== 'low' && !(cur === 'pop' && pop) && !present.has(cur)) { if (boxId === 'b-cats') UI.cat = 'all'; else UI.scat = 'all'; cur = 'all'; }
+  const box = $(boxId); box.classList.remove('cat-grid'); box.classList.add('cat-pills');
+  box.innerHTML = [['all', '🍽️']].concat(pop ? [['pop', '⭐']] : []).concat(CATS.filter(([c]) => present.has(c))).map(([c]) =>
+    `<button type="button" class="cat-btn ct${c === cur ? ' on' : ''}" data-cat="${c}"><span class="ctp">${c === 'pop' ? '<i class="cte">⭐</i>' : catPic(c)}</span><span class="ctn">${esc(c === 'all' ? tt('cat_all') : c === 'pop' ? bz('qb_pop') : String(catName(c)).split(' / ')[0])}</span></button>`).join('');
 }
-function paintItems() {
-  const q = normTxt($('b-q').value), res = reserved(), t = getTab(UI.tid), inTab = {};
-  ((t && t.lines) || []).forEach(l => { inTab[l.id] = l.oa ? rs(lineAmt(l)) : l.z ? '×' + fq(r4(num((inTab[l.id] || '×0').slice(1)) + num(l.q))) : '×' + l.q; });
+function paintItems() {             // v5.8: Quick Tiffin శైలి ఫోటో కార్డులు
+  const q = normTxt($('b-q').value), res = reserved(), t = getTab(UI.tid), inQ = {};
+  ((t && t.lines) || []).forEach(l => { inQ[l.id] = l.oa ? rs(lineAmt(l)) : fq(r4(num(inQ[l.id]) + num(l.q))); });
   let list = items().filter(itOn);
   if (q) {
     list = list.filter(it => matchItem(it, q));
     const rank = it => { const n = normTxt(it.n), e = normTxt(it.e), cd = normTxt(it.cd || ''); return cd && cd === q ? -1 : (n.startsWith(q) || e.startsWith(q)) ? 0 : (n.split(' ').concat(e.split(' ')).some(w => w.startsWith(q)) ? 1 : 2); };
     list = list.map((it, i) => [rank(it), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
-  } else if (UI.cat !== 'all') list = list.filter(it => it.c === UI.cat);
-  $('items-grid').classList.toggle('srch-on', !!q);
+  } else if (UI.cat === 'pop') { const ids = popIds(); list = ids.map(id => list.find(x => x.id === id)).filter(Boolean); }
+  else if (UI.cat !== 'all') list = list.filter(it => it.c === UI.cat);
+  const grp = !q && UI.cat === 'all', ci = c => { const i = CATS.findIndex(x => x[0] === c); return i < 0 ? 999 : i; };
+  if (grp) list = list.map((it, i) => [ci(it.c), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);      // "అన్నీ": వర్గాల వారీగా, ప్రతి వర్గం కొత్త వరుసలో
+  const cnt = {}; if (grp) list.forEach(it => { cnt[it.c] = (cnt[it.c] || 0) + 1; });
+  let lastC = null;
+  const g = $('items-grid');
+  g.classList.toggle('srch-on', !!q); g.classList.toggle('q3', qbCols() === 3);
   const qx = $('b-qx'); if (qx) qx.hidden = !q;
   $('it-cnt').textContent = tt('n_items', list.length);
-  $('items-grid').innerHTML = list.map(it => {
+  const own = !isStaff();
+  g.innerHTML = list.map(it => {
+    const hd = grp && it.c !== lastC ? `<div class="ich" data-c="${esc(it.c || 'other')}">${esc(catIcon(it.c))} ${esc(String(catName(it.c)).split(' / ')[0])}<small>${cnt[it.c]}</small></div>` : ''; lastC = it.c;
+    return hd + itCard(it);
+  }).join('') || `<div class="empty" style="grid-column:1/-1">${tt('no_items')}</div>`;
+  function itCard(it) {
     const nt = isNT(it), av = r2(num(it.s) - (res[it.id] || 0));
     const low = !nt && av > 0 && av <= lowAt(it);
-    const cls = nt ? '' : av <= 0 ? ' out' : low ? ' low' : '';
-    const lbl = nt ? '' : av <= 0 ? tt('out') : tt('left_n', fq(av));
-    const bd = (inTab[it.id] ? `<span class="qb">${esc(inTab[it.id])}</span>` : '') + (low ? `<span class="lowb">⚠️ ${esc(tt('low_b'))}</span>` : '');
-    const cdh = it.cd ? `<em class="icd" translate="no">${esc(it.cd)}</em>` : '';      // v5.1 ఐటమ్ కోడ్ (పేరు ముందు)
+    const cls = (nt ? '' : av <= 0 ? ' out' : low ? ' low' : '') + (inQ[it.id] ? ' in' : '');
+    const lbl = nt ? '' : av <= 0 ? tt('out') : '📦 ' + fq(av);          // చిన్న కార్డ్‌లో పూర్తి సంఖ్య కనిపించేలా
+    const id = esc(it.id), ph = phHtml(it), cc = esc(it.c || 'other');
+    const pic = ph || `<i class="ph ph0" data-c="${esc(it.c || 'other')}"><b>${esc(catIcon(it.c))}</b>${it.cd ? `<em translate="no">${esc(it.cd)}</em>` : ''}</i>`;
+    const ov = (inQ[it.id] ? `<span class="qb">${esc(inQ[it.id])}</span><button type="button" class="icm" data-dec="${id}" aria-label="−">−</button>` : '') +
+      (own ? `<button type="button" class="ice" data-edit="${id}" aria-label="✏️">✏️</button>` : '') +
+      (low ? `<span class="lowb">⚠️ ${esc(tt('low_b'))}</span>` : '') + (it.cd ? `<em class="icd${ph ? '' : ' icd0'}" translate="no">${esc(it.cd)}</em>` : '');
+    const nm = `<span class="nm">${q ? catIcon(it.c) + ' ' : ''}${esc(iname(it))}</span>`;
     const zs = itemSizes(it);
     if (zs.length) {                     // v3.7: సైజు బటన్లు — నొక్కిన సైజు ఆ ధరతో బిల్‌లోకి
-      return `<div class="ic oa zs${cls}" data-id="${esc(it.id)}">${bd}${phHtml(it)}<button type="button" class="nmb" data-add="${esc(it.id)}"><span class="nm">${cdh}${esc(iname(it))}</span>` +
-        `<span class="pr"><b>${rs(Math.min(...zs.map(z => num(z.p))))}<i>+</i></b><small>${esc(lbl)}</small></span></button>` +
-        `<div class="chps">${zs.map((z, i) => `<button type="button" class="chp" data-id="${esc(it.id)}" data-zi="${i}">${esc(z.l)} <b>₹${r2(z.p)}</b></button>`).join('')}</div></div>`;
+      return `<div class="ic oa zs${cls}" data-id="${id}" data-c="${cc}"><button type="button" class="nmb" data-add="${id}">${pic}${nm}<span class="pr"><b>${rs(Math.min(...zs.map(z => num(z.p))))}<i>+</i></b><small>${esc(lbl)}</small></span></button>${ov}` +
+        `<div class="chps">${zs.map((z, i) => `<button type="button" class="chp" data-id="${id}" data-zi="${i}">${esc(z.l)} <b>₹${r2(z.p)}</b></button>`).join('')}</div></div>`;
     }
     if (isOA(it)) {
-      return `<div class="ic oa${cls}" data-id="${esc(it.id)}">${bd}${phHtml(it)}<button type="button" class="nmb" data-add="${esc(it.id)}"><span class="nm">${cdh}${esc(iname(it))}</span>` +
-        `<span class="pr"><b>${rs(it.p)}<i>/${esc(tt('unit'))}</i></b><small>${esc(lbl)}</small></span></button>` +
-        `<div class="chps">${chipAmts(it).map(a => `<button type="button" class="chp" data-id="${esc(it.id)}" data-amt="${a}">₹${a}</button>`).join('')}` +
-        `<button type="button" class="chp o" data-id="${esc(it.id)}" data-other="1">${esc(tt('other'))}</button></div></div>`;
+      return `<div class="ic oa${cls}" data-id="${id}" data-c="${cc}"><button type="button" class="nmb" data-add="${id}">${pic}${nm}<span class="pr"><b>${rs(it.p)}<i>/${esc(tt('unit'))}</i></b><small>${esc(lbl)}</small></span></button>${ov}` +
+        `<div class="chps">${chipAmts(it).map(a => `<button type="button" class="chp" data-id="${id}" data-amt="${a}">₹${a}</button>`).join('')}` +
+        `<button type="button" class="chp o" data-id="${id}" data-other="1">${esc(tt('other'))}</button></div></div>`;
     }
-    return `<button type="button" class="ic${cls}" data-id="${esc(it.id)}">${bd}${phHtml(it)}` +
-      `<span class="nm">${cdh}${q ? catIcon(it.c) + ' ' : ''}${esc(iname(it))}</span><span class="pr"><b>${rs(it.p)}</b><small>${esc(lbl)}</small></span></button>`;
-  }).join('') || `<div class="empty" style="grid-column:1/-1">${tt('no_items')}</div>`;
+    return `<div class="ic${cls}" data-id="${id}" data-c="${cc}"><button type="button" class="nmb" data-add="${id}">${pic}${nm}<span class="pr"><b>${rs(it.p)}</b><small>${esc(lbl)}</small></span></button>${ov}</div>`;
+  }
 }
 const setVal = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v; };
 function paintTotals() {
   const t = getTab(UI.tid), c = calc(t), has = !!(t && t.lines.length);
-  const el = $('o-tot'); el.hidden = !has;
-  if (!has) { el.innerHTML = ''; return; }
+  const el = $('o-tot'); el.hidden = !has || !(c.disc || c.ro || c.got);      // v5.8: మొత్తం కింద సమ్మరీలో; ఇక్కడ తేడాలు మాత్రమే
+  if (el.hidden) { el.innerHTML = ''; return; }
   el.innerHTML = `<div><span>${tt('r_sub')}</span><span>${rs(c.sub)}</span></div>` +
     (c.disc ? `<div><span>${tt('r_disc')}</span><span>− ${rs(c.disc)}</span></div>` : '') +
     (c.ro ? `<div><span>${tt('r_ro')}</span><span>${c.ro > 0 ? '+ ' : '− '}${rs(Math.abs(c.ro))}</span></div>` : '') +
@@ -4196,27 +4538,40 @@ function paintTotals() {
     (c.got ? `<div class="chg"><span>${tt('got_so_far')}</span><span>${rs(c.got)}</span></div><div class="due"><span>${tt('remaining')}</span><span>${rs(c.rem)}</span></div>` : '');
 }
 const kotPending = t => !!(t && (t.lines.some(l => r4(num(l.q) - num(l.k || 0)) !== 0) || (t.kx || []).length));
-function paintOrder() {
+function paintOrder() {             // v5.8: ITEM · QTY · RATE · TOTAL టేబుల్ + టోకెన్ / మొత్తం + Cash · Cash+Print · UPI
   const t = getTab(UI.tid), lines = (t && t.lines) || [], has = lines.length > 0, c = calc(t);
   $('o-title').textContent = tt('order_of', tLabel(UI.tid));
   $('o-meta').textContent = has ? tt('o_meta', t.r || 1, hm(t.t0 || t.ts || Date.now())) : '';
-  const kon = cfg().kot;
+  const kon = cfg().kot, prev = QB.tid === UI.tid ? QB.q : null, now = {};
   $('o-lines').innerHTML = has ? lines.map(l => {
-    const kd = kon ? r4(num(l.q) - num(l.k || 0)) : 0;
-    return `<div class="ol" data-id="${esc(lk(l))}"><div class="mn"><b>${esc(iname(l))}</b><small>${rs(l.p)} × ${fq(l.q)}${l.oa ? ' · ' + esc(tt('open_tag')) : ''}${kd > 0 ? ' · <span class="kn">🍳+' + fq(kd) + '</span>' : ''}</small></div>` +
-      `<div class="qty"><button type="button" data-act="dec" aria-label="−">−</button><button type="button" class="q" data-act="setq">${l.oa ? rs(lineAmt(l)) : l.q}</button><button type="button" data-act="inc" aria-label="+">+</button></div>` +
-      `<div class="am">${rs(lineAmt(l))}</div></div>`;
-  }).join('') : `<div class="empty">${tt('o_empty')}</div>`;
+    const key = lk(l), kd = kon ? r4(num(l.q) - num(l.k || 0)) : 0; now[key] = num(l.q);
+    const nw = !!prev && (prev[key] == null || num(l.q) > prev[key]);
+    const tags = [l.oa ? esc(tt('open_tag')) : '', kd > 0 ? '<span class="kn">🍳+' + fq(kd) + '</span>' : ''].filter(Boolean).join(' · ');
+    return `<div class="ol${nw ? ' nw' : ''}" data-id="${esc(key)}"><div class="mn"><b>${esc(iname(l))}</b>${tags ? `<small>${tags}</small>` : ''}</div>` +
+      `<div class="qty"><button type="button" data-act="dec" aria-label="−">−</button><button type="button" class="q" data-act="setq">${fq(l.q)}</button><button type="button" data-act="inc" aria-label="+">+</button></div>` +
+      `<div class="rt">${qn(l.p)}</div><div class="am">${qn(lineAmt(l))}</div></div>`;
+  }).join('') : `<div class="empty">👇 ${esc(bz('qb_tap'))}</div>`;
+  QB.q = now; QB.tid = UI.tid;
   setVal('o-nm', t ? t.nm || '' : '');
   setVal('o-ph', t ? t.ph || '' : '');
   $('o-ph').classList.toggle('bad', !!(t && digits(t.ph) && phone10(t.ph).length !== 10));
+  const cu = $('qb-cu'), cuf = $('qb-cuf');
+  if (cu) { const nm = t ? String(t.nm || '').trim() : '', ph = t ? String(t.ph || '').trim() : ''; cu.classList.toggle('has', !!(nm || ph)); cu.innerHTML = '👤 <span>' + esc(nm || ph ? [nm, ph].filter(Boolean).join(' · ') : bz('qb_cust')) + '</span><i>' + (cuf && !cuf.hidden ? '▴' : '▾') + '</i>'; }
   paintTotals();
+  const isP = isParcel(UI.tid), st = $('qs-t'), sp = $('qs-p');
+  if (st) { st.classList.toggle('on', !isP); st.setAttribute('aria-pressed', String(!isP)); $('qs-tl').textContent = isP ? bz('qb_tbl') : tLabel(UI.tid); }
+  if (sp) { sp.classList.toggle('on', isP); sp.setAttribute('aria-pressed', String(isP)); $('qs-pl').textContent = isP ? tLabel(UI.tid) : tt('parcel'); }
+  $('qb-tok').textContent = tt('tok_next', peekToken()) + ' · ' + tt('n_items_q', fq(c.n));
+  const amt = $('qb-amt'), v = has ? c.rem : 0;
+  if (amt && amt.dataset.v !== String(v)) { const had = amt.dataset.v != null; amt.textContent = rs(v); amt.dataset.v = String(v); if (had) qbBump(amt); }
+  $('qb-ca').textContent = rs(c.rem);
   const pay = $('o-pay');
   pay.disabled = !has;
-  pay.innerHTML = has ? `💳 ${esc(tt(c.got ? 'btn_pay_rest' : 'btn_pay'))} <b>${rs(c.rem)}</b>` : '💳 ' + esc(tt('btn_pay'));
+  pay.innerHTML = '💳 ' + esc(bz('qb_more'));
   if (typeof stRole === 'function' && stRole() === 'wait') pay.innerHTML = '📤 ' + esc(bz('st_wsend')) + (has ? ` <b>${rs(c.net)}</b>` : '');   // v5.4 వెయిటర్
-  $('o-cash').disabled = $('o-upi').disabled = !has || c.rem <= 0;
+  $('o-cash').disabled = $('o-upi').disabled = $('qb-cashp').disabled = !has || c.rem <= 0;
   $('o-pre').disabled = !has;
+  $('qb-clr').disabled = !(t && (has || t.nm || t.ph || (t.pp || []).length));
   $('o-kot').hidden = !kon; $('o-kot').disabled = !kotPending(t);
   $('o-more').disabled = false;
 }
@@ -4237,7 +4592,7 @@ function paintBar() {
   const show = curTab === 'bill' && !!(t && t.lines.length) && !ordVis && $('modal').hidden;
   $('o-bar').hidden = !show;
   document.body.classList.toggle('has-bar', show);
-  if (show) { $('o-bar-t').textContent = `🧾 ${tLabel(UI.tid)} · ${tt('n_items_q', c.n)} ▾`; $('o-bar-a').textContent = rs(c.rem); }
+  if (show) { $('o-bar-t').textContent = `🧾 ${tLabel(UI.tid)} · ${tt('n_items_q', fq(c.n))} ▴`; $('o-bar-a').textContent = rs(c.rem); }
 }
 function paintBill() {
   paintBanners(); paintBSum(); paintParcelCard(); paintTables(); paintCats('b-cats', UI.cat); paintItems(); paintOrder(); paintLast(); paintBar(); paintPend();
@@ -4261,6 +4616,7 @@ function paintBanners() {
   if (PWA.upd) out.push(B('ok', '🔄 ' + esc(tt('bn_update')), [['upd', tt('bn_update_btn')]]));
   if (typeof sndNeedTap === 'function' && sndNeedTap()) out.push(B('warn snd', '🔊 ' + esc(tt('bn_snd')), [['snd', tt('bn_snd_btn')]]));
   if (typeof lvPending === 'function') { const n = lvPending().length; if (n) out.push(B('ok lvb', esc(lvT('lv_banner', n)), [['lv', bz('lv_view')]])); }
+  if (typeof soDue === 'function') { try { soDue().forEach(x => out.push(B('ok sob', esc(pfT('so_banner', x.n)), [['so:' + x.id, bz('so_bn_btn')]]))); } catch (e) {} }      // v5.9 🛒
   if (clockBad()) out.push(B('err', '⏰ ' + esc(tt('bn_clock'))));
   if (typeof dryBanner === 'function') { const dr = guard('dry', dryBanner); if (dr) out.push(B('warn', esc(dr))); }      // v5.6 🚫 డ్రై డే
   if (DB.mode !== 'idb') out.push(B('err', '⚠️ ' + esc(tt(DB.mode === 'ls' ? 'bn_ls' : 'bn_mem'))));
@@ -4277,6 +4633,7 @@ function paintBanners() {
 // ---- ఆర్డర్ మార్పులు
 function selectTable(tid) {
   UI.tid = tid; UI.last = null;
+  if (!isParcel(tid)) { try { localStorage.setItem('pr_lt', tid); } catch (e) {} }
   DB.put('ui', { tid });
   paintBill();
   if (VOICE.want) voiceListenTitle();
@@ -4310,7 +4667,7 @@ function addLine(it, q, a, tid, zi) {
   else t.lines.push(a != null ? { id: it.id, n: it.n, e: it.e || '', p: num(it.p), q, a, oa: 1 } : { id: it.id, n: it.n, e: it.e || '', p: num(it.p), q });
   t.ts = now;
   putTab(t); if (tid === UI.tid) UI.last = null;
-  paintBill(); refreshBadges();
+  paintBill(); refreshBadges(); qbHaptic();
   if (tid === UI.tid) { const card = $('items-grid').querySelector(`.ic[data-id="${CSS.escape(it.id)}"]`); if (card) flash(card); }
   return true;
 }
@@ -4554,7 +4911,7 @@ function goUpiSettings() {
   setTimeout(() => { const el = $('c-upi'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } }, 300);
 }
 function openCheckout(tid, tab) {
-  tid = tid || UI.tid;
+  tid = tid || UI.tid; CO.pr = 0;
   if (typeof stRole === 'function' && stRole() === 'wait') { wtSend(tid); return; }   // v5.4 వెయిటర్ → కౌంటర్‌కు
   const t = getTab(tid);
   if (!t || !t.lines.length) { toast(tt('v_no_items'), false); return; }
@@ -4701,7 +5058,7 @@ function coFinalize(asDue) {
       if (digits(ph) && phone10(ph).length !== 10) { toast(tt('v_phone'), false); return; }
       if (!nm && !phone10(ph) && !confirm(tt('cf_due_noname', rs(c.rem)))) return;
     } else if (c.rem > 0.004) { openCheckout(tid, 'due'); return; }
-    const b = commitBill(tid, { nm, ph });
+    const b = commitBill(tid, { nm, ph, print: CO.pr === 1 ? true : CO.pr === -1 ? false : undefined }); CO.pr = 0;      // v5.8 💵 / 🖨️
     if (!b) return;
     CO.tid = null; CO.part = null;
     showSuccess(b);
@@ -6666,6 +7023,7 @@ const PWA = {
     if (t === 'html-updated') PWA.onUpd();
     else if (t === 'html-same' && PWA.checking) { PWA.checking = false; toast('✅ ' + tt('upd_latest'), true, 2500); }
     else if (t === 'html-fail' && PWA.checking) { PWA.checking = false; toast(tt('upd_fail'), false, 3000); }
+    else if (t === 'so' && e.data.id && typeof soOpen === 'function') setTimeout(() => { try { if (!MOD.lock) soOpen(String(e.data.id)); } catch (x) {} }, 300);      // v5.9 🛒
   },
   iosHelp() {
     const ua = navigator.userAgent || '', inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\//i.test(ua), ch = /CriOS|FxiOS|EdgiOS/i.test(ua), url = location.origin + location.pathname;
@@ -6677,7 +7035,7 @@ const PWA = {
       '<div class="acts"><button type="button" class="btn btn-sec" onclick="closeModal()">' + esc(bz('ios_ok')) + '</button></div>');
     const c = $('ios-copy'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(url); toast('✅ ' + esc(bz('ios_copied')), true, 2500); } catch (e) { prompt('', url); } };
   },
-  net() { const el = $('net-st'); if (el) el.hidden = navigator.onLine; },
+  net() { const el = $('net-st'); if (el) el.hidden = navigator.onLine; try { hstPaint(); } catch (e) {} },
   onUpd() { PWA.upd = true; PWA.refresh(); },
   refresh() { try { if (!DB.ready) return; paintBanners(); if (curTab === 'set') renderSettings(); } catch (e) {} },
   apply() {
@@ -6765,6 +7123,7 @@ function renderBiz() {
   let o = '';
   o += '<div class="bz"><h3>' + bz('today') + '</h3>' + bz('sales') + ' <b>' + rs(d.sales) + '</b> · ' + bz('bills') + ' ' + d.bills.length + '<br>' + bz('gp') + ' ' + rs(d.gp) + ' − ' + bz('petty') + ' ' + rs(d.pcs) + ' = <b class="' + (d.net >= 0 ? 'gr' : 'rd') + '">' + rs(d.net) + '</b><br><button onclick="bizWA()">' + bz('wa') + '</button><button onclick="bizOwnerPh()">' + bz('numset') + ': ' + esc(cfg().oph || bz('numnone')) + '</button><br><small>' + bz('nwa') + '</small></div>';
   o += '<div class="bz"><h3>' + bz('alerts') + ' ' + (unseen ? '<span class="rd">(' + unseen + ' ' + bz('newc') + ')</span>' : '') + '</h3>' + (aud.length ? '<table>' + aud.map(a => '<tr class="' + (a.seen ? '' : 'rd') + '"><td>' + dmy(a.t) + ' ' + hm(a.t) + '</td><td>' + bz(AUD_T[a.type] || 'disc') + ' ' + esc(a.no) + (a.note ? ' <small>' + esc(a.note) + '</small>' : '') + '</td><td>' + rs(a.a) + '</td><td>' + a.by + '</td></tr>').join('') + '</table><button onclick="bizSeen()">' + bz('seen') + '</button>' : bz('none')) + '<br><small>' + bz('nal') + '</small></div>';
+  o += soCard();      // v5.9 🛒 రోజువారీ సప్లయర్ ఆర్డర్ (WhatsApp) — రోజూ వాడేది కాబట్టి పైనే
   const rows = its.filter(i => sold[i.id]).map(i => ({ i, q: sold[i.id], pr: cost[i.id] == null ? null : (num(i.p) - cost[i.id]) * sold[i.id] })).sort((a, b) => (b.pr || 0) - (a.pr || 0));
   const nm = i => esc(iname(i));
   o += '<div class="bz"><h3>' + bz('marg') + '</h3><table>' + th(['item', 'sold', 'pp', 'profit']) + rows.map(r => '<tr><td>' + nm(r.i) + '</td><td>' + r.q + '</td><td><button onclick="bizSetCost(\'' + r.i.id + '\')">' + (cost[r.i.id] == null ? bz('set') : '₹' + cost[r.i.id]) + '</button></td><td>' + (r.pr == null ? '—' : rs(r.pr)) + '</td></tr>').join('') + '</table></div>';
@@ -11109,6 +11468,452 @@ function gxTabRestore() {
 function stPinRecent() { try { const t = Number(localStorage.getItem('pr_st_ok')) || 0; return t > 0 && Date.now() - t < 12 * 3600e3; } catch (e) { return false; } }
 function stPinMark(on) { try { if (on) localStorage.setItem('pr_st_ok', String(Date.now())); else localStorage.removeItem('pr_st_ok'); } catch (e) {} }
 setInterval(() => { try { if (!document.hidden && typeof ST === 'object' && ST.pinOk && typeof stRole === 'function' && stRole()) stPinMark(true); } catch (e) {} }, 60000);
+// ---------------------------------------------------------------- v5.8 🧾 2046 బిల్లింగ్ — Quick Tiffin ఫార్మాట్
+//  పైన టేబుల్ చిప్స్ → బిల్ టేబుల్ (ITEM · QTY · RATE · TOTAL) → 💵 నగదు (ఒక్క ట్యాప్) / 🖨️ నగదు + రసీదు / 📲 UPI → ఫోటో గ్రిడ్
+//  ⭐ పాపులర్ (30 రోజుల్లో ఎక్కువ అమ్మినవి) · ▦ 3/4 వరుసలు · ✏️ త్వరిత ఎడిట్ · − బటన్ · 🟢 స్థితి · ⋮ మెనూ
+Object.assign(BZ, {
+  qb_item: ['ఐటమ్', 'Item'], qb_qty: ['సంఖ్య', 'Qty'], qb_rate: ['ధర', 'Rate'], qb_tot: ['మొత్తం', 'Total'],
+  qb_cp: ['నగదు + ప్రింట్', 'Cash + Print'], qb_rc: ['రసీదు', 'Receipt'], qb_clr: ['క్లియర్', 'Clear'], qb_more: ['మరిన్ని', 'More'],
+  qb_tap: ['కింద ఐటమ్స్ నొక్కి బిల్ చేయండి', 'Tap items below to bill'],
+  qb_cust: ['కస్టమర్ పేరు / మొబైల్ (ఐచ్ఛికం)', 'Customer name / mobile (optional)'],
+  qb_pop: ['పాపులర్', 'Popular'], qb_tbl: ['టేబుల్', 'Table'], qb_opts: ['ఈ బిల్ ఆప్షన్లు', 'Bill options'],
+  qb_dens: ['ఐటమ్ గ్రిడ్: 3 / 4 వరుసలు', 'Item grid: 3 / 4 columns'], qb_find: ['ఐటమ్ వెతకండి', 'Search item'],
+  hd_owner: ['ఓనర్', 'Owner'], hd_staff: ['స్టాఫ్', 'Staff'], hm_lang: ['భాష', 'Language'], hm_menu: ['మెనూ', 'Menu'],
+  hs_on: ['🟢 ఆన్‌లైన్', '🟢 Online'], hs_off: ['🔴 ఆఫ్‌లైన్ — బిల్లులు ఈ ఫోన్‌లోనే సేవ్ అవుతాయి, నెట్ వచ్చాక సింక్', '🔴 Offline — bills save on this phone and sync when the internet is back'],
+  hs_cloud: ['☁️ క్లౌడ్: {0}', '☁️ Cloud: {0}'], hs_local: ['💾 ఈ ఫోన్‌లో మాత్రమే (లాగిన్ కాలేదు)', '💾 This phone only (not logged in)'],
+  hs_relog: ['⚠️ మళ్లీ లాగిన్ అవసరం', '⚠️ Login again needed'], hs_pr: ['🖨️ ప్రింటర్: {0}', '🖨️ Printer: {0}'], hs_nopr: ['🖨️ ప్రింటర్ కనెక్ట్ కాలేదు', '🖨️ No printer connected']
+});
+const QB = { q: {}, tid: '', pop: null, popK: '' };
+const qn = v => r2(v).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+// ⭐ పాపులర్: గత 30 రోజుల బిల్లుల్లో ఎక్కువ అమ్మిన 12 ఐటమ్స్ (బిల్లుల సంఖ్య మారితేనే / 10 ని.కు ఒకసారే లెక్క)
+function popIds() {
+  let k = ''; try { k = DB.count('o:') + ':' + Math.floor(Date.now() / 6e5); } catch (e) { return []; }
+  if (QB.pop && QB.popK === k) return QB.pop;
+  const since = Date.now() - 30 * 864e5, m = {};
+  try { for (const b of allBills()) { if (!b || b.x || num(b.t) < since) continue; for (const l of b.lines || []) if (l && l.id) m[l.id] = (m[l.id] || 0) + (l.oa ? 1 : num(l.q)); } } catch (e) {}
+  QB.popK = k;
+  return QB.pop = Object.keys(m).filter(id => { const it = itemById(id); return it && itOn(it); }).sort((a, b) => m[b] - m[a]).slice(0, 12);
+}
+const qbCols = () => { try { return localStorage.getItem('pr_qcols') === '3' ? 3 : 4; } catch (e) { return 4; } };
+function qbDens() {
+  const n = qbCols() === 4 ? 3 : 4;
+  try { localStorage.setItem('pr_qcols', String(n)); } catch (e) {}
+  qbDensPaint(); paintItems();
+}
+function qbDensPaint() { qbViewPaint(); }
+function qbFind() {
+  const q = $('b-q'); if (!q) return;
+  try { q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  setTimeout(() => { try { q.focus({ preventScroll: true }); } catch (e) { q.focus(); } }, 280);
+}
+function qbLastT() {
+  let lt = ''; try { lt = localStorage.getItem('pr_lt') || ''; } catch (e) {}
+  const all = tids().filter(x => !isParcel(x));
+  if (lt && all.includes(lt)) return lt;
+  return all.find(x => { const t = getTab(x); return !(t && t.lines.length); }) || all[0] || 'T1';
+}
+function qbSeg(w) {
+  const p = isParcel(UI.tid);
+  if (w === 'p') { if (!p) { try { localStorage.setItem('pr_lt', UI.tid); } catch (e) {} newParcel(); } }
+  else if (p) selectTable(qbLastT());
+}
+function qbCustToggle() { const f = $('qb-cuf'); if (!f) return; f.hidden = !f.hidden; paintOrder(); if (!f.hidden) { const i = $('o-nm'); if (i) setTimeout(() => i.focus(), 60); } }
+function qbDec(id) {
+  const t = getTab(UI.tid); if (!t) return;
+  const ls = t.lines.filter(l => l.id === id), l = ls[ls.length - 1];
+  if (l) changeQty(lk(l), -1);
+}
+// 💵 ఒక్క ట్యాప్ నగదు (ఖచ్చిత మొత్తం) · 🖨️ నగదు + రసీదు. చిల్లర లెక్క / కార్డ్ / బకాయి / విడగొట్టడం → "💳 మరిన్ని"
+function qbCash(print) {
+  const tid = UI.tid, t = getTab(tid);
+  if (!t || !t.lines.length) { toast(tt('v_no_items'), false); return; }
+  if (typeof stRole === 'function' && stRole() === 'wait') { openCheckout(tid); return; }
+  const c = calc(t);
+  if (t.sp || c.rem <= 0 || cfg().af === false) { openCheckout(tid, 'cash'); return; }
+  CO.tid = tid; CO.part = null; CO.tab = 'cash'; CO.pr = print ? 1 : -1;
+  coAddPay('Cash', c.rem);
+  if (CO.pr) CO.pr = 0;
+}
+function qbBump(el) { if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+function qbHaptic() { try { if (cfg().hap !== false && navigator.vibrate) navigator.vibrate(9); } catch (e) {} }
+// 🟢 హెడర్ స్థితి: ఆన్‌లైన్ / క్లౌడ్ / ప్రింటర్
+function hstPaint() {
+  const b = $('hdr-st'); if (!b) return;
+  const on = navigator.onLine !== false, sh = typeof pfShop === 'function' ? pfShop() : null, bad = typeof FA === 'object' && FA.bad;
+  b.dataset.st = !on ? 'off' : (sh && bad) ? 'warn' : 'ok';
+  b.title = bz(on ? 'hs_on' : 'hs_off').replace(/^\S+\s/, ''); b.setAttribute('aria-label', b.title);
+}
+function hstTap() {
+  const on = navigator.onLine !== false, sh = typeof pfShop === 'function' ? pfShop() : null, bad = typeof FA === 'object' && FA.bad, k = PRN.kind();
+  const L = [bz(on ? 'hs_on' : 'hs_off'), sh ? pfT('hs_cloud', sh.id) + (bad ? ' · ' + bz('hs_relog') : ' ✓') : bz('hs_local'), k === 'none' ? bz('hs_nopr') : pfT('hs_pr', PRN.name || k)];
+  toast(L.map(esc).join('<br>'), on && !bad, 4500);
+  hstPaint();
+}
+window.addEventListener('online', () => { try { hstPaint(); } catch (e) {} });
+window.addEventListener('offline', () => { try { hstPaint(); } catch (e) {} });
+// ⋮ హెడర్ మెనూ
+function hmToggle(on) {
+  const m = $('hdr-menu'), b = $('hdr-mn'); if (!m) return;
+  if (on == null) on = m.hidden;
+  m.hidden = !on; if (b) b.setAttribute('aria-expanded', String(!!on));
+}
+document.addEventListener('click', e => {
+  const m = $('hdr-menu'); if (!m || m.hidden) return;
+  if (e.target.closest('#hdr-mn')) return;
+  if (e.target.closest('#hdr-menu .hb')) { setTimeout(() => hmToggle(false), 0); return; }
+  if (!e.target.closest('#hdr-menu')) hmToggle(false);
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = $('hdr-menu'); if (m && !m.hidden) hmToggle(false); } });
+function hdrRole() {
+  if (typeof stRole === 'function' && stRole()) { const sr = cfg().sr || {}; return '🧑‍💼 ' + (String(sr.n || '').trim() || bz('hd_staff')); }
+  return isStaff() ? '🧑‍💼 ' + bz('hd_staff') : '👑 ' + bz('hd_owner');
+}
+// ================= v5.9 🖼 ఫోటో సైజులు (ఆఫ్ · చిన్న · మధ్యస్థ · పెద్ద) + 🛒 రోజువారీ సప్లయర్ ఆర్డర్ (WhatsApp) =================
+Object.assign(BZ, {
+  ph_s: ['చిన్నవి', 'Small'], ph_m: ['మధ్యస్థం', 'Medium'], ph_l: ['పెద్దవి', 'Large'], ph_off: ['లేవు', 'Off'],
+  phz_h: ['🖼 ఐటమ్ ఫోటోలు', '🖼 Item photos'], phz_btn: ['ఫోటోలు & వ్యూ', 'Photos & view'], hm_ph: ['ఫోటో సైజు', 'Photo size'],
+  phz_b: ['🧾 బిల్లింగ్ స్క్రీన్', '🧾 Billing screen'], phz_bn: ['ఈ ఫోన్‌లో మాత్రమే', 'This phone only'],
+  phz_m: ['📱 కస్టమర్ మెనూ కార్డ్ (QR)', '📱 Customer menu card (QR)'], phz_mn: ['అందరు కస్టమర్లకు', 'For every customer'],
+  phz_ms: ['మెనూ కార్డ్ ఫోటోలు', 'Menu card photos'],
+  phz_on: ['ఫోటోలు ఆన్', 'Photos on'], phz_off: ['ఫోటోలు ఆఫ్', 'Photos off'],
+  phz_cols: ['▦ ఒక వరుసలో ఎన్ని ఐటమ్స్', '▦ Items in one row'],
+  phz_tip: ['చిన్నవి / ఆఫ్ = ఒకే స్క్రీన్‌లో ఎక్కువ ఐటమ్స్ — ఆర్డర్ వేగంగా', 'Small / Off = more items on one screen — faster billing'],
+  phz_mtip: ['మార్చిన కొన్ని సెకన్లలో QR మెనూ అప్‌డేట్ — కస్టమర్ మళ్లీ తెరిస్తే కొత్తది', 'The QR menu updates a few seconds later — customers see it when they reopen'],
+  phz_ok: ['✓ సరే', '✓ Done'],
+  so_h: ['🛒 రోజువారీ సరుకుల ఆర్డర్ (సప్లయర్ కి WhatsApp)', '🛒 Daily supplier order (WhatsApp)'],
+  so_hd: ['రోజువారీ ఆర్డర్', 'Daily order'],
+  so_sub: ['ఒక్కసారి సప్లయర్ నంబర్ + సరుకుల లిస్ట్ పెట్టండి — రోజూ ఆ సమయానికి WhatsApp మెసేజ్ రెడీ, ఒక్క ట్యాప్‌తో పంపండి. రోజూ ఫోన్ చేసి చెప్పక్కర్లేదు.', 'Enter the supplier number + item list once — every day at that time the WhatsApp message is ready, send it with one tap. No daily phone calls.'],
+  so_add: ['➕ కొత్త సప్లయర్ ఆర్డర్', '➕ New supplier order'], so_new: ['కొత్త సప్లయర్ ఆర్డర్', 'New supplier order'],
+  so_none: ['ఇంకా లేవు — ఉదా: సోడా / ఐస్ / చికెన్ సప్లయర్', 'None yet — e.g. soda / ice / chicken supplier'],
+  so_bn_btn: ['📲 పంపు', '📲 Send'], so_again: ['📲 మళ్లీ', '📲 Again'], so_send: ['📲 WhatsApp లో పంపు', '📲 Send on WhatsApp'],
+  so_edit: ['✏️ లిస్ట్ మార్చు', '✏️ Edit list'], so_copy: ['📋 మెసేజ్ కాపీ', '📋 Copy message'], so_copied: ['✅ మెసేజ్ కాపీ అయింది', '✅ Message copied'],
+  so_skip: ['⏭ ఈరోజు వద్దు', '⏭ Skip today'], so_skipped: ['⏭ ఈరోజు వద్దన్నారు', '⏭ Skipped today'],
+  so_due: ['🔔 ఈరోజు ఆర్డర్ రెడీ — పంపండి', '🔔 Today\'s order is ready — send it'], so_sent: ['✅ ఈరోజు {0} కి పంపాం', '✅ Sent today at {0}'],
+  so_at: ['⏰ ఈరోజు {0} కి', '⏰ Today at {0}'], so_off: ['⏸ ఆపి ఉంది', '⏸ Paused'], so_rest: ['😴 ఈరోజు లేదు', '😴 Not today'],
+  so_every: ['రోజూ', 'Every day'], so_nosun: ['ఆదివారం తప్ప', 'Except Sunday'], so_items_n: ['{0} ఐటమ్స్', '{0} items'], so_item1: ['1 ఐటమ్', '1 item'],
+  so_nm: ['సప్లయర్ పేరు', 'Supplier name'], so_nm_ph: ['ఉదా: రాజు సోడా', 'e.g. Raju Soda'],
+  so_ph: ['సప్లయర్ WhatsApp నంబర్', 'Supplier WhatsApp number'],
+  so_its: ['🧾 రోజూ కావాల్సిన సరుకులు (ఐటమ్ · ఎంత · కొలత)', '🧾 Daily items (item · qty · unit)'],
+  so_it_ph: ['ఉదా: సోడా', 'e.g. Soda'], so_it_n: ['ఐటమ్', 'Item'], so_it_q: ['ఎంత', 'Qty'], so_it_u: ['కొలత', 'Unit'],
+  so_add_it: ['➕ ఇంకో ఐటమ్', '➕ Add item'],
+  so_days: ['📅 ఏ రోజుల్లో', '📅 Which days'], so_time: ['⏰ మెసేజ్ సమయం', '⏰ Message time'], so_lang: ['మెసేజ్ భాష', 'Message language'],
+  so_note: ['📝 చివర నోట్ (ఐచ్ఛికం)', '📝 Note at the end (optional)'], so_note_ph: ['ఉదా: 11 గంటల లోపు తీసుకురండి', 'e.g. Please deliver before 11 AM'],
+  so_on: ['రోజూ గుర్తు చేయి (ఆన్)', 'Remind me daily (on)'], so_save: ['💾 సేవ్', '💾 Save'], so_del: ['🗑 తీసేయి', '🗑 Delete'],
+  so_del_q: ['"{0}" రోజువారీ ఆర్డర్ తీసేయాలా?', 'Delete the daily order "{0}"?'],
+  so_bad_nm: ['సప్లయర్ పేరు ఇవ్వండి', 'Enter the supplier name'], so_bad_ph: ['సరైన 10 అంకెల WhatsApp నంబర్ ఇవ్వండి', 'Enter a valid 10-digit WhatsApp number'],
+  so_bad_it: ['కనీసం ఒక ఐటమ్ + ఎంత కావాలో ఇవ్వండి', 'Add at least one item with a quantity'], so_bad_dw: ['కనీసం ఒక రోజు ఎంచుకోండి', 'Pick at least one day'],
+  so_saved: ['✅ సేవ్ అయింది — {0} కి మెసేజ్ రెడీ అవుతుంది', '✅ Saved — the message will be ready at {0}'],
+  so_done: ['✅ WhatsApp తెరిచాం — అక్కడ Send ▶ నొక్కండి', '✅ WhatsApp opened — tap Send ▶ there'],
+  so_today_n: ['ఈరోజుకి మాత్రమే మారుస్తుంది (0 = ఈరోజు ఆ ఐటమ్ వద్దు). లిస్ట్ శాశ్వతంగా మార్చాలంటే ✏️', 'Changes today only (0 = skip that item today). To change the list for good use ✏️'],
+  so_keep: ['ఈ లెక్కలు ఇకపై రోజూ వాడు', 'Use these quantities every day'],
+  so_prev: ['👀 WhatsApp మెసేజ్ ఇలా వెళ్తుంది', '👀 The WhatsApp message will look like this'],
+  so_banner: ['🛒 {0} కి ఈరోజు సరుకుల ఆర్డర్ రెడీ', '🛒 Today\'s order for {0} is ready'],
+  so_wa_note: ['ℹ️ మెసేజ్ రెడీగా WhatsApp తెరుచుకుంటుంది — Send ▶ ఒక్కసారి నొక్కండి. (నొక్కకుండానే పూర్తిగా ఆటో పంపాలంటే WhatsApp Business API కావాలి — అది పెయిడ్.) యాప్ తెరిచి ఉంటే సమయానికి 🔔 గుర్తు చేస్తుంది; లేకపోతే తెరవగానే చూపిస్తుంది.', 'ℹ️ WhatsApp opens with the message ready — tap Send ▶ once. (Fully automatic sending without a tap needs the paid WhatsApp Business API.) If the app is open it reminds you 🔔 on time; otherwise it shows as soon as you open it.'],
+  so_m_hi: ['నమస్తే {0} గారు 🙏', 'Hello {0} 🙏'],
+  so_m_ask: ['ఈరోజు ({0}, {1}) మా షాప్‌కు ఈ సరుకులు పంపండి:', 'Please send these to our shop today ({0}, {1}):'],
+  so_m_end: ['ధన్యవాదాలు 🙏', 'Thank you 🙏']
+});
+
+// ---------------- 🖼 ఫోటో సైజు ----------------
+// బిల్లింగ్ = ఈ ఫోన్‌కే (localStorage pr_phz; డిఫాల్ట్ మధ్యస్థం) · కస్టమర్ మెనూ కార్డ్ = షాప్ మొత్తం (cfg.mphz → W.phz; డిఫాల్ట్ చిన్నవి)
+const PH_SZ = ['s', 'm', 'l'];
+const phLast = () => { try { const v = localStorage.getItem('pr_phzl'); return PH_SZ.includes(v) ? v : 'm'; } catch (e) { return 'm'; } };
+function phSet(v) {
+  if (!PH_MODES.includes(v)) return;
+  try { localStorage.setItem('pr_phz', v); if (v !== 'off') localStorage.setItem('pr_phzl', v); } catch (e) {}
+  phApply(); qbViewPaint();
+  if (DB.ready) { try { paintItems(); } catch (e) {} try { mtPaint(); } catch (e) {} }
+}
+const mphz = () => PH_MODES.includes(cfg().mphz) ? cfg().mphz : 's';
+const mphzLast = () => PH_SZ.includes(cfg().mphzl) ? cfg().mphzl : 's';
+function mphzSet(v) {
+  if (!PH_MODES.includes(v) || v === mphz()) return;
+  setCfg(v === 'off' ? { mphz: v } : { mphz: v, mphzl: v });          // cfg మారగానే 4 సె.లో మెనూ పబ్లిష్ (pfLater)
+  try { pfPaint(); } catch (e) {}
+  toast('📱 ' + bz('phz_ms') + ': ' + bz('ph_' + v), true, 2200);
+}
+function qbSetCols(n) { try { localStorage.setItem('pr_qcols', String(n === 3 ? 3 : 4)); } catch (e) {} qbViewPaint(); try { paintItems(); } catch (e) {} }
+function qbViewPaint() {
+  const b = $('qb-dens'); if (!b) return;
+  const m = phMode();
+  b.innerHTML = (m === 'off' ? '🚫' : '🖼') + '<small>' + (m === 'off' ? '' : m.toUpperCase()) + '</small>';
+  b.title = bz('phz_btn'); b.setAttribute('aria-label', bz('phz_btn'));
+}
+function phSheet(focus) {
+  const own = !isStaff(), phone = !document.body.classList.contains('lay-d');
+  const oo = w => `<div class="phz-oo" role="group"><button type="button" data-phz="${w}:on">🖼 ${esc(bz('phz_on'))}</button><button type="button" data-phz="${w}:off">🚫 ${esc(bz('phz_off'))}</button></div>`;
+  const sz = w => `<div class="phz-sz" role="group">` + PH_SZ.map(z => `<button type="button" class="phz-b" data-phz="${w}:${z}"><i class="phz-i z${z}"><i></i></i><span>${esc(bz('ph_' + z))}</span></button>`).join('') + `</div>`;
+  const sec = (w, h, n, extra) => `<div class="phz-sec" data-w="${w}"><div class="phz-h"><b>${esc(h)}</b><small>${esc(n)}</small></div>${oo(w)}${sz(w)}${extra || ''}</div>`;
+  openModal(`<div id="phz"><h3>${esc(bz('phz_h'))}</h3>` +
+    sec('b', bz('phz_b'), bz('phz_bn'), phone ? `<div class="phz-h2">${esc(bz('phz_cols'))}</div><div class="phz-oo phz-c" role="group">${[3, 4].map(n => `<button type="button" data-phz="c:${n}">${n}</button>`).join('')}</div>` : '') +
+    `<div class="note left">💡 ${esc(bz('phz_tip'))}</div>` +
+    (own ? sec('m', bz('phz_m'), bz('phz_mn'), `<div class="note left">📲 ${esc(bz('phz_mtip'))}</div>`) : '') +
+    `<div class="acts"><button type="button" class="btn btn-p" data-phz="x:" style="grid-column:1/-1">${esc(bz('phz_ok'))}</button></div></div>`);
+  $('phz').onclick = e => {
+    const b = e.target.closest('[data-phz]'); if (!b) return;
+    const [w, v] = b.dataset.phz.split(':');
+    if (w === 'x') { closeModal(); return; }
+    if (w === 'c') qbSetCols(Number(v));
+    else if (w === 'b') phSet(v === 'on' ? phLast() : v);
+    else if (w === 'm') { if (staffBlock()) return; mphzSet(v === 'on' ? mphzLast() : v); }
+    phSheetPaint();
+  };
+  phSheetPaint();
+  if (focus === 'm') setTimeout(() => { const s = document.querySelector('#phz [data-w="m"]'); if (s) s.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60);
+}
+function phSheetPaint() {
+  const box = $('phz'); if (!box) return;
+  const cur = { b: phMode(), m: mphz(), c: String(qbCols()) };
+  box.querySelectorAll('.phz-sec').forEach(s => s.classList.toggle('isoff', cur[s.dataset.w] === 'off'));
+  box.querySelectorAll('[data-phz]').forEach(b => {
+    const [w, v] = b.dataset.phz.split(':'); if (!(w in cur)) return;
+    const on = w === 'c' ? cur.c === v : v === 'on' ? cur[w] !== 'off' : cur[w] === v;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  });
+}
+
+// ---------------- 🛒 రోజువారీ సప్లయర్ ఆర్డర్ (ఓనర్ → సప్లయర్ WhatsApp) ----------------
+// DB 'sord' = [{ id, n, ph (91XXXXXXXXXX), it:[{n,q,u}], dw:[0..6], tm:'HH:MM', lg:'te'|'en', nt, on, last:'YYYY-MM-DD', lt, sk }]
+const SO = { cur: null };
+const SO_UK = ['', 'kg', 'g', 'L', 'pc', 'pkt', 'box', 'btl', 'crt', 'case', 'dz', 'bag', 'bdl', 'tray', 'blk', 'can'];
+const SO_U = {
+  kg: ['కిలో', 'కిలోలు', 'kg', 'kg'], g: ['గ్రాము', 'గ్రాములు', 'g', 'g'], L: ['లీటర్', 'లీటర్లు', 'litre', 'litres'], pc: ['పీస్', 'పీసులు', 'piece', 'pieces'],
+  pkt: ['ప్యాకెట్', 'ప్యాకెట్లు', 'packet', 'packets'], box: ['బాక్స్', 'బాక్సులు', 'box', 'boxes'], btl: ['బాటిల్', 'బాటిళ్లు', 'bottle', 'bottles'],
+  crt: ['క్రేట్', 'క్రేట్లు', 'crate', 'crates'], case: ['కేస్', 'కేసులు', 'case', 'cases'], dz: ['డజన్', 'డజన్లు', 'dozen', 'dozen'],
+  bag: ['బస్తా', 'బస్తాలు', 'bag', 'bags'], bdl: ['కట్ట', 'కట్టలు', 'bundle', 'bundles'], tray: ['ట్రే', 'ట్రేలు', 'tray', 'trays'],
+  blk: ['బ్లాక్', 'బ్లాకులు', 'block', 'blocks'], can: ['క్యాన్', 'క్యాన్లు', 'can', 'cans']
+};
+const SO_DW = [['ఆది', 'Sun', 'ఆదివారం', 'Sunday'], ['సోమ', 'Mon', 'సోమవారం', 'Monday'], ['మంగళ', 'Tue', 'మంగళవారం', 'Tuesday'], ['బుధ', 'Wed', 'బుధవారం', 'Wednesday'], ['గురు', 'Thu', 'గురువారం', 'Thursday'], ['శుక్ర', 'Fri', 'శుక్రవారం', 'Friday'], ['శని', 'Sat', 'శనివారం', 'Saturday']];
+const SO_SUG = [['సోడా', 'ఐస్', 'వాటర్ ప్యాకెట్లు', 'వాటర్ బాటిళ్లు', 'గ్లాసులు', 'కూల్ డ్రింక్స్', 'చికెన్', 'మటన్', 'చేపలు', 'గుడ్లు', 'ఉల్లిపాయలు', 'నిమ్మకాయలు', 'కీరదోస', 'పచ్చిమిర్చి', 'పల్లీలు', 'శనగలు', 'నూనె', 'టిష్యూ పేపర్', 'క్యారీ బ్యాగులు'],
+  ['Soda', 'Ice', 'Water packets', 'Water bottles', 'Glasses', 'Cool drinks', 'Chicken', 'Mutton', 'Fish', 'Eggs', 'Onions', 'Lemons', 'Cucumber', 'Green chillies', 'Peanuts', 'Chana', 'Oil', 'Tissue paper', 'Carry bags']];
+const soList = () => { const v = DB.get('sord'); return Array.isArray(v) ? v.filter(s => s && s.id) : []; };
+const soGet = id => soList().find(s => s.id === id);
+const soT = (k, lg, ...a) => { let s = (BZ[k] || [k, k])[lg === 'en' ? 1 : 0]; a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; };
+const soLg = s => s && s.lg === 'en' ? 'en' : s && s.lg === 'te' ? 'te' : (LANG === 'en' ? 'en' : 'te');
+const soIts = s => ((s && s.it) || []).filter(x => x && String(x.n || '').trim() && num(x.q) > 0);
+const soDays = s => Array.isArray(s && s.dw) && s.dw.length ? s.dw.map(Number) : [0, 1, 2, 3, 4, 5, 6];
+const soTm = s => /^\d{1,2}:\d{2}$/.test(String((s && s.tm) || '')) ? String(s.tm) : '09:00';
+const soTmLbl = tm => { const [h, m] = String(tm || '09:00').split(':').map(Number); return hm(new Date(2000, 0, 1, h || 0, m || 0).getTime()); };
+function soAt(s, t) { const d = new Date(t), [h, m] = soTm(s).split(':').map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h || 0, m || 0).getTime(); }
+function soState(s, t) {             // off · sent · skip · rest (ఈరోజు కాదు) · wait (సమయం రాలేదు) · due (పంపాలి)
+  t = t || Date.now(); const td = ymd(t);
+  if (!s || s.on === false || !soIts(s).length) return 'off';
+  if (s.last === td) return 'sent';
+  if (s.sk === td) return 'skip';
+  if (!soDays(s).includes(new Date(t).getDay())) return 'rest';
+  return t >= soAt(s, t) ? 'due' : 'wait';
+}
+const soDue = t => (isStaff() ? [] : soList().filter(s => soState(s, t) === 'due'));
+function soPhN(v) {                   // → 91XXXXXXXXXX (భారత మొబైల్) లేదా +దేశ కోడ్ తో అంతర్జాతీయ
+  const raw = String(v || '').trim(); let d = raw.replace(/\D/g, '');
+  if (d.length === 11 && d[0] === '0') d = d.slice(1);
+  if (d.length === 10) return /^[6-9]/.test(d) ? '91' + d : '';
+  if (d.length === 12 && d.startsWith('91')) return /^[6-9]/.test(d.slice(2)) ? d : '';
+  if (raw.startsWith('+') && d.length >= 11 && d.length <= 15) return d;
+  return '';
+}
+const soPhFmt = p => { const d = String(p || ''); return d.length === 12 && d.startsWith('91') ? '+91 ' + d.slice(2, 7) + ' ' + d.slice(7) : d ? '+' + d : ''; };
+const soUL = (u, lg, q) => { const x = SO_U[u]; if (!x) return ''; const pl = q == null || r2(num(q)) !== 1; return lg === 'en' ? x[pl ? 3 : 2] : x[pl ? 1 : 0]; };
+function soDaysLbl(s) {
+  const d = soDays(s), lx = LANG === 'en' ? 1 : 0;
+  if (d.length >= 7) return bz('so_every');
+  if (d.length === 6 && !d.includes(0)) return bz('so_nosun');
+  return [1, 2, 3, 4, 5, 6, 0].filter(x => d.includes(x)).map(x => SO_DW[x][lx]).join(', ');
+}
+function soMsg(s, its, t) {
+  const lg = soLg(s), d = new Date(t || Date.now());
+  const day = SO_DW[d.getDay()][lg === 'en' ? 3 : 2], dt = pad(d.getDate(), 2) + '-' + pad(d.getMonth() + 1, 2) + '-' + d.getFullYear();
+  let m = soT('so_m_hi', lg, String(s.n || '').trim()) + '\n' + soT('so_m_ask', lg, day, dt) + '\n\n';
+  its.forEach((x, i) => { m += (i + 1) + '. ' + String(x.n).trim() + ' — *' + fq(x.q) + (SO_U[x.u] ? ' ' + soUL(x.u, lg, x.q) : '') + '*\n'; });
+  if (String(s.nt || '').trim()) m += '\n📝 ' + String(s.nt).trim() + '\n';
+  return m + '\n' + soT('so_m_end', lg) + '\n— ' + shopName();
+}
+function soWa(ph, msg) {
+  const u = 'https://wa.me/' + String(ph || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+  let w = null; try { w = window.open(u, '_blank'); } catch (e) {}
+  if (!w) { try { location.href = u; } catch (e) {} }
+}
+function soCopy(txt) {
+  const ok = () => toast(bz('so_copied'), true, 2000);
+  try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(ok, () => soCopy0(txt, ok)); return; } } catch (e) {}
+  soCopy0(txt, ok);
+}
+function soCopy0(txt, ok) { try { const a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(); } catch (e) {} }
+function soStLbl(s, st) {
+  return st === 'due' ? `<em class="so-sd due">${esc(bz('so_due'))}</em>` : st === 'sent' ? `<em class="so-sd ok">${esc(pfT('so_sent', hm(s.lt || Date.now())))}</em>` :
+    st === 'skip' ? `<em class="so-sd">${esc(bz('so_skipped'))}</em>` : st === 'off' ? `<em class="so-sd">${esc(bz('so_off'))}</em>` :
+    st === 'rest' ? `<em class="so-sd">${esc(bz('so_rest'))}</em>` : `<em class="so-sd">${esc(pfT('so_at', soTmLbl(soTm(s))))}</em>`;
+}
+function soListHtml(home) {
+  const now = Date.now(), f = home ? ',1' : '';
+  const rows = soList().map(s => {
+    const st = soState(s, now), id = esc(s.id);
+    return `<div class="so-r ${st}" data-so="${id}"><div class="so-ri"><b>${esc(s.n)}</b><small>⏰ ${esc(soTmLbl(soTm(s)))} · ${esc(soDaysLbl(s))} · ${esc(soIts(s).length === 1 ? bz('so_item1') : pfT('so_items_n', soIts(s).length))}</small>${soStLbl(s, st)}</div>` +
+      `<div class="so-ra"><button type="button" class="so-wa" onclick="soOpen('${id}'${f})">${esc(bz(st === 'sent' ? 'so_again' : 'so_bn_btn'))}</button><button type="button" class="so-e" onclick="soEdit('${id}'${f})" aria-label="${esc(bz('so_edit'))}">✏️</button></div></div>`;
+  }).join('');
+  return rows || `<div class="so-empty">${esc(bz('so_none'))}</div>`;
+}
+function soCard() {                   // వ్యాపారం ట్యాబ్ కార్డ్
+  return `<div class="bz so-card" id="so-card"><h3>${esc(bz('so_h'))}</h3><p class="so-sub">${esc(bz('so_sub'))}</p><div class="so-list">${soListHtml(false)}</div>` +
+    `<button type="button" class="so-add" onclick="soEdit('')">${esc(bz('so_add'))}</button></div>`;
+}
+function soHome() {                   // ⋮ మెనూ నుంచి
+  if (staffBlock()) return;
+  openModal(`<div id="so-home"><h3>${esc(bz('so_h'))}</h3><p class="so-sub">${esc(bz('so_sub'))}</p><div class="so-list" id="so-hl">${soListHtml(true)}</div>` +
+    `<div class="acts"><button type="button" class="btn btn-p" style="grid-column:1/-1" onclick="soEdit('',1)">${esc(bz('so_add'))}</button></div></div>`);
+}
+function soRefresh() {
+  try { paintBanners(); } catch (e) {}
+  const c = $('so-card'); if (c) c.outerHTML = soCard();
+  const h = $('so-hl'); if (h) h.innerHTML = soListHtml(true);
+}
+function soEdit(id, back) {
+  if (staffBlock()) return;
+  const s0 = id ? soGet(id) : null; if (id && !s0) return;
+  const lx = LANG === 'en' ? 1 : 0;
+  const s = s0 ? JSON.parse(JSON.stringify(s0)) : { n: '', ph: '', it: [], dw: [0, 1, 2, 3, 4, 5, 6], tm: '09:00', nt: '', lg: LANG === 'en' ? 'en' : 'te', on: true };
+  const uo = u => SO_UK.map(k => `<option value="${k}"${k === (u || '') ? ' selected' : ''}>${esc(k ? SO_U[k][lx ? 2 : 0] : '—')}</option>`).join('');
+  const row = x => `<div class="so-ir"><input class="so-in" list="so-dl" value="${esc(x.n || '')}" placeholder="${esc(bz('so_it_ph'))}" autocomplete="off" aria-label="${esc(bz('so_it_n'))}">` +
+    `<input class="so-iq" type="number" inputmode="decimal" min="0" step="any" value="${x.q === '' || x.q == null ? '' : fq(x.q)}" placeholder="0" aria-label="${esc(bz('so_it_q'))}">` +
+    `<select class="so-iu" aria-label="${esc(bz('so_it_u'))}">${uo(x.u)}</select><button type="button" class="so-ix" aria-label="✕">✕</button></div>`;
+  const its0 = (s.it || []).filter(x => x && String(x.n || '').trim());
+  const dl = [...new Set(SO_SUG[lx].concat(items().filter(itOn).map(iname)))].slice(0, 300);
+  const vl = [...new Set((DB.get('vend') || []).map(v => v && v.n).filter(Boolean))];
+  const dws = soDays(s);
+  openModal(`<div id="so-ed"><h3>🛒 ${esc(s0 ? s0.n : bz('so_new'))}</h3><div class="g2">` +
+    `<div class="full2"><label for="so-n">${esc(bz('so_nm'))} *</label><input id="so-n" value="${esc(s.n || '')}" maxlength="40" autocomplete="off" list="so-vl" placeholder="${esc(bz('so_nm_ph'))}"></div>` +
+    `<div class="full2"><label for="so-p">📲 ${esc(bz('so_ph'))} *</label><input id="so-p" type="tel" inputmode="tel" value="${esc(s.ph ? soPhFmt(s.ph) : '')}" placeholder="98765 43210" autocomplete="off"></div>` +
+    `<div class="full2"><label>${esc(bz('so_its'))}</label><div id="so-its">${(its0.length ? its0 : [{ n: '', q: '', u: '' }]).map(row).join('')}</div>` +
+    `<button type="button" class="btn btn-sm btn-sec" id="so-ia">${esc(bz('so_add_it'))}</button></div>` +
+    `<div class="full2"><label>${esc(bz('so_days'))}</label><div class="so-dw" id="so-dw">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" class="${dws.includes(d) ? 'on' : ''}" data-dw="${d}" aria-pressed="${dws.includes(d)}">${esc(SO_DW[d][lx])}</button>`).join('')}</div></div>` +
+    `<div><label for="so-tm">${esc(bz('so_time'))}</label><input id="so-tm" type="time" value="${esc(soTm(s))}"></div>` +
+    `<div><label for="so-lg">${esc(bz('so_lang'))}</label><select id="so-lg"><option value="te"${s.lg === 'en' ? '' : ' selected'}>తెలుగు</option><option value="en"${s.lg === 'en' ? ' selected' : ''}>English</option></select></div>` +
+    `<div class="full2"><label for="so-nt">${esc(bz('so_note'))}</label><input id="so-nt" value="${esc(s.nt || '')}" maxlength="200" placeholder="${esc(bz('so_note_ph'))}" autocomplete="off"></div>` +
+    `<label class="full2 so-chk"><input type="checkbox" id="so-on"${s.on === false ? '' : ' checked'}> ${esc(bz('so_on'))}</label></div>` +
+    `<details class="so-pvd" open><summary>${esc(bz('so_prev'))}</summary><pre id="so-pv"></pre></details>` +
+    `<div class="note left">${esc(bz('so_wa_note'))}</div>` +
+    `<datalist id="so-dl">${dl.map(n => `<option value="${esc(n)}">`).join('')}</datalist><datalist id="so-vl">${vl.map(n => `<option value="${esc(n)}">`).join('')}</datalist>` +
+    `<div class="acts"><button type="button" class="btn btn-p" id="so-sv"${s0 ? '' : ' style="grid-column:1/-1"'}>${esc(bz('so_save'))}</button>${s0 ? `<button type="button" class="btn btn-danger" id="so-del">${esc(bz('so_del'))}</button>` : ''}</div></div>`);
+  const box = $('so-ed');
+  const read = () => ({
+    n: $('so-n').value.trim().slice(0, 40), ph: soPhN($('so-p').value),
+    it: [...box.querySelectorAll('#so-its .so-ir')].map(r => ({ n: r.querySelector('.so-in').value.trim().slice(0, 60), q: r2(Math.max(0, num(r.querySelector('.so-iq').value))), u: r.querySelector('.so-iu').value })).filter(x => x.n),
+    dw: [...box.querySelectorAll('#so-dw [data-dw].on')].map(b => Number(b.dataset.dw)).sort(),
+    tm: /^\d{1,2}:\d{2}$/.test($('so-tm').value) ? $('so-tm').value : '09:00', lg: $('so-lg').value === 'en' ? 'en' : 'te',
+    nt: $('so-nt').value.trim().slice(0, 200), on: $('so-on').checked
+  });
+  const pv = () => { if (!box.isConnected) return; const x = read(); $('so-pv').textContent = soMsg(Object.assign({}, x, { n: x.n || '…' }), soIts(x)); };
+  const pvL = debounce(pv, 150);
+  pv();
+  box.addEventListener('input', pvL); box.addEventListener('change', pvL);
+  box.addEventListener('click', e => {
+    const dw = e.target.closest('[data-dw]');
+    if (dw) { dw.classList.toggle('on'); dw.setAttribute('aria-pressed', String(dw.classList.contains('on'))); pv(); return; }
+    if (e.target.closest('#so-ia')) { $('so-its').insertAdjacentHTML('beforeend', row({ n: '', q: '', u: '' })); const ins = $('so-its').querySelectorAll('.so-in'); ins[ins.length - 1].focus(); return; }
+    const ix = e.target.closest('.so-ix');
+    if (ix) { const r = ix.closest('.so-ir'); if ($('so-its').children.length > 1) r.remove(); else r.querySelectorAll('input').forEach(i => { i.value = ''; }); pv(); return; }
+    if (e.target.closest('#so-sv')) {
+      const x = read();
+      if (!x.n) { toast(bz('so_bad_nm'), false); $('so-n').focus(); return; }
+      if (!x.ph) { toast(bz('so_bad_ph'), false); $('so-p').focus(); return; }
+      if (!soIts(x).length) { toast(bz('so_bad_it'), false); const q = box.querySelector('.so-iq'); if (q) q.focus(); return; }
+      if (!x.dw.length) { toast(bz('so_bad_dw'), false); return; }
+      const l = soList(), i = s0 ? l.findIndex(a => a.id === s0.id) : -1;
+      if (i >= 0) l[i] = Object.assign({}, l[i], x); else l.push(Object.assign({ id: 'so' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) }, x));
+      DB.put('sord', l);
+      soAskNtf();
+      toast(pfT('so_saved', soTmLbl(x.tm)), true, 4000);
+      if (back) soHome(); else closeModal();
+      soRefresh(); soTick();
+      return;
+    }
+    if (e.target.closest('#so-del') && s0) {
+      if (!confirm(pfT('so_del_q', s0.n))) return;
+      DB.put('sord', soList().filter(a => a.id !== s0.id));
+      if (back) soHome(); else closeModal();
+      soRefresh();
+    }
+  });
+}
+function soOpen(id, back) {           // ఈరోజు ఆర్డర్ — లెక్కలు సరిచూసి WhatsApp లో పంపడం
+  if (staffBlock()) return;
+  const s = soGet(id); if (!s) { soHome(); return; }
+  const lg = soLg(s), lx = LANG === 'en' ? 1 : 0, st = soState(s), now = Date.now(), d = new Date(now);
+  SO.cur = { id, its: (s.it || []).filter(x => x && String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), q: r2(num(x.q)), u: x.u || '' })) };
+  const its = SO.cur.its;
+  openModal(`<div id="so-snd"><h3>📲 ${esc(s.n)}</h3>` +
+    `<div class="so-meta">${esc(soPhFmt(s.ph))} · 📅 ${esc(SO_DW[d.getDay()][lx ? 3 : 2])} ${esc(dmy(now))}${st === 'sent' ? ` · <b class="so-ok">${esc(pfT('so_sent', hm(s.lt || now)))}</b>` : ''}</div>` +
+    `<div class="so-tl">${its.map((x, i) => `<div class="so-tr${x.q > 0 ? '' : ' z'}" data-i="${i}"><span class="so-tn">${esc(x.n)}</span><span class="so-st"><button type="button" data-d="-1" aria-label="−">−</button>` +
+      `<input type="number" inputmode="decimal" min="0" step="any" value="${fq(x.q)}" data-q="${i}" aria-label="${esc(x.n)}"><button type="button" data-d="1" aria-label="+">+</button></span><small>${esc(soUL(x.u, lg, x.q))}</small></div>`).join('')}</div>` +
+    `<div class="note left">${esc(bz('so_today_n'))}</div>` +
+    `<label class="so-chk"><input type="checkbox" id="so-keep"> ${esc(bz('so_keep'))}</label>` +
+    `<details class="so-pvd"><summary>${esc(bz('so_prev'))}</summary><pre id="so-pv"></pre></details>` +
+    `<div class="acts so-acts"><button type="button" class="btn btn-wa" id="so-go">${esc(bz('so_send'))}</button><button type="button" class="btn btn-sec" id="so-cp">${esc(bz('so_copy'))}</button>` +
+    (st === 'due' || st === 'wait' ? `<button type="button" class="btn btn-sec" id="so-sk">${esc(bz('so_skip'))}</button>` : '') +
+    `<button type="button" class="btn btn-sec" id="so-ed2">${esc(bz('so_edit'))}</button></div>` +
+    `<div class="note left">${esc(bz('so_wa_note'))}</div></div>`);
+  const box = $('so-snd');
+  const cur = () => SO.cur.its.filter(x => x.q > 0);
+  const pv = () => {
+    $('so-pv').textContent = soMsg(s, cur());
+    box.querySelectorAll('.so-tr').forEach(r => { const x = SO.cur.its[Number(r.dataset.i)]; r.classList.toggle('z', !(x.q > 0)); const sm = r.querySelector('small'); if (sm) sm.textContent = soUL(x.u, lg, x.q); });
+  };
+  pv();
+  box.addEventListener('input', e => { const q = e.target.closest('[data-q]'); if (!q) return; SO.cur.its[Number(q.dataset.q)].q = r2(Math.max(0, num(q.value))); pv(); });
+  box.addEventListener('click', e => {
+    const sb = e.target.closest('[data-d]');
+    if (sb) { const r = sb.closest('.so-tr'), x = SO.cur.its[Number(r.dataset.i)]; x.q = r2(Math.max(0, x.q + Number(sb.dataset.d))); r.querySelector('[data-q]').value = fq(x.q); pv(); return; }
+    if (e.target.closest('#so-go')) {
+      const list = cur(); if (!list.length) { toast(bz('so_bad_it'), false); return; }
+      const l = soList(), x = l.find(a => a.id === id); if (!x) return;
+      soWa(x.ph, soMsg(x, list));           // యూజర్ ట్యాప్ లోనే (పాప్-అప్ బ్లాక్ కాకుండా)
+      if ($('so-keep').checked) x.it = SO.cur.its.map(a => ({ n: a.n, q: a.q, u: a.u }));
+      x.last = ymd(Date.now()); x.lt = Date.now(); x.sk = '';
+      DB.put('sord', l);
+      toast(bz('so_done'), true, 4500);
+      if (back) soHome(); else closeModal();
+      soRefresh();
+      return;
+    }
+    if (e.target.closest('#so-cp')) { soCopy(soMsg(s, cur())); return; }
+    if (e.target.closest('#so-sk')) {
+      const l = soList(), x = l.find(a => a.id === id); if (!x) return;
+      x.sk = ymd(Date.now()); DB.put('sord', l);
+      if (back) soHome(); else closeModal();
+      soRefresh(); return;
+    }
+    if (e.target.closest('#so-ed2')) soEdit(id, back);
+  });
+}
+function soHash() {                   // నోటిఫికేషన్ నుంచి యాప్ తెరిస్తే: …/#so=<id> → ఆ ఆర్డర్
+  const m = /^#so=([\w-]{3,40})/.exec(location.hash || ''); if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  setTimeout(() => { try { if (!MOD.lock) soOpen(m[1]); } catch (e) {} }, 700);
+}
+// ---- సమయానికి గుర్తు: బ్యానర్ + 🔔 శబ్దం + ఫోన్ నోటిఫికేషన్ (రోజుకు ఒక్కసారే)
+function soAskNtf() {
+  try { if ('Notification' in window && Notification.permission === 'default') { const p = Notification.requestPermission(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+}
+function soNotify(s) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const its = soIts(s), title = pfT('so_banner', s.n);
+    const opt = { body: its.slice(0, 4).map(x => x.n + ' ' + fq(x.q)).join(' · ') + (its.length > 4 ? ' …' : ''), tag: 'so-' + s.id, icon: 'icon-192.png', badge: 'icon-192.png', data: { so: s.id } };
+    if (PWA.reg && PWA.reg.showNotification) PWA.reg.showNotification(title, opt).catch(() => {}); else new Notification(title, opt);
+  } catch (e) {}
+}
+function soTick() {
+  try {
+    if (!DB.ready || isStaff()) return;
+    const now = Date.now(), td = ymd(now), due = soDue(now); if (!due.length) return;
+    let rung = {}; try { rung = JSON.parse(localStorage.getItem('pr_sor') || '{}') || {}; } catch (e) {}
+    const fresh = due.filter(s => rung[s.id] !== td); if (!fresh.length) return;
+    fresh.forEach(s => { rung[s.id] = td; soNotify(s); });
+    try { localStorage.setItem('pr_sor', JSON.stringify(rung)); } catch (e) {}
+    paintBanners(); beep('ding');
+    const c = $('so-card'); if (c) c.outerHTML = soCard();
+  } catch (e) {}
+}
 // ---- 📷 ముందు పేజీలో QR స్కాన్: స్టాఫ్ చేరిక (#join=) / ఓనర్ ఇంకో ఫోన్ (#ol=)
 let PF_SCAN = null;
 function pfScanStop() { if (PF_SCAN) { try { PF_SCAN(); } catch (e) {} PF_SCAN = null; } const b = $('pf-scan'); if (b) b.hidden = true; }
@@ -11407,6 +12212,7 @@ function menuData(withAv) {
   if (typeof dqOn === 'function' && dqOn()) W.dq = 1;                       // v5.6 కస్టమర్ ఫోన్‌లో PhonePe "చెల్లించు" బటన్
   if (uqOk()) W.uq = String(cfg().uqr);
   W.qrm = typeof qrMode === 'function' ? qrMode() : 'amt';
+  W.phz = mphz();                                                            // v5.9 🖼 మెనూ కార్డ్ ఫోటో సైజు (off/s/m/l · డిఫాల్ట్ చిన్నవి)
   W.ul = cfg().ul === false ? 0 : 1;                                         // v5.7.1 📲 ఒక్క-ట్యాప్ UPI యాప్ బటన్లు
   try { W.cats = CATS.filter(([c]) => catOn(c)).map(([c]) => { const loc = catName(c), en = (I18N.en || {})['cat_' + c] || c; return [c, catIcon(c), loc && loc !== en ? loc + ' / ' + en : en]; }); } catch (e) {}   // v5.7 కస్టమర్ మెనూలో కేటగిరీలు                     // v5.7 కస్టమర్‌కు ముందు చూపించే QR                                    // v5.6 షాప్ అసలు QR (సంతకంతో)
   const av = withAv ? avMap() : null;
@@ -11501,14 +12307,14 @@ function pfPanel() {
       `<div class="pfm" id="pf-ms">${esc(pfMenuSt())}</div>` +
       b('lvToggle()', c.lon ? '🟢 ' + bz('lv_on') : '⚪ ' + bz('lv_off')) + b('lvOpen()', bz('lv_view')) + '<br>' +
       b('qrCards()', bz('pf_cards')) + b('printUniversalQrCard()', bz('pf_wall')) + '<br>' +
-      b('pfPublish(true)', bz('pf_upd')) + b('pfOpenMenu()', bz('pf_open')) + '<br>' +
+      b('pfPublish(true)', bz('pf_upd')) + b('pfOpenMenu()', bz('pf_open')) + '<br>' + b('phSheet(\'m\')', '🖼 ' + bz('phz_ms') + ': ' + bz('ph_' + mphz())) + '<br>' +
       `<div class="pfm">${esc(bz('ss'))}: <span id="ss-st">${esc(typeof ssStatus === 'function' ? ssStatus() : '')}</span></div>` +
       b('ssToggle()', bz('ss') + ': ' + (c.ssn === false ? '⚪ ' + bz('ss_off') : '🟢 ' + bz('ss_on'))) + '<br>' +
       b('stOwner()', bz('st')) + (typeof ST === 'object' && ST.adm ? b('stAdmin()', bz('st_adm')) : '') + '<br>' +
       b('dqModal()', bz('dq_btn') + (typeof dqOn === 'function' && dqOn() ? ' 🟢' : '')) + '<br>' +
       b('pfForm(\'edit\')', bz('pf_edit')) + b('pfLogout()', bz('pf_logout')) + `<div class="note left">${esc(bz('ss_note'))}</div>`;
   }
-  o += '<br>' + b('qrScan()', bz('q_scan')) + b('qrMakeMenu()', bz('pf_offline'));
+  o += '<br>' + b('qrScan()', bz('q_scan')) + b('qrMakeMenu()', bz('pf_offline')) + (sh ? '' : b('phSheet(\'m\')', '🖼 ' + bz('phz_ms') + ': ' + bz('ph_' + mphz())));
   o += `<details class="pfa"><summary>${esc(bz('pf_adv'))}</summary>` +
     b('pfSetDb()', bz('pf_db') + ': ' + esc(P.db || '—')) + b('pfSetKey()', bz('pf_key') + ': ' + (P.apiKey ? '✓ ' + esc(P.apiKey.slice(0, 6)) + '…' : '—')) + '<br>' +
     b('qrSetUrl()', bz('pf_mlink') + ': ' + esc(c.murl || (pfMenuBase() ? pfMenuBase() + ' (' + bz('q_auto') + ')' : '—'))) + '<br>' +
@@ -12925,11 +13731,11 @@ Object.assign(BZ, {
   mt_df_done: ['✅ {0} జోడించాం, {1} ధరలు మార్చాం', '✅ {0} added, {1} prices reset'], mt_df_note: ['మీ ధరలు మార్చదు — మీరు టిక్ పెట్టినవి మాత్రమే', 'Your prices are kept — only what you tick changes']
 });
 const mtT = (k, ...a) => { let s = bz(k); a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; };
-// ---- ఫోటో సైజు (బిల్లింగ్ కార్డులు): పెద్దవి → చిన్నవి → లేవు
-const PH_MODES = ['big', 'small', 'off'];
-const phMode = () => PH_MODES.includes(cfg().phs) ? cfg().phs : 'big';
-function phApply() { const m = phMode(); document.body.classList.toggle('ph-small', m === 'small'); document.body.classList.toggle('ph-off', m === 'off'); }
-function phCycle() { setCfg({ phs: PH_MODES[(PH_MODES.indexOf(phMode()) + 1) % 3] }); phApply(); mtPaint(); paintBill(); }
+// ---- v5.9 ఫోటో సైజు (బిల్లింగ్ కార్డులు, ఈ ఫోన్‌కే): ఆఫ్ · చిన్న · మధ్యస్థ (డిఫాల్ట్) · పెద్ద — పాత cfg.phs (small/off) అలాగే గుర్తు
+const PH_MODES = ['off', 's', 'm', 'l'];
+function phMode() { let v = ''; try { v = localStorage.getItem('pr_phz') || ''; } catch (e) {} if (PH_MODES.includes(v)) return v; return { small: 's', off: 'off' }[cfg().phs] || 'm'; }
+function phApply() { const m = phMode(); ['ph-small', 'ph-l', 'ph-m', 'ph-s', 'ph-off'].forEach(c => document.body.classList.toggle(c, c === 'ph-' + m)); }
+function phCycle() { phSheet(); }
 // ---- స్టాక్ ట్యాబ్ పై టూల్స్ కార్డ్
 function mtPaint() {
   const box = $('s-tools'); if (!box) return;
@@ -13841,7 +14647,13 @@ function safeBoot() {                     // boot() లో DB.init() తర్�
 }
 function bootDone() {                     // boot() చివర
   window.__prReady = 1;
-  try { gxInFlag(); gxTabRestore(); pfGate(); } catch (e) {} gxPre(false);      // v5.7.4: లాగిన్ కాకపోతే వెంటనే ముందు పేజీ; అయితే చివరి ట్యాబ్
+  try { gxInFlag(); gxTabRestore(); pfGate(); } catch (e) {} gxPre(false);
+  try { hstPaint(); qbDensPaint(); setInterval(hstPaint, 30000); } catch (e) {}      // v5.7.4: లాగిన్ కాకపోతే వెంటనే ముందు పేజీ; అయితే చివరి ట్యాబ్
+  try {                                 // v5.9 🛒 రోజువారీ సప్లయర్ ఆర్డర్ — సమయానికి బ్యానర్ / 🔔
+    setInterval(soTick, 30000); setTimeout(soTick, 4000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') soTick(); });
+    soHash(); window.addEventListener('hashchange', soHash);
+  } catch (e) {}
   setTimeout(() => { try { localStorage.setItem('pr_bootn', '0'); } catch (e) {} }, 2500);          // v5.7: 15 → 2.5 సె. (త్వరగా మళ్లీ తెరిస్తే తప్పుడు సేఫ్ మోడ్ వచ్చేది)
   if (SAFE.on) setTimeout(() => { try { toast(bz('sf_on'), true, 12000); } catch (e) {} }, 1200);
 }
@@ -13945,6 +14757,7 @@ async function boot() {
     else if (a === 'printer') PRN.open(); else if (a === 'ver') uvModal(); else if (a === 'install') PWA.install();
     else if (a === 'noinst') { DB.put('noInst', 1); paintBanners(); }
     else if (a === 'lv') lvOpen();
+    else if (a.indexOf('so:') === 0) soOpen(a.slice(3));
     else if (a === 'snd') { sndUnlock(); setTimeout(() => { sndMark(); beep('ok'); }, 200); }
   });
   $('pb-card').addEventListener('click', e => { const t = e.target.closest('[data-tk]'); if (t) { tokModal(t.dataset.tk); return; } if (e.target.closest('[data-pbx]')) openBoard(); });
@@ -13954,10 +14767,12 @@ async function boot() {
   $('b-qx').onclick = () => { $('b-q').value = ''; paintItems(); $('b-q').focus(); };
   $('b-q').addEventListener('keydown', e => {
     if (e.key !== 'Enter') return; e.preventDefault();
-    paintItems(); const f = $('items-grid').querySelector('button.ic[data-id], .ic.oa .nmb[data-add]');
+    paintItems(); const f = $('items-grid').querySelector('.ic .nmb[data-add], button.ic[data-id]');
     if (f) { addItem(f.dataset.id || f.dataset.add); $('b-q').value = ''; paintItems(); $('b-q').blur(); }
   });
   $('items-grid').addEventListener('click', e => {
+    const dc = e.target.closest('[data-dec]'); if (dc) { qbDec(dc.dataset.dec); return; }          // v5.8 − బటన్
+    const ed = e.target.closest('[data-edit]'); if (ed) { if (!isStaff()) itemModal(ed.dataset.edit); return; }   // ✏️ త్వరిత ఎడిట్
     const c = e.target.closest('.chp[data-id]');
     if (c) { if (c.dataset.zi != null) addToOrder(c.dataset.id, 1, null, +c.dataset.zi); else if (c.dataset.other) askAmount(c.dataset.id); else addAmount(c.dataset.id, num(c.dataset.amt)); return; }
     const n = e.target.closest('[data-add]'); if (n) { addItem(n.dataset.add); return; }
@@ -13970,7 +14785,11 @@ async function boot() {
   });
   $('o-nm').addEventListener('input', e => tabField('nm', e.target.value));
   $('o-ph').addEventListener('input', e => { tabField('ph', e.target.value); e.target.classList.toggle('bad', !!digits(e.target.value) && phone10(e.target.value).length !== 10); });
-  $('o-cash').onclick = () => openCheckout(UI.tid, 'cash');
+  $('o-cash').onclick = () => qbCash(false);                 // v5.8: ఒక్క ట్యాప్ నగదు
+  $('qb-cashp').onclick = () => qbCash(true);
+  $('qb-clr').onclick = clearOrder; $('qb-find').onclick = qbFind; $('qb-cu').onclick = qbCustToggle; $('qb-dens').onclick = () => phSheet(); $('hm-ph').onclick = () => phSheet(); $('hm-so').onclick = () => soHome();
+  $('qs-t').onclick = () => qbSeg('t'); $('qs-p').onclick = () => qbSeg('p');
+  $('hdr-mn').onclick = () => hmToggle(); $('hdr-st').onclick = hstTap;
   $('o-upi').onclick = () => quickUpi(UI.tid);
   $('o-pay').onclick = () => openCheckout(UI.tid);
   $('o-pre').onclick = preBill;

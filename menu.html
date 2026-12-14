@@ -16,6 +16,7 @@
 #cats button.on{border-color:var(--a);background:var(--a);color:#fff}
 #cats .ctp{width:46px;height:46px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #cats .ctp .ph{width:46px!important;height:46px!important;border-radius:12px}
+body.mz-off .r>.ph{display:none}body.mz-s .r>.ph{width:54px;height:54px;border-radius:10px}body.mz-s .r{padding-top:7px;padding-bottom:7px}body.mz-m .r>.ph{width:74px;height:74px;border-radius:11px}body.mz-m .r{padding-top:8px;padding-bottom:8px}
 #cats .cte{font-style:normal;font-size:34px;line-height:46px}
 #cats .ctn{display:flex;flex-direction:column}#cats .ctn small{font-size:11px;opacity:.8;font-weight:600}
 .cgh{display:none!important}
@@ -220,12 +221,14 @@ $('wt').textContent=two(W.total,'Total');$('qrb').textContent='📲 '+two((W.lt|
 const CR={};(W.cats||[]).forEach((c,k)=>{CR[c[0]]=k;});IT=IT.map((x,k)=>[x,k]).sort((a,b)=>((CR[a[0].c]??99)-(CR[b[0].c]??99))||a[1]-b[1]).map(x=>x[0]);
 const OP=[];IT.forEach(i=>{if(i.z&&i.z.length)i.z.forEach((z,j)=>OP.push({k:encodeURIComponent(i.id)+'@'+j,id:i.id,u:Number(z[2])>0?Number(z[2]):1,n:i.n,l:z[0],p:z[1]}));else OP.push({k:encodeURIComponent(i.id),id:i.id,u:1,n:i.n,l:'',p:i.p,oa:i.oa?1:0});});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const pic=i=>i.im?'<i class="ph" style="background-image:url('+i.im+')"></i>':(i.ph!=null?'<i class="ph" style="background-image:url('+PHS+');background-size:'+PHC[0]*100+'% '+PHC[1]*100+'%;background-position:'+((i.ph%PHC[0])/(PHC[0]-1)*100).toFixed(3)+'% '+(Math.floor(i.ph/PHC[0])/(PHC[1]-1)*100).toFixed(3)+'%"></i>':'');
+// v5.9: ఫోటో సైజు షాప్ ఎంచుకున్నది (W.phz = off/s/m/l; డిఫాల్ట్ చిన్నవి → ఒకే స్క్రీన్‌లో ఎక్కువ ఐటమ్స్)
+const MZ=['off','s','m','l'].includes(W.phz)?W.phz:'s';['off','s','m','l'].forEach(z=>document.body.classList.toggle('mz-'+z,z===MZ));
+const pic=i=>MZ==='off'?'':i.im?'<i class="ph" style="background-image:url('+i.im+')"></i>':(i.ph!=null?'<i class="ph" style="background-image:url('+PHS+');background-size:'+PHC[0]*100+'% '+PHC[1]*100+'%;background-position:'+((i.ph%PHC[0])/(PHC[0]-1)*100).toFixed(3)+'% '+(Math.floor(i.ph/PHC[0])/(PHC[1]-1)*100).toFixed(3)+'%"></i>':'');
 const qb=n=>'<div class="q"><button data-d="-1" data-i="'+n+'">−</button><span id="c_'+n+'">0</span><button data-d="1" data-i="'+n+'">+</button></div>';
 const cdc=i=>i.cd?' <span class="cdc">'+esc(i.cd)+'</span>':'';
 let oi=0,lastC=null;const cIn=(W.cats||[]).filter(c=>IT.some(i=>i.c===c[0]));const hd=i=>{if(!cIn.length||i.c===lastC)return '';lastC=i.c;const c=cIn.find(x=>x[0]===i.c)||['other','📦','Other'];return '<div class="chd" id="cg_'+esc(c[0])+'">'+esc(c[1]+' '+c[2])+'</div>';};
 // v5.7.2: వర్గాలు = ఫోటో టైల్స్ గ్రిడ్ (పక్కకు స్క్రోల్ లేదు); నొక్కితే ఆ వర్గం ఐటమ్స్ మాత్రమే
-const cPic=c=>{const i=IT.find(x=>x.c===c&&(x.im||x.ph!=null));return i?pic(i):'<i class="cte">'+esc(c==='all'?'🍽️':(cIn.find(x=>x[0]===c)||[0,'📦'])[1])+'</i>';};
+const cPic=c=>{const i=MZ!=='off'&&IT.find(x=>x.c===c&&(x.im||x.ph!=null));return i?pic(i):'<i class="cte">'+esc(c==='all'?'🍽️':(cIn.find(x=>x[0]===c)||[0,'📦'])[1])+'</i>';};
 const cNm=s=>{const p=String(s).split(' / ');return '<b>'+esc(p[0])+'</b>'+(p[1]?'<small>'+esc(p[1])+'</small>':'');};
 $('cats').innerHTML=cIn.length>1?[['all','🍽️',two((W.lt||{}).all,'All')]].concat(cIn).map(c=>'<button data-cg="'+esc(c[0])+'"'+(c[0]==='all'?' class="on"':'')+'><span class="ctp">'+cPic(c[0])+'</span><span class="ctn">'+cNm(c[2])+'</span></button>').join(''):'';$('cats').style.display=cIn.length>1?'':'none';
 $('list').innerHTML=IT.map(i=>{const H=hd(i);if(i.z&&i.z.length)return H+'<div class="r">'+pic(i)+'<div><b class="in">'+esc(i.n)+'</b>'+cdc(i)+'<small>'+(i.e?esc(i.e):'')+'</small></div></div>'+i.z.map(z=>'<div class="zi"><span>'+esc(z[0])+'<em class="av" id="a_'+oi+'"></em></span><b>₹'+z[1]+'</b>'+qb(oi++)+'</div>').join('');if(i.oa){const n=oi++,cs=(i.ch&&i.ch.length?i.ch:[1,2,3,5].map(m=>m*i.p));return H+'<div class="r oar">'+pic(i)+'<div><b class="in">'+esc(i.n)+'</b>'+cdc(i)+(i.e?'<small>'+esc(i.e)+'</small>':'')+'<span class="pz">₹'+i.p+' <small>/ '+esc(two((W.lt||{}).unit,'unit'))+'</small></span><em class="av" id="a_'+n+'"></em><b class="oas" id="c_'+n+'"></b></div></div><div class="oac" data-o="'+n+'">'+cs.map(v=>'<button data-oa="'+n+'" data-v="'+v+'">₹'+v+'</button>').join('')+'<button class="oo" data-oa="'+n+'" data-v="">'+esc(two((W.lt||{}).oth,'Other'))+'</button></div>';}
