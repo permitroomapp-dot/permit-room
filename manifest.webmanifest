@@ -1,0 +1,56 @@
+{
+ "name": "Permit Room POS",
+ "short_name": "Permit Room",
+ "description": "2046 Edition · Offline billing · table-side UPI QR · Bluetooth thermal print · parcel tokens · desktop split-screen",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#0c4a6e",
+ "theme_color": "#0c4a6e",
+ "lang": "te",
+ "dir": "auto",
+ "categories": [
+  "business",
+  "finance",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "టోకెన్ బోర్డ్ / Token board",
+   "short_name": "Board",
+   "url": "./#board",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

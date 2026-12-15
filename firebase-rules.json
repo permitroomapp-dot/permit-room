@@ -149,6 +149,10 @@
               ".write": "((auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))) || ($n === 'T' && !data.exists() && auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid && newData.child('tr').val() === true && newData.child('till').isNumber() && newData.child('till').val() <= now + 31 * 86400000)",
               ".validate": "newData.hasChildren(['till']) && newData.child('till').isNumber()"
             }
+          },
+          "bk": {
+            ".read": "(auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid) || (auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))",
+            ".write": "auth != null && root.child('pr/shops/' + $sid + '/owner').val() === auth.uid"
           }
         }
       }

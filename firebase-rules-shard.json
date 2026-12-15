@@ -118,6 +118,10 @@
             ".read": true,
             ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid) || (auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true)))",
             ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "bk": {
+            ".read": "(auth != null && root.child('pr/s/' + $sid + '/own').val() === auth.uid) || (auth != null && (root.child('admins/' + auth.uid).val() === true || auth.token.admin === true))",
+            ".write": "auth != null && root.child('pr/s/' + $sid + '/own').val() === auth.uid"
           }
         }
       }
