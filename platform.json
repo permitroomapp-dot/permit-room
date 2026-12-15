@@ -1,0 +1,13 @@
+{
+  "db": "https://permit-room-ten-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "apiKey": "AIzaSyB6wri2VC1rALzCZSNUGHGjn_ulfMj0Pvk",
+  "authDomain": "permit-room-ten.firebaseapp.com",
+  "site": "",
+  "admUpi": "",
+  "admPh": "",
+  "payApi": "",
+  "dbs": [],
+  "gcid": "",
+  "trialDays": 7,
+  "otp": true
+}
