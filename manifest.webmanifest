@@ -1,56 +1,85 @@
 {
- "name": "Permit Room POS",
- "short_name": "Permit Room",
- "description": "2046 Edition · Offline billing · table-side UPI QR · Bluetooth thermal print · parcel tokens · desktop split-screen",
- "id": "./",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "display_override": [
-  "standalone",
-  "minimal-ui"
- ],
- "orientation": "any",
- "background_color": "#0c4a6e",
- "theme_color": "#0c4a6e",
- "lang": "te",
- "dir": "auto",
- "categories": [
-  "business",
-  "finance",
-  "productivity"
- ],
- "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
+  "id": "./?app=chicken-center",
+  "name": "Chicken Center POS — చికెన్ సెంటర్",
+  "short_name": "Chicken POS",
+  "description": "చికెన్ సెంటర్ బిల్లింగ్ కౌంటర్: తూకం, కటింగ్, స్టాక్, ఉధార్, ఆన్‌లైన్ ఆర్డర్లు — Bar & Permit Room POS ఉన్న అదే ప్లాట్‌ఫామ్, వేరే సబ్‌స్క్రిప్షన్.",
+  "lang": "te",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#10243a",
+  "categories": [
+    "business",
+    "finance",
+    "productivity",
+    "shopping"
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
   },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
- ],
- "shortcuts": [
-  {
-   "name": "టోకెన్ బోర్డ్ / Token board",
-   "short_name": "Board",
-   "url": "./#board",
-   "icons": [
+  "icons": [
     {
-     "src": "icon-192.png",
-     "sizes": "192x192"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-   ]
-  }
- ]
+  ],
+  "shortcuts": [
+    {
+      "name": "🛒 కొత్త బిల్ / New bill",
+      "short_name": "Sell",
+      "url": "./#sell",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "📥 కొనుగోలు / Buy live birds",
+      "short_name": "Buy",
+      "url": "./#buy",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "🛍️ ఆన్‌లైన్ ఆర్డర్లు / Online orders",
+      "short_name": "Orders",
+      "url": "./#ord",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
 }
