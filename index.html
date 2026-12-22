@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Permit Room">
-<meta name="app-version" content="6.1.0">
+<meta name="app-version" content="6.2.0">
 <title>Permit Room</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1693,6 +1693,15 @@ body.no-tbl #qs-t{display:none!important}
 #t-bill .tcard.tc-hide{display:none!important}
 .cb-dp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .cb-dp input{margin:0}
+.td-btn{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 8px;padding:12px;border:2px solid var(--p);border-radius:14px;background:var(--px);color:var(--pd);font-weight:800;font-size:15px;text-align:left;cursor:pointer}
+.td-btn[hidden]{display:none}.td-btn span{flex:1}.td-btn i{font-style:normal;background:#dc2626;color:#fff;border-radius:999px;min-width:22px;padding:2px 7px;text-align:center;font-size:13px}.td-btn b{font-size:20px}
+.td-big{text-align:center}.td-big small{display:block;font-weight:700;opacity:.7}.td-big b{display:block;font-size:40px;line-height:1.15}
+.td-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.td-g .card{padding:8px 4px;text-align:center;min-width:0}.td-g small{display:block;font-size:12px;opacity:.75}.td-g b{font-size:17px}
+.td-top{margin:0 0 8px;font-size:14px}
+button.td-task{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;margin-bottom:8px;font:inherit;font-size:14.5px;font-weight:700;color:inherit;cursor:pointer;line-height:1.45}
+button.td-task i{font-style:normal;font-size:24px;flex:none}button.td-task span{flex:1;min-width:0}button.td-task b{font-size:20px;opacity:.6}button.td-task.u{border:2px solid #dc2626}button.td-task:disabled{opacity:1;color:inherit;cursor:default}
+.hp-c h4{margin:0 0 8px;font-size:16px}.hp-s{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}.hp-s div{flex:1;min-width:0;text-align:center}.hp-s i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px;width:56px;height:56px;margin:0 auto 5px;border-radius:50%;background:rgba(194,65,12,.12)}.hp-s span{display:block;font-size:12.5px;line-height:1.35}.hp-s em{font-style:normal;margin-top:18px;opacity:.5}
+.hp-a{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.hp-a .btn{margin:0;flex:none;min-width:56px}
 </style>
 </head>
 <body>
@@ -1723,6 +1732,7 @@ body.no-tbl #qs-t{display:none!important}
     <button type="button" class="hb" id="lang-open" aria-label="Language"><b>🌐</b><span class="hb-t" data-bzk="hm_lang">భాష</span></button>
     <button type="button" class="hb" id="hm-ph" aria-label="Photo size"><b>🖼</b><span class="hb-t" data-bzk="hm_ph">ఫోటో సైజు</span></button>
     <button type="button" class="hb" id="hm-so" aria-label="Daily order"><b>🛒</b><span class="hb-t" data-bzk="so_hd">రోజువారీ ఆర్డర్</span></button>
+    <button type="button" class="hb" id="hm-help" aria-label="Help"><b>❓</b><span class="hb-t" data-bzk="hm_help">సహాయం</span></button>
     <button type="button" id="headerLayoutToggleBtn" class="hb hb-x" onclick="toggleDeviceLayout()" title="డెస్క్‌టాప్ వ్యూకి మారండి" aria-label="డెస్క్‌టాప్ వ్యూకి మారండి"><b>💻</b><span class="hb-t">డెస్క్‌టాప్</span></button>
   </div>
 </header>
@@ -1733,6 +1743,7 @@ body.no-tbl #qs-t{display:none!important}
    <div class="bill-main items-grid-container">
     <div id="sys-banners"></div>
     <div class="bsum" id="b-sum"></div>
+    <button type="button" class="td-btn" id="td-btn" hidden></button>
     <div class="card pcard" id="pb-card" hidden></div>
     <div class="card tcard">
       <div class="ch"><h2 data-i18n="tables_h">📍 టేబుల్ ఎంచుకోండి</h2></div>
@@ -2095,7 +2106,7 @@ body.no-tbl #qs-t{display:none!important}
       <button type="button" class="btn btn-danger full mt8" id="c-wipe" data-i18n="btn_wipe">🗑️ ఈ యాప్ డేటా మొత్తం తొలగించు</button>
       <div class="note left" data-i18n="iso_note"></div>
     </div>
-    <div class="note">Permit Room v6.1.0 · 2046 Edition · offline-first PWA</div>
+    <div class="note">Permit Room v6.2.0 · 2046 Edition · offline-first PWA</div>
   </section>
 </main>
 
@@ -2307,7 +2318,15 @@ body.mz-off .r>.ph{display:none}body.mz-s .r>.ph{width:54px;height:54px;border-r
 #cats .cte{font-style:normal;font-size:34px;line-height:46px}
 #cats .ctn{display:flex;flex-direction:column}#cats .ctn small{font-size:11px;opacity:.8;font-weight:600}
 .cgh{display:none!important}
-#cgup{display:none;position:fixed;right:12px;bottom:96px;z-index:6;border:0;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;background:var(--a);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}.chd{padding:16px 14px 7px;font-size:17px;font-weight:900;color:var(--ht);background:var(--bg);border-bottom:2px solid var(--ln);scroll-margin-top:110px}.r b.in{font-size:17px;line-height:1.3;color:var(--tx)}.r small{font-size:13px;margin-top:1px}.pz{display:block;margin-top:4px;font-size:18px;font-weight:900;color:var(--a);letter-spacing:.2px}.pz small{display:inline;font-size:12px;font-weight:700;color:var(--mu)}.q button{width:44px;height:44px;border-radius:12px;font-size:24px;font-weight:800;color:var(--a);border-width:2px;touch-action:manipulation}.q span{min-width:24px;text-align:center;font-size:18px;font-weight:900}.zi b{font-size:16px;font-weight:900}.zi span:first-child{font-size:15px}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}.soall{text-align:center;padding:24px;font-weight:700;color:#b91c1c}.av{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--a)}.so .av{color:#b91c1c}.zi .av{display:inline;margin-left:6px}.cdc{font:700 11px ui-monospace,Menlo,monospace;color:#64748b;margin-left:4px}.q button:disabled{opacity:.3}#hi.fl{background:var(--hl);color:var(--ht)}.nt{margin:10px 14px;padding:10px 12px;border-radius:10px;background:var(--hl);color:var(--ht);font-weight:700;font-size:14px}#rdy:empty{display:none}#rdy{background:#16a34a;color:#fff;border-radius:16px;padding:18px;font-size:22px;font-weight:800;margin:0 0 12px;animation:rp 1s ease-in-out infinite alternate}@keyframes rp{to{transform:scale(1.03)}}.ls{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--hl);color:var(--ht)}.ls.ready{background:#16a34a;color:#fff}.ls.rej{background:#fee2e2;color:#b91c1c}#ws.w{background:var(--hl);border-radius:10px;padding:10px}</style></head><body>
+#cgup{display:none;position:fixed;right:12px;bottom:96px;z-index:6;border:0;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;background:var(--a);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}.chd{padding:16px 14px 7px;font-size:17px;font-weight:900;color:var(--ht);background:var(--bg);border-bottom:2px solid var(--ln);scroll-margin-top:110px}.r b.in{font-size:17px;line-height:1.3;color:var(--tx)}.r small{font-size:13px;margin-top:1px}.pz{display:block;margin-top:4px;font-size:18px;font-weight:900;color:var(--a);letter-spacing:.2px}.pz small{display:inline;font-size:12px;font-weight:700;color:var(--mu)}.q button{width:44px;height:44px;border-radius:12px;font-size:24px;font-weight:800;color:var(--a);border-width:2px;touch-action:manipulation}.q span{min-width:24px;text-align:center;font-size:18px;font-weight:900}.zi b{font-size:16px;font-weight:900}.zi span:first-child{font-size:15px}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}.soall{text-align:center;padding:24px;font-weight:700;color:#b91c1c}.av{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--a)}.so .av{color:#b91c1c}.zi .av{display:inline;margin-left:6px}.cdc{font:700 11px ui-monospace,Menlo,monospace;color:#64748b;margin-left:4px}.q button:disabled{opacity:.3}#hi.fl{background:var(--hl);color:var(--ht)}.nt{margin:10px 14px;padding:10px 12px;border-radius:10px;background:var(--hl);color:var(--ht);font-weight:700;font-size:14px}#rdy:empty{display:none}#rdy{background:#16a34a;color:#fff;border-radius:16px;padding:18px;font-size:22px;font-weight:800;margin:0 0 12px;animation:rp 1s ease-in-out infinite alternate}@keyframes rp{to{transform:scale(1.03)}}.ls{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--hl);color:var(--ht)}.ls.ready{background:#16a34a;color:#fff}.ls.rej{background:#fee2e2;color:#b91c1c}#ws.w{background:var(--hl);border-radius:10px;padding:10px}#smart{display:flex;gap:8px;padding:0 14px 8px}#smart button{flex:1;min-width:0;padding:12px 6px;border-radius:12px;border:2px solid var(--a);background:var(--cd);color:var(--a);font-weight:800;font-size:15px}
+#sm-re{padding:0 14px 8px}#sm-re button{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:10px 12px;background:var(--hl);color:var(--tx);font-size:15px}#sm-re small{display:block;color:var(--mu);margin-top:2px}
+#sm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);align-items:flex-end;display:none}#sm>div{position:relative;background:var(--cd);color:var(--tx);width:100%;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 20px;box-sizing:border-box}#sm h3{margin:4px 44px 8px 0}
+.sm-x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--hl);color:var(--tx);font-size:16px}.sm-h{margin:8px 0 4px;color:var(--mu);font-size:14px}.sm-w{display:block;color:#dc2626;font-weight:700;margin:4px 0}
+.sm-mic{display:block;margin:8px auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--a);font-size:38px}.sm-mic.on{animation:smp 1s infinite}@keyframes smp{50%{box-shadow:0 0 0 14px rgba(220,38,38,.3)}}
+.sm-in{display:flex;gap:6px}.sm-in input{flex:1;min-width:0;padding:11px;border-radius:10px;border:1.5px solid var(--ln);font-size:16px;background:var(--bg);color:var(--tx)}.sm-in button{border:0;border-radius:10px;padding:0 16px;background:var(--a);color:#fff;font-weight:800}
+.sm-l{border-bottom:1px solid var(--ln);padding:8px 0}.sm-q{display:flex;align-items:center;gap:12px;margin-top:6px}.sm-q button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--a);background:var(--cd);color:var(--a);font-size:20px;font-weight:800}.sm-q b{min-width:42px;text-align:center;font-size:18px}.sm-q span{margin-left:auto;font-weight:800}.sm-big{justify-content:center}.sm-big b{font-size:26px;min-width:90px}.sm-q.sm-big span{margin-left:0}
+.sm-ch{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}.sm-ch button{padding:9px 13px;border-radius:999px;border:1.5px solid var(--a);background:var(--cd);color:var(--a);font-weight:700;font-size:15px}.sm-ch button.on{background:var(--a);color:#fff}
+</style></head><body>
 <h1 id="h"></h1><div class="tabs"><button id="tm" class="on">🍽 Menu</button><button id="to">🧾 My orders</button><button id="bth" class="ic" aria-label="Theme">🎨</button><button id="blg" class="ic" aria-label="Language">🌐</button></div><div id="pick"><div id="pk"></div></div>
 <div id="vm"><div class="hint" id="hi"></div><div id="cats" style="display:none"></div><div id="list"></div>
 <div id="bar"><div><span id="wt"></span>: <b id="tot" dir="ltr">₹0</b></div><button class="bt" id="qrb"></button><a class="bt o" id="pay" href="#"></a><button class="bt b" id="ok"></button><button class="bt g" id="oc" style="display:none"></button></div></div>
@@ -2386,7 +2405,7 @@ ONAV=paintAv;
 // సాదా NPCI ఫార్మాట్ మాత్రమే (Tiffin v30 లాగా): pa, pn, am, tn, cu — పేరు/నోట్‌లో ప్రత్యేక అక్షరాలు తీసేస్తాం
 const upiUrl=t=>'upi://pay?pa='+String(UPI).trim()+'&pn='+encodeURIComponent(String(W.pn||'Shop').replace(/[^\w .\-]/g,' ').replace(/\s+/g,' ').trim().slice(0,40)||'Shop')+'&am='+t.toFixed(2)+'&tn='+encodeURIComponent(('Order_'+(T||'')).replace(/[^\w\-]/g,'_').slice(0,40))+'&cu=INR';
 function upd(){let t=0;OP.forEach((o,n)=>{const q=cart[n]||0;t+=q*o.p;if(!o.oa){$('c_'+n).textContent=q;return;}const am=Math.round(q*o.p*100)/100,el=$('c_'+n);if(el)el.textContent=am?'✓ ₹'+am:'';let hit=0;document.querySelectorAll('.oac[data-o="'+n+'"] button').forEach(b=>{if(b.dataset.v){const on=am>0&&Number(b.dataset.v)===am;b.classList.toggle('on',on);if(on)hit=1;}else{b.classList.toggle('on',am>0&&!hit);b.textContent=am>0&&!hit?'₹'+am+' ✎':two(LT().oth,'Other');}});});t=Math.round(t*100)/100;$('tot').textContent='₹'+t;
- $('qrb').style.display=UPI&&t?'block':'none';const a=$('pay');a.style.display='none';a.href=upiUrl(t);$('ok').style.display=t?'block':'none';$('oc').style.display=t&&W.lv?'block':'none';return t;}
+ $('qrb').style.display=UPI&&t?'block':'none';const a=$('pay');a.style.display='none';a.href=upiUrl(t);$('ok').style.display=t?'block':'none';$('oc').style.display=t&&W.lv?'block':'none';if(window.smRe)window.smRe();return t;}
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.oa!=null){const n=b.dataset.oa,o=OP[n],cur=Math.round((cart[n]||0)*o.p*100)/100;let v=Number(b.dataset.v);
   if(!b.dataset.v){const s=prompt(two(LT().amt,'How many rupees? (₹)'),cur||'');if(s==null)return;v=Math.round(Number(String(s).replace(/[^\d.]/g,''))||0);if(!(v>=0)||v>5000)return;}
@@ -2461,7 +2480,7 @@ async function tlCheck(){if(!LVC||!TLK(T)){tlShow(0);return;}try{const j=await r
 async function tlTake(){if(!LVC||!TLK(T))return true;try{await rq('tl/'+T,'PUT',{d:DV,t:{'.sv':'timestamp'}});tlShow(0);return true;}catch(e){if(/HTTP 40[13]/.test(String(e&&e.message))){tlShow(1);return false;}return true;}}
 async function send(pm){if(busy)return;if(TLX){tlShow(1);return;}paintAv();const t=upd();if(!t)return;snd();const k=String(Math.floor(Date.now()/1000)%100).padStart(2,'0');const ks=Object.keys(cart).filter(n=>cart[n]>0);
  const code='PRO1|'+T+'|'+ks.map(n=>OP[n].oa?OP[n].k+'*'+Math.round(cart[n]*OP[n].p*100)/100:OP[n].k+'.'+cart[n]).join(',')+'|'+k;
- const o={t:Date.now(),T,pl:PL,k,code,tot:t,pm,its:ks.map(n=>[OP[n].n+(OP[n].l?' · '+OP[n].l:''),OP[n].oa?'':cart[n],Math.round(cart[n]*OP[n].p*100)/100])};
+ const o={t:Date.now(),T,pl:PL,k,code,c:ks.map(n=>[OP[n].k,cart[n]]),tot:t,pm,its:ks.map(n=>[OP[n].n+(OP[n].l?' · '+OP[n].l:''),OP[n].oa?'':cart[n],Math.round(cart[n]*OP[n].p*100)/100])};
  if(LVC){busy=1;$('ok').disabled=$('oc').disabled=true;if(!(await tlTake())){busy=0;$('ok').disabled=$('oc').disabled=false;return;}o.id=Math.random().toString(36).slice(2,12);
   try{await rq('in/'+o.id,'PUT',{t:{'.sv':'timestamp'},tb:T,pm,ls:ks.map(n=>[decodeURIComponent(OP[n].k),cart[n]]),tot:t});o.s='wait';o.k='⏳';}catch(e){o.s='off';}
   busy=0;$('ok').disabled=$('oc').disabled=false;}
@@ -2480,10 +2499,191 @@ $('more').onclick=()=>view('m');
 function paintTabs(){const n=load().length;$('to').textContent='🧾 My orders'+(n?' ('+n+')':'');}
 function view(v){$('done').style.display='none';$('vm').style.display=v==='m'?'block':'none';$('vo').style.display=v==='o'?'block':'none';$('tm').classList.toggle('on',v==='m');$('to').classList.toggle('on',v==='o');
  if(v==='o'){const a=load().reverse(),here=a.filter(o=>o.T===T&&o.s!=='done'&&o.s!=='rej'),sum=Math.round(here.reduce((x,o)=>x+o.tot,0)*100)/100,nd=a.filter(o=>o.T===T&&o.s==='done').length;
-  $('vo').innerHTML=(here.length?'<div class="sum">'+esc(PL)+' · '+esc(two(L.open,'Open bill'))+': ₹'+sum+' ('+here.length+')</div>':'')+(nd?'<div class="sum" style="opacity:.75">✅ '+esc(two(L.settled,'Settled'))+': '+nd+'</div>':'')+(a.map((o,i)=>'<div class="oc"><div class="hd"><span>'+new Date(o.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+esc(o.pl)+'</span><span class="tk">#'+esc(o.k)+'</span></div><div>'+o.its.map(x=>esc(x[0])+(x[1]===''?' ₹'+x[2]:' × '+x[1])).join(', ')+'</div><div><b>₹'+o.tot+'</b></div>'+(o.id?'<span class="ls '+esc(o.s)+'">'+esc(stTxt(o))+'</span>':'')+'<button class="bt b" data-o="'+i+'">'+(o.id&&o.s!=='off'?'🔎 '+esc(two(L.status,'Status')):'🔳 '+esc(two(W.showqr,'Show QR')))+'</button></div>').join('')||'<p>—</p>');
-  $('vo').onclick=e=>{const b=e.target.closest('[data-o]');if(b)showDone(a[+b.dataset.o]);};}}
+  $('vo').innerHTML=(here.length?'<div class="sum">'+esc(PL)+' · '+esc(two(L.open,'Open bill'))+': ₹'+sum+' ('+here.length+')</div>':'')+(nd?'<div class="sum" style="opacity:.75">✅ '+esc(two(L.settled,'Settled'))+': '+nd+'</div>':'')+(a.map((o,i)=>'<div class="oc"><div class="hd"><span>'+new Date(o.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+esc(o.pl)+'</span><span class="tk">#'+esc(o.k)+'</span></div><div>'+o.its.map(x=>esc(x[0])+(x[1]===''?' ₹'+x[2]:' × '+x[1])).join(', ')+'</div><div><b>₹'+o.tot+'</b></div>'+(o.id?'<span class="ls '+esc(o.s)+'">'+esc(stTxt(o))+'</span>':'')+'<button class="bt b" data-o="'+i+'">'+(o.id&&o.s!=='off'?'🔎 '+esc(two(L.status,'Status')):'🔳 '+esc(two(W.showqr,'Show QR')))+'</button><button class="bt o" data-re="'+i+'">🔁 '+esc(window.smTx('re'))+'</button></div>').join('')||'<p>—</p>');
+  $('vo').onclick=e=>{const r=e.target.closest('[data-re]');if(r){window.smReorder(a[+r.dataset.re]);return;}const b=e.target.closest('[data-o]');if(b)showDone(a[+b.dataset.o]);};}}
 $('tm').onclick=()=>view('m');$('to').onclick=()=>view('o');
 try{const c=JSON.parse(sessionStorage.getItem('prc'+SID)||'null');sessionStorage.removeItem('prc'+SID);if(c)Object.keys(c).forEach(n=>{if(OP[n]&&c[n]>0){cart[n]=c[n];}});}catch(e){}
+// v6.2.0: 🎙️ మాట్లాడి ఆర్డర్ · 🤔 ఎంత కావాలి? (స్నాక్స్ / నీళ్లు మాత్రమే) · 🔁 మళ్ళీ ఇదే ఆర్డర్
+(()=>{
+const SMT={
+te:{v:'మాట్లాడి ఆర్డర్',q:'ఎంత కావాలి?',re:'మళ్ళీ ఇదే ఆర్డర్',last:'క్రితం ఆర్డర్ మళ్ళీ',say:'🎙️ నొక్కి చెప్పండి. ఉదా:',hear:'వింటున్నాను… చెప్పండి',type:'లేదా ఇక్కడ రాయండి',find:'వెతుకు',nf:'అర్థం కాలేదు. మళ్ళీ చెప్పండి.',you:'మీరు చెప్పింది',add:'కార్ట్‌లో వేయి',size:'సైజు ఎంచుకోండి',which:'ఏది కావాలి?',ok:'కార్ట్‌లో చేర్చాం. సరిచూసి కింద ఆర్డర్ పంపండి.',nomic:'ఇక్కడ మైక్ పనిచేయడం లేదు. కీబోర్డ్ 🎤 తో రాసి "వెతుకు" నొక్కండి.',ppl:'ఎంతమంది?',norm:'మామూలుగా',lite:'కొంచెమే',snk:'ఏ స్నాక్స్? (నొక్కండి)',wat:'నీళ్లు',soda:'సోడా',est:'ఇది సుమారు లెక్క. − / + తో మీ ఇష్టం ప్రకారం మార్చండి.',out:'అయిపోయాయి, చేర్చలేదు'},
+hi:{v:'बोलकर ऑर्डर',q:'कितना चाहिए?',re:'यही फिर से',last:'पिछला ऑर्डर फिर से',say:'🎙️ दबाकर बोलें। जैसे:',hear:'सुन रहा हूँ… बोलिए',type:'या यहाँ लिखें',find:'खोजें',nf:'समझ नहीं आया। फिर बोलें।',you:'आपने कहा',add:'कार्ट में डालें',size:'साइज़ चुनें',which:'कौन सा?',ok:'कार्ट में डाल दिया। देखकर नीचे ऑर्डर भेजें।',nomic:'माइक नहीं चल रहा। कीबोर्ड 🎤 से लिखें।',ppl:'कितने लोग?',norm:'सामान्य',lite:'थोड़ा',snk:'कौन से स्नैक्स?',wat:'पानी',soda:'सोडा',est:'यह अंदाज़ा है। − / + से बदलें।',out:'खत्म, नहीं जोड़े'},
+en:{v:'Speak to order',q:'How much do I need?',re:'Order this again',last:'Repeat last order',say:'Tap 🎙️ and speak. e.g.',hear:'Listening… speak now',type:'or type here',find:'Find',nf:'Not understood. Please say it again.',you:'You said',add:'Add to cart',size:'Choose size',which:'Which one?',ok:'Added to cart. Check it and send the order below.',nomic:'Mic is not working here. Type with your keyboard 🎤 and tap Find.',ppl:'How many people?',norm:'Normal',lite:'Light',snk:'Which snacks? (tap)',wat:'Water',soda:'Soda',est:'This is an estimate. Change it with − / +.',out:'Sold out, not added'}};
+const tx=k=>{const a=(SMT[LG||W.lc]||{})[k];return LM==='e'||!a?SMT.en[k]:a;};
+const byId={};IT.forEach(i=>{byId[i.id]=i;});
+const opsOf=id=>OP.map((o,n)=>n).filter(n=>OP[n].id===id);
+const catOf=n=>(byId[OP[n].id]||{}).c||'other';
+const nmOf=n=>OP[n].n+(OP[n].l?' · '+OP[n].l:'');
+const money=v=>'₹'+Math.round(v*100)/100;
+
+// ---- పలుకుబడి పోలిక (కౌంటర్ వాయిస్ పద్ధతి చిన్న రూపం): తెలుగు / హిందీ అక్షరాలు → ఇంగ్లీష్ ధ్వని
+const TLm=(()=>{const V={5:'a',6:'aa',7:'i',8:'ee',9:'u',10:'oo',11:'ru',14:'e',15:'e',16:'ai',18:'o',19:'o',20:'au',13:'e',17:'o'};
+ const C={21:'k',22:'kh',23:'g',24:'gh',25:'ng',26:'ch',27:'chh',28:'j',29:'jh',30:'ny',31:'t',32:'th',33:'d',34:'dh',35:'n',36:'t',37:'th',38:'d',39:'dh',40:'n',41:'n',42:'p',43:'f',44:'b',45:'bh',46:'m',47:'y',48:'r',49:'r',50:'l',51:'l',52:'l',53:'v',54:'sh',55:'sh',56:'s',57:'h'};
+ const M={62:'aa',63:'i',64:'ee',65:'u',66:'oo',67:'ru',69:'e',70:'e',71:'e',72:'ai',73:'o',74:'o',75:'o',76:'au'};
+ return s=>{let out='',pend=false,pb=0;const fl=end=>{if(pend){if(!(end&&(pb===2304||pb===2432||pb===2560||pb===2688)))out+='a';pend=false;}};
+  for(const ch of String(s)){const cp=ch.codePointAt(0);if(cp<0x900||cp>0xd7f){fl(true);out+=ch;continue;}const b=cp&~0x7f,o=cp-b;
+   if(C[o]!=null){fl(false);out+=C[o];pend=true;pb=b;}else if(M[o]!=null){pend=false;out+=M[o];}else if(o===0x4d)pend=false;else if(V[o]!=null){fl(false);out+=V[o];}else if(o===1||o===2){fl(false);out+='m';}else if(o>=0x66&&o<=0x6f){fl(true);out+=String(o-0x66);}else fl(false);}
+  fl(true);return out.replace(/m(?=[kgcjtdnpb])/g,'n');};})();
+const ph=w=>TLm(w).toLowerCase().replace(/[^a-z0-9]/g,'').replace(/ck/g,'k').replace(/ch+/g,'@').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/@/g,'c').replace(/ph/g,'f').replace(/sh/g,'s').replace(/([kgtdbpjr])h/g,'$1').replace(/q/g,'k').replace(/x/g,'ks').replace(/z/g,'j').replace(/w/g,'v').replace(/ee|ii|ie|ea|ey/g,'i').replace(/oo|uu|ou/g,'u').replace(/aa/g,'a').replace(/ai|ay|ei/g,'e').replace(/(.)\1+/g,'$1');
+const sk=p=>p?((/[aeiou]/.test(p[0])?'a':p[0])+p.slice(1).replace(/[aeiouyh]/g,'')).replace(/(.)\1+/g,'$1'):'';
+const lv=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];};
+const ls=(a,b)=>{if(a===b)return 1;const L=Math.max(a.length,b.length);return L?(L-lv(a,b))/L:0;};
+const pre=(a,b)=>{if(a===b)return 1;const s=a.length<=b.length?a:b,l=a.length<=b.length?b:a;return s.length>=3&&l.startsWith(s)?Math.min(.95,.62+.33*s.length/l.length):ls(a,b);};
+const tok=w=>{const p=ph(w);return{w,p,k:sk(p)};};
+const sim=(a,b)=>{if(a.w===b.w)return 1;if(a.w.length>3&&a.w===b.w+'s')return .97;let s=pre(a.w,b.w);if(a.p&&b.p)s=Math.max(s,a.p===b.p?.97:.95*pre(a.p,b.p));if(a.k.length>=2&&b.k.length>=2)s=Math.max(s,a.k===b.k?(ls(a.p,b.p)>=.7?(a.k.length>=3?.9:.8):a.k.length>=3&&ls(a.p,b.p)>=.6?.85:.72):.8*ls(a.k,b.k));return s;};
+const words=s=>String(s||'').replace(/₹\s*(\d+)/g,' $1 rs ').toLowerCase().replace(/[\u200b-\u200f\u2060\ufeff]/g,'').replace(/[\u0966-\u096f\u09e6-\u09ef\u0be6-\u0bef\u0c66-\u0c6f\u0ce6-\u0cef\u0d66-\u0d6f]/g,c=>String((c.charCodeAt(0)&127)-102)).split(/[^\p{L}\p{M}\p{N}½]+/u).filter(Boolean);
+const NUM={};[[1,'ఒక ఒకటి ఒక్క ఒక్కటి ఇంకో one वन एक వన్ ஒரு ஒன்று ಒಂದು ഒന്ന്'],[2,'రెండు రెండూ రెండే two दो టూ ரெண்டு இரண்டு ಎರಡು രണ്ട്'],[3,'మూడు three तीन త్రీ மூன்று ಮೂರು മൂന്ന്'],[4,'నాలుగు four चार ఫోర్ நான்கு ನಾಲ್ಕು നാല്'],[5,'ఐదు అయిదు five पांच पाँच ఫైవ్ ஐந்து ಐದು അഞ്ച്'],[6,'ఆరు six छह सिक्स సిక్స్ ஆறு ಆರು ആറ്'],[7,'ఏడు seven सात సెవెన్'],[8,'ఎనిమిది eight आठ ఎయిట్'],[9,'తొమ్మిది nine नौ నైన్'],[10,'పది ten दस టెన్'],[12,'పన్నెండు twelve डज़न డజను dozen'],[15,'పదిహేను fifteen'],[20,'ఇరవై twenty बीस ట్వంటీ'],[30,'ముప్పై thirty तीस థర్టీ'],[40,'నలభై forty चालीस'],[50,'యాభై ఏభై fifty पचास ఫిఫ్టీ'],[60,'అరవై sixty साठ సిక్స్టీ'],[75,'seventyfive'],[80,'ఎనభై eighty अस्सी ఎయిటీ'],[90,'తొంభై ninety नब्बे నైంటీ'],[100,'వంద నూరు hundred सौ హండ్రెడ్'],[200,'రెండొందలు'],[500,'ఐదొందలు']].forEach(([n,w])=>w.split(' ').forEach(x=>{NUM[x]=n;}));
+const set=s=>new Set(s.split(' '));
+const CUR=set('₹ రూ రూపాయల రూపాయలు రూపాయి రూపాయిలు రూపాయిలకు రూపాయలకు rs rupees rupee रुपये रुपए रुपया ரூபாய் ರೂಪಾಯಿ രൂപ');
+const FILL=set('మరియు అండ్ ఇంకా కూడా and plus और aur కావాలి కావాలండి ఇవ్వండి ఇవ్వు ప్లీజ్ please కొంచెం चाहिए दीजिए the a an of add give me bring get some want i ml అన్నా సర్ anna sir bro plate plates ప్లేట్ ప్లేట్లు ప్లేటు piece pieces పీస్ పీసులు bottle bottles బాటిల్ బాటిల్స్ బాటిళ్లు packet packets ప్యాకెట్ ప్యాకెట్లు నాకు మాకు నాకూ బిల్ బిల్లు bill తీసుకురండి తీసుకురా పంపండి కావలెను వద్ద దగ్గర టేబుల్ table ఆర్డర్ order');
+const SOFT=set('beer beers బీర్ బీర్లు బీరు బీర్స్ whisky whiskey విస్కీ brandy బ్రాందీ rum రమ్ vodka వోడ్కా');
+const SIZEW={quarter:180,'క్వార్టర్':180,'కార్టర్':180,'क्वार्टर':180,half:375,'హాఫ్':375,'हाफ':375,full:750,'ఫుల్':750,'फुल':750};
+const sizeNum=l=>{const m=String(l).match(/\d+(\.\d+)?/);if(m)return Number(m[0]);const w=words(l).find(x=>SIZEW[x]);return w?SIZEW[w]:0;};
+let IX=null;
+const index=()=>IX||(IX=IT.map(i=>{const names=[];[i.n,i.e,i.en].concat(Object.values(i.N||{})).forEach(v=>{const t=words(v);if(t.length)names.push({t:t.map(tok),wt:1});});
+ words(i.vk).forEach(w=>{if(!FILL.has(w))names.push({t:[tok(w)],wt:.92});});return{id:i.id,c:i.c,names};}));
+const merge=(a,b)=>{const p=a.p+b.p;return{w:a.w+b.w,p,k:sk(p)};};
+function score1(win,nm){let sum=0,low=1;for(const u of win){let m=0;for(const x of nm){const s=sim(u,x);if(s>m)m=s;}sum+=m;low=Math.min(low,m);}
+ let cov=0;for(const x of nm)if(win.some(u=>sim(u,x)>=.72))cov++;let f=low>=.66?sum/win.length*.8+cov/nm.length*.2:0;
+ const a=win.map(u=>u.p).join(''),b=nm.filter(u=>!/^\d+(\.\d+)?(ml|l|ltr|g|gm|kg)$/.test(u.w)).map(u=>u.p).join('');if(a&&b&&Math.abs(a.length-b.length)<4)f=Math.max(f,ls(a,b)*.99);return f;}
+function score(win,names){let best=0;const V_=[win];for(let j=0;j+1<win.length;j++)V_.push(win.slice(0,j).concat(merge(win[j],win[j+1]),win.slice(j+2)));
+ for(const nm of names)for(const v of V_){const f=score1(v,nm.t)*nm.wt;if(f>best)best=f;}return best;}
+// పేరులో భాగమైన సంఖ్య ("చికెన్ 65") — పరిమాణం కాదు
+const nameNum=(prev,v)=>!!prev&&index().some(e=>e.names.some(nm=>nm.t.some((x,j)=>j&&x.w===String(v)&&sim(prev,nm.t[j-1])>=.74)));
+// ఒక వాక్యం → [{ids, q, amt, size}]
+function parse(text){const raw=words(text);const T_=[];
+ for(let i=0;i<raw.length;i++){let w=raw[i];const m=w.match(/^(\d+(?:\.\d+)?)(ml|rs|r)?$/);let v=m?Number(m[1]):NUM[w];
+  if(v!=null){const pv=T_.length&&T_[T_.length-1].t;
+   if(v>=20&&v<=90&&v%10===0&&NUM[raw[i+1]]<10&&nameNum(pv,v+NUM[raw[i+1]])){v+=NUM[raw[i+1]];w=String(v);i++;}
+   if(nameNum(pv,v)){T_.push({t:tok(String(v)),w:String(v),fill:false});continue;}const nx=NUM[raw[i+1]]!=null?NUM[raw[i+1]]:(/^\d+$/.test(raw[i+1]||'')?Number(raw[i+1]):null);
+   if((v===1&&nx===80)||(v===3&&nx===75)||(v===7&&nx===50)){v=v*100+nx;i++;}
+   T_.push({num:v,ml:!!(m&&m[2]==='ml')||raw[i+1]==='ml'});continue;}
+  if(CUR.has(w)){const p=T_[T_.length-1];if(p&&p.num!=null)p.rs=true;continue;}
+  if(SIZEW[w]){T_.push({t:tok(w),w,sz:SIZEW[w]});continue;}
+  T_.push({t:tok(w),w,fill:FILL.has(w)});}
+ const hits=[];let i=0;
+ while(i<T_.length){const a=T_[i];if(!a.t||a.fill){i++;continue;}
+  if(SOFT.has(a.w)){if(hits.length&&hits[hits.length-1].end===i){hits[hits.length-1].end=i+1;i++;continue;}
+   const nx=T_[i+1];if(nx&&nx.t&&!nx.fill&&index().some(e=>score([nx.t],e.names)>=.8)){i++;continue;}
+   const cat=/beer|బీ/.test(a.w)?'beer':'liq',ids=index().filter(e=>e.c===cat&&opsOf(e.id).some(n=>capOf(n)>0)).map(e=>e.id).slice(0,8);
+   if(ids.length)hits.push({start:i,end:i+1,ids});i++;continue;}
+  let best=null;
+  for(let k=3;k>=1;k--){const win=[];let j=i;for(;j<T_.length&&win.length<k;j++){const x=T_[j];if(!x.t)break;if(!x.fill||win.length)win.push(x.t);}
+   if(win.length<k||a.sz&&k<2)continue;const sc=index().map(e=>({id:e.id,s:score(win,e.names)})).filter(x=>x.s>=.74).sort((p,q)=>q.s-p.s);
+   if(sc.length&&(!best||sc[0].s>best.top+.1))best={top:sc[0].s,end:j,ids:sc.filter(x=>x.s>=sc[0].s-.06).slice(0,6).map(x=>x.id)};}
+  if(best){hits.push({start:i,end:best.end,ids:best.ids});i=best.end;}else i++;}
+ if(!hits.length)return [];
+ const isSize=(x,h)=>x.num!=null&&!x.rs&&x.num>=30&&h.ids.some(id=>opsOf(id).some(n=>OP[n].l&&sizeNum(OP[n].l)===x.num)||new RegExp('(^|\\D)'+x.num+'\\s*ml','i').test(byId[id].n+' '+(byId[id].en||'')));
+ const used=new Set();
+ // సైజు పదాలు: ఐటమ్‌కు దగ్గర్లో ఉన్నది
+ hits.forEach((h,k)=>{const lo=k?hits[k-1].end:0,hi=k+1<hits.length?hits[k+1].start:T_.length;
+  const cand=[];for(let j=lo;j<hi;j++){if(j>=h.start&&j<h.end)continue;const x=T_[j];if(!used.has(j)&&(x.sz||isSize(x,h)))cand.push(j);}
+  cand.sort((p,q)=>Math.min(Math.abs(p-h.start),Math.abs(p-h.end+1))-Math.min(Math.abs(q-h.start),Math.abs(q-h.end+1)));
+  if(cand.length){const x=T_[cand[0]];h.size=x.sz||x.num;used.add(cand[0]);}});
+ const nums=T_.map((x,j)=>x.num!=null&&!used.has(j)?j:-1).filter(j=>j>=0);
+ const before=nums.length&&nums[0]<hits[0].start;
+ hits.forEach((h,k)=>{let j=-1;
+  if(before){const lo=k?hits[k-1].end:0;for(let x=h.start-1;x>=lo;x--)if(T_[x].num!=null&&!used.has(x)){j=x;break;}}
+  else{const hi=k+1<hits.length?hits[k+1].start:T_.length;for(let x=h.end;x<hi;x++)if(T_[x].num!=null&&!used.has(x)){j=x;break;}}
+  if(j>=0){used.add(j);if(T_[j].rs)h.amt=T_[j].num;else h.q=T_[j].num;}});
+ return hits;}
+// ---- కింద నుంచి వచ్చే షీట్
+let sm=null;
+function sheetOpen(html){if(!sm){sm=document.createElement('div');sm.id='sm';document.body.appendChild(sm);}
+ sm.innerHTML='<div><button class="sm-x" data-x="1" aria-label="Close">✕</button>'+html+'</div>';sm.style.display='flex';}
+function sheetClose(){if(sm){sm.style.display='none';sm.innerHTML='';}try{recog&&recog.abort();}catch(e){}recog=null;}
+// రివ్యూ లైన్లు: [{ids, pick, n, q, amt}]
+let RV=[];
+const nFor=L=>{const ops=opsOf(L.pick);return ops.length===1?ops[0]:(L.n!=null&&ops.includes(L.n)?L.n:-1);};
+function lineQty(L,n){const o=OP[n];if(o.oa){if(L.amt!=null)return L.amt/o.p;const q=L.q==null?1:L.q;return q>=5?q/o.p:q;}return Math.max(0,Math.round(L.q==null||L.q>30&&!L.set?1:L.q));}
+function mkLine(h){const L={ids:h.ids,pick:h.ids.length===1?h.ids[0]:null,n:null,q:h.q==null?null:h.q,amt:h.amt==null?null:h.amt,size:h.size};if(L.pick!=null)setSize(L);return L;}
+function setSize(L){const ops=opsOf(L.pick);if(ops.length===1){L.n=ops[0];return;}L.n=null;if(L.size){const f=ops.find(n=>sizeNum(OP[n].l)===L.size);if(f!=null)L.n=f;}}
+function rvHtml(){let tot=0,ready=0;
+ const rows=RV.map((L,x)=>{let h='<div class="sm-l">';
+  if(L.pick==null)return h+'<b>'+esc(tx('which'))+'</b><div class="sm-ch">'+L.ids.map(id=>'<button data-pk="'+x+'" data-id="'+esc(id)+'">'+esc(byId[id].n)+'</button>').join('')+'</div></div>';
+  const ops=opsOf(L.pick),n=nFor(L);h+='<b>'+esc(byId[L.pick].n)+'</b>';
+  if(ops.length>1)h+=(n<0?'<small class="sm-w">'+esc(tx('size'))+'</small>':'')+'<div class="sm-ch">'+ops.map(m=>'<button data-sz="'+x+'" data-n="'+m+'"'+(m===n?' class="on"':'')+'>'+esc(OP[m].l)+' ₹'+OP[m].p+'</button>').join('')+'</div>';
+  if(n>=0){const o=OP[n],cap=capOf(n),q=lineQty(L,n),amt=q*o.p;
+   if(cap<=0)h+='<small class="sm-w">❌ '+esc(two(LT().so,'Sold out'))+'</small>';
+   else{if(q>0){tot+=Math.min(q,cap)*o.p;ready++;}
+    h+='<div class="sm-q"><button data-st="'+x+'" data-d="-1">−</button><b>'+(o.oa?money(amt):q)+'</b><button data-st="'+x+'" data-d="1">+</button><span>'+money(amt)+'</span></div>';}}
+  return h+'</div>';}).join('');
+ return rows+(ready?'<button class="bt" data-do="add">✅ '+esc(tx('add'))+' · '+money(tot)+'</button>':'');}
+function addLines(){let done=0,out=[];RV.forEach(L=>{if(L.pick==null)return;const n=nFor(L);if(n<0)return;const q=lineQty(L,n);if(!(q>0))return;const cap=capOf(n);if(cap<=0){out.push(nmOf(n));return;}cart[n]=Math.round(Math.min((cart[n]||0)+q,cap)*100)/100;done++;});
+ upd();paintAv();return{done,out};}
+function finish(r){sheetClose();view('m');paintRe();if(r.done)flash('✅ '+tx('ok')+(r.out.length?' ('+tx('out')+': '+r.out.join(', ')+')':''));else flash('❌ '+tx('out')+': '+r.out.join(', '));}
+// ---- 🎙️ మాట్లాడి ఆర్డర్
+let recog=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const spLang=()=>{const c=LG||W.lc||'te';return c.indexOf('-')>0?c:c+'-IN';};
+function example(){const f=c=>OP.map((o,n)=>n).find(n=>!OP[n].l&&!OP[n].oa&&capOf(n)>0&&catOf(n)===c);const a=f('drink'),b=f('food');return a!=null||b!=null?'“'+[a!=null?'2 '+OP[a].n:'',b!=null?'1 '+OP[b].n:''].filter(Boolean).join(', ')+'”':'';}
+function voiceOpen(){RV=[];sheetOpen('<h3>🎙️ '+esc(tx('v'))+'</h3><p class="sm-h">'+esc(tx('say'))+' '+esc(example())+'</p>'+(SR?'<button class="sm-mic" data-do="mic" aria-label="Mic">🎙️</button>':'')+'<p id="sm-st" class="sm-h">'+(SR?'':esc(tx('nomic')))+'</p><div class="sm-in"><input id="sm-t" autocomplete="off" placeholder="'+esc(tx('type'))+'"><button data-do="find">'+esc(tx('find'))+'</button></div><div id="sm-rv"></div>');
+ if(SR)listen();}
+function show(text,alts){const all=[text].concat(alts||[]).filter(Boolean);let best=[],bt=all[0]||'';for(const t of all){const h=parse(t);if(h.length>best.length){best=h;bt=t;}}
+ RV=best.map(mkLine);const st=$('sm-st');if(st)st.textContent=bt?tx('you')+': “'+bt+'”':'';const rv=$('sm-rv');if(rv)rv.innerHTML=RV.length?rvHtml():'<p class="sm-w">'+esc(tx('nf'))+'</p>';}
+function listen(){try{recog&&recog.abort();}catch(e){}const r=new SR();recog=r;r.lang=spLang();r.interimResults=true;r.maxAlternatives=3;r.continuous=false;
+ const st=t=>{const e=$('sm-st');if(e&&recog===r)e.textContent=t;};const mic=on=>{const b=sm&&sm.querySelector('.sm-mic');if(b)b.classList.toggle('on',on);};
+ r.onstart=()=>{mic(true);st(tx('hear'));};
+ r.onresult=ev=>{if(recog!==r)return;let fin='',alts=['',''],inter='';for(const res of ev.results){if(res.isFinal){fin+=res[0].transcript+' ';[1,2].forEach(k=>{alts[k-1]+=((res[k]||res[0]).transcript)+' ';});}else inter+=res[0].transcript;}
+  if(fin.trim())show(fin.trim(),alts.map(a=>a.trim()));else st(inter);};
+ r.onerror=e=>{mic(false);if(e.error!=='aborted'&&e.error!=='no-speech')st(tx('nomic'));else if(e.error==='no-speech')st(tx('nf'));};
+ r.onend=()=>mic(false);
+ try{r.start();}catch(e){st(tx('nomic'));}}
+// ---- 🤔 ఎంత కావాలి? — స్నాక్స్ / నీళ్లు / సోడా మాత్రమే (మద్యానికి లెక్క లేదు)
+const QY={ppl:2,lite:false,pick:null,water:true,soda:false,adj:{}};
+const first=id=>opsOf(id)[0];
+const avail=c=>IT.filter(i=>i.c===c&&opsOf(i.id).some(n=>capOf(n)>0));
+function waterPick(){const a=avail('water');if(!a.length)return null;const nm=i=>(i.n+' '+(i.en||'')+' '+(i.e||'')).toLowerCase();
+ let i=a.find(x=>/(^|[^0-9½])1\s*(l|లీ|ltr)/.test(nm(x)));if(i)return{id:i.id,per:2};i=a.find(x=>/½|500\s*ml|half/.test(nm(x)));if(i)return{id:i.id,per:1};
+ i=a.find(x=>/packet|ప్యాకెట్/.test(nm(x)));if(i)return{id:i.id,per:.5};return{id:a[0].id,per:2};}
+function sodaPick(){const a=avail('drink');const i=a.find(x=>/soda|సోడా/i.test(x.n+' '+(x.en||'')))||a[0];return i?{id:i.id,per:2}:null;}
+function qtyLines(){const out=[];const food=QY.pick.filter(id=>byId[id]);const plates=Math.max(1,Math.ceil(QY.ppl/(QY.lite?3:2)));
+ food.forEach((id,k)=>{const n=first(id);const share=Math.max(1,Math.floor(plates/food.length)+(k<plates%food.length?1:0));out.push({n,q:OP[n].oa?share*2:share});});
+ const w=QY.water&&waterPick();if(w)out.push({n:first(w.id),q:Math.max(1,Math.ceil(QY.ppl/w.per))});
+ const s=QY.soda&&sodaPick();if(s)out.push({n:first(s.id),q:Math.max(1,Math.ceil(QY.ppl/s.per))});
+ out.forEach(l=>{if(QY.adj[l.n]!=null)l.q=QY.adj[l.n];l.q=Math.max(0,Math.min(l.q,capOf(l.n)));});return out;}
+function qtyDraw(){const food=avail('food');const L=qtyLines();let tot=0;
+ const rows=L.map(l=>{const o=OP[l.n],amt=l.q*o.p;tot+=amt;return '<div class="sm-l"><b>'+esc(nmOf(l.n))+'</b><div class="sm-q"><button data-qa="'+l.n+'" data-d="-1">−</button><b>'+(o.oa?money(amt):l.q)+'</b><button data-qa="'+l.n+'" data-d="1">+</button><span>'+money(amt)+'</span></div></div>';}).join('');
+ sheetOpen('<h3>🤔 '+esc(tx('q'))+'</h3><p class="sm-h">'+esc(tx('ppl'))+'</p><div class="sm-q sm-big"><button data-pp="-1">−</button><b>👥 '+QY.ppl+'</b><button data-pp="1">+</button></div><div class="sm-ch"><button data-lt="0"'+(QY.lite?'':' class="on"')+'>🍽️ '+esc(tx('norm'))+'</button><button data-lt="1"'+(QY.lite?' class="on"':'')+'>🥜 '+esc(tx('lite'))+'</button></div>'+
+  (food.length?'<p class="sm-h">'+esc(tx('snk'))+'</p><div class="sm-ch">'+food.map(i=>'<button data-fd="'+esc(i.id)+'"'+(QY.pick.includes(i.id)?' class="on"':'')+'>'+esc(i.n)+'</button>').join('')+'</div>':'')+
+  '<div class="sm-ch">'+(waterPick()?'<button data-tg="water"'+(QY.water?' class="on"':'')+'>💧 '+esc(tx('wat'))+'</button>':'')+(sodaPick()?'<button data-tg="soda"'+(QY.soda?' class="on"':'')+'>🥤 '+esc(tx('soda'))+'</button>':'')+'</div>'+
+  rows+'<p class="sm-h">'+esc(tx('est'))+'</p>'+(tot?'<button class="bt" data-do="qadd">✅ '+esc(tx('add'))+' · '+money(tot)+'</button>':''));}
+function qtyOpen(){if(!QY.pick)QY.pick=avail('food').slice(0,2).map(i=>i.id);QY.adj={};qtyDraw();}
+function qtyAdd(){let done=0;qtyLines().forEach(l=>{if(l.q>0){cart[l.n]=Math.max(cart[l.n]||0,l.q);done++;}});upd();paintAv();finish({done,out:[]});}
+// ---- 🔁 మళ్ళీ ఇదే ఆర్డర్
+function linesOf(o){if(Array.isArray(o.c)&&o.c.length&&Array.isArray(o.c[0]))return o.c.map(([k,q])=>[k,q]);
+ const p=String(o.code||'').split('|');if(p[0]!=='PRO1'||!p[2])return [];return p[2].split(',').map(s=>{const a=s.lastIndexOf('*');if(a>0){const k=s.slice(0,a),n=OP.findIndex(x=>x.k===k);return [k,n>=0?Number(s.slice(a+1))/OP[n].p:0];}const d=s.lastIndexOf('.');return [s.slice(0,d),Number(s.slice(d+1))];});}
+function reorder(o){let done=0;const out=[];linesOf(o).forEach(([k,q])=>{const n=OP.findIndex(x=>x.k===k);if(n<0||!(q>0))return;const cap=capOf(n);if(cap<=0){out.push(nmOf(n));return;}cart[n]=Math.max(cart[n]||0,Math.min(q,cap));done++;});
+ upd();paintAv();if(!done&&!out.length){view('m');return;}finish({done,out});}
+const lastOrder=()=>load().filter(o=>o.s!=='rej').reverse().find(o=>linesOf(o).some(([k,q])=>q>0&&OP.some((x,n)=>x.k===k&&capOf(n)>0)));
+function paintRe(){const e=$('sm-re');if(!e)return;const o=lastOrder(),has=Object.keys(cart).some(n=>cart[n]>0);
+ if(!o||has){e.style.display='none';return;}e.style.display='';
+ e.innerHTML='<button data-do="re">🔁 <b>'+esc(tx('last'))+'</b><small>'+esc(o.its.map(x=>x[0]+(x[1]===''?' ₹'+x[2]:' × '+x[1])).join(', '))+' · ₹'+o.tot+'</small></button>';
+ e.firstChild.onclick=()=>reorder(o);}
+// ---- బటన్లు
+(()=>{const bar=document.createElement('div');bar.id='smart';bar.innerHTML='<button id="sm-v">🎙️ <span>'+esc(tx('v'))+'</span></button>'+(IT.some(i=>i.c==='food'||i.c==='water')?'<button id="sm-q">🤔 <span>'+esc(tx('q'))+'</span></button>':'');
+ const re=document.createElement('div');re.id='sm-re';$('cats').parentNode.insertBefore(bar,$('cats'));$('cats').parentNode.insertBefore(re,$('cats'));
+ $('sm-v').onclick=voiceOpen;const q=$('sm-q');if(q)q.onclick=qtyOpen;})();
+document.addEventListener('click',e=>{if(!sm||sm.style.display==='none')return;if(e.target===sm){sheetClose();return;}
+ const b=e.composedPath().find(x=>x&&x.tagName==='BUTTON');if(!b||!b.dataset)return;const d=b.dataset;
+ if(d.x){sheetClose();return;}
+ if(d.do==='mic'){listen();return;}
+ if(d.do==='find'){const t=$('sm-t').value.trim();if(t){try{recog&&recog.abort();}catch(x){}recog=null;show(t);}return;}
+ if(d.do==='add'){finish(addLines());return;}
+ if(d.do==='qadd'){qtyAdd();return;}
+ const redraw=()=>{$('sm-rv').innerHTML=rvHtml();};
+ if(d.pk!=null){const L=RV[+d.pk];L.pick=d.id;setSize(L);redraw();return;}
+ if(d.sz!=null){RV[+d.sz].n=+d.n;redraw();return;}
+ if(d.st!=null){const L=RV[+d.st],n=nFor(L),o=OP[n],q=lineQty(L,n),dv=+d.d;if(o.oa){L.amt=Math.max(0,Math.round(q*o.p+dv*o.p));}else{L.q=Math.max(0,Math.min(q+dv,capOf(n)));L.set=1;}redraw();return;}
+ if(d.pp){QY.ppl=Math.max(1,Math.min(30,QY.ppl+ +d.pp));QY.adj={};qtyDraw();return;}
+ if(d.lt!=null){QY.lite=d.lt==='1';QY.adj={};qtyDraw();return;}
+ if(d.fd!=null){const k=QY.pick.indexOf(d.fd);if(k>=0)QY.pick.splice(k,1);else QY.pick.push(d.fd);QY.adj={};qtyDraw();return;}
+ if(d.tg){QY[d.tg]=!QY[d.tg];qtyDraw();return;}
+ if(d.qa!=null){const n=+d.qa,l=qtyLines().find(x=>x.n===n);if(l){QY.adj[n]=Math.max(0,Math.min(l.q+(+d.d),capOf(n)));qtyDraw();}return;}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sm-t'){e.preventDefault();const t=e.target.value.trim();if(t)show(t);}});
+window.smParse=parse;window.smRe=paintRe;window.smReorder=reorder;window.smTx=tx;
+})();
 upd();paintTabs();watch();if(T)setT(T);else if(W.nt===0){$('h').textContent='🍺 '+SHOP;setT('P');view('m');}else{$('h').textContent='🍺 '+SHOP;pickT();}document.title=SHOP;window.OP=OP;window.load=load;paintAv();}
 // v5.0: ఒకే కామన్ మెనూ పేజీ — ?s=<షాప్ ID> తో ఆ షాప్ మెనూ డేటాబేస్ నుంచి (ఫోన్‌లో కాష్ కూడా)
 function fbU(db,p,q){const b=new URL(db),u=new URL(b.origin+b.pathname.replace(/\/+$/,'')+'/'+p+'.json');b.searchParams.forEach((v,k)=>u.searchParams.set(k,v));if(q)for(const k in q)u.searchParams.set(k,q[k]);return u.toString();}
@@ -2532,7 +2732,7 @@ __ES__</body></html></script>
 <script>
 'use strict';
 
-const APP = { ns: 'PERMIT_ROOM_PRO_V1', lsp: 'PERMIT_ROOM_PRO_V1_', legacy: ['stock', 'orders'], file: 'permit_room', ver: '6.1.0', schema: 2 };
+const APP = { ns: 'PERMIT_ROOM_PRO_V1', lsp: 'PERMIT_ROOM_PRO_V1_', legacy: ['stock', 'orders'], file: 'permit_room', ver: '6.2.0', schema: 2 };
 const BOOT_T = Date.now();
 
 // ---------------------------------------------------------------- లోపాల నమోదు — ఏ లోపం వచ్చినా యాప్ ఆగదు, పని కొనసాగుతుంది
@@ -4484,6 +4684,7 @@ function refreshBadges() {
 function paintBSum() {
   const a = bizStart(Date.now()), s = stats(a, nextDay(a));
   const live = liveTabs(), run = live.reduce((x, t) => x + calc(t).net, 0);
+  tdLater();
   $('b-sum').hidden = isStaff();          // v5.1: స్టాఫ్‌కు ఈరోజు సేల్స్ మొత్తం కనిపించదు
   $('b-sum').innerHTML = tt('bsum', `<b>${rs(s.sales)}</b>`, s.n, `<b>${rs(s.coll)}</b>`) + (live.length ? ' · ' + tt('bsum_run', live.length, `<b>${rs(run)}</b>`) : '');
 }
@@ -11008,7 +11209,7 @@ function phShrink(file) {
 //  • మెనూ / ధరలు / ఫోటోలు / UPI మారిన వెంటనే ఆటోమేటిక్‌గా ఆన్‌లైన్ (pr/s/<ID>/menu) — menu.html మళ్లీ అప్‌లోడ్ అవసరం లేదు
 //  • కస్టమర్ QR: <సైట్>/menu.html?s=<ID>&t=T3 — పబ్లిక్ ID మాత్రమే, రహస్య కీ లేదు
 //  • భద్రత (రూల్స్): మెనూ / స్టేటస్ రాయడం, ఆర్డర్లు చదవడం — ఆ షాప్ ఓనర్ లాగిన్‌కు మాత్రమే. కస్టమర్ కొత్త ఆర్డర్ మాత్రమే పెట్టగలరు.
-const PLAT0 = Object.assign({ db: '', apiKey: '', site: '', authUrl: 'https://identitytoolkit.googleapis.com/v1', tokenUrl: 'https://securetoken.googleapis.com/v1' }, {"db": "https://permit-room-pos-default-rtdb.asia-southeast1.firebasedatabase.app", "apiKey": "AIzaSyAmHdSW9nzhZjW5RplIW_o9xjyjcCl4yRA", "site": ""});
+const PLAT0 = Object.assign({ db: '', apiKey: '', site: '', authUrl: 'https://identitytoolkit.googleapis.com/v1', tokenUrl: 'https://securetoken.googleapis.com/v1' }, {"db": "https://permit-room-ten-default-rtdb.asia-southeast1.firebasedatabase.app", "apiKey": "AIzaSyB6wri2VC1rALzCZSNUGHGjn_ulfMj0Pvk", "site": ""});
 Object.assign(BZ, {
   // v5.7 లాగిన్ / QR
   pf_loginid: ['ఫోన్ నంబర్ (లేదా పాత ఖాతా Gmail)', 'Phone number (or Gmail of an old account)'],
@@ -12277,7 +12478,7 @@ Object.assign(BZ, {
   cb_nolog_bn: ['⚠️ డేటా ఈ ఫోన్‌లో మాత్రమే — Chrome క్లియర్ చేస్తే పోతుంది. లాగిన్ అయితే ప్రతి బిల్ క్లౌడ్‌లో సేవ్', '⚠️ Data is only on this phone — clearing Chrome erases it. Log in and every bill is saved to the cloud'],
   cb_how: ['ఎలా?', 'How?'], cb_login: ['🔐 లాగిన్', '🔐 Log in'],
   cb_how_h: ['☁️ క్లౌడ్ బ్యాకప్ ఆన్ చేయడం (ఒక్కసారే)', '☁️ Turn on cloud backup (one time)'],
-  cb_how_p: ['1) కంప్యూటర్/ఫోన్‌లో console.firebase.google.com → మీ ప్రాజెక్ట్ (permit-room-pos)\n2) Build → Realtime Database → Rules ట్యాబ్\n3) అక్కడ ఉన్నదంతా తీసేసి, మేము ఇచ్చిన firebase-rules.json లోని మొత్తం టెక్స్ట్ పేస్ట్ చేయండి\n4) Publish నొక్కండి\n5) ఇక్కడ "మళ్లీ ప్రయత్నించు" నొక్కండి — ✅ వస్తే పూర్తి', '1) On a computer/phone open console.firebase.google.com → your project (permit-room-pos)\n2) Build → Realtime Database → Rules tab\n3) Delete everything there and paste the whole text of the firebase-rules.json we gave you\n4) Tap Publish\n5) Tap "Try again" here — ✅ means done'],
+  cb_how_p: ['1) కంప్యూటర్/ఫోన్‌లో console.firebase.google.com → మీ ప్రాజెక్ట్ ({0})\n2) Build → Realtime Database → Rules ట్యాబ్\n3) అక్కడ ఉన్నదంతా తీసేసి, మేము ఇచ్చిన firebase-rules.json లోని మొత్తం టెక్స్ట్ పేస్ట్ చేయండి\n4) Publish నొక్కండి\n5) ఇక్కడ "మళ్లీ ప్రయత్నించు" నొక్కండి — ✅ వస్తే పూర్తి', '1) On a computer/phone open console.firebase.google.com → your project ({0})\n2) Build → Realtime Database → Rules tab\n3) Delete everything there and paste the whole text of the firebase-rules.json we gave you\n4) Tap Publish\n5) Tap "Try again" here — ✅ means done'],
   cb_retry: ['🔄 మళ్లీ ప్రయత్నించు', '🔄 Try again'], cb_works: ['✅ క్లౌడ్ బ్యాకప్ పని చేస్తోంది', '✅ Cloud backup is working'],
   cb_bring: ['☁️ మీ డేటా క్లౌడ్ నుంచి తిరిగి వస్తోంది…', '☁️ Bringing your data back from the cloud…'],
   cb_latest: ['☁️ తాజా (లైవ్) — ఇప్పటి వరకు అన్నీ', '☁️ Latest (live) — everything up to now'],
@@ -12406,7 +12607,7 @@ function cbStTxt() {
   return st.lt ? pfT('cb_ok', bizYmd(st.lt) === bizYmd(Date.now()) ? hm(st.lt) : dmyhm(st.lt)) : pfT('cb_pend', '…');
 }
 function cbHow() {
-  openModal(`<div id="cb-how"><h3>${esc(bz('cb_how_h'))}</h3><div class="note left" style="white-space:pre-line;font-size:14px;line-height:1.6">${esc(bz('cb_how_p'))}</div>` +
+  openModal(`<div id="cb-how"><h3>${esc(bz('cb_how_h'))}</h3><div class="note left" style="white-space:pre-line;font-size:14px;line-height:1.6">${esc(pfT('cb_how_p', (/^https:\/\/(.+?)(-default-rtdb)?\./.exec(plat().db || '') || [])[1] || 'Firebase'))}</div>` +
     `<div class="acts"><button type="button" class="btn btn-p" id="cb-rt" style="grid-column:1/-1">${esc(bz('cb_retry'))}</button></div></div>`);
   $('cb-rt').onclick = async () => {
     CB.err = ''; CB.et = 0; busy(true, '☁️');
@@ -12456,6 +12657,128 @@ async function cbRsModal() {
 }
 // ---- 🪑 0 టేబుల్స్ = టేబుల్స్ అసలు చూపించం (కౌంటర్ / పార్సిల్ మాత్రమే)
 const noTbl = () => nTables() === 0;
+// ---- v6.2.0 📋 "ఈరోజు" స్క్రీన్ (ఓనర్) + ❓ బొమ్మల సహాయం
+Object.assign(BZ, {
+  td_btn: ['ఈరోజు — ఏం చేయాలి?', 'Today — what to do?'], td_h: ['📋 ఈరోజు', '📋 Today'], hm_help: ['సహాయం', 'Help'],
+  td_sales: ['అమ్మకం', 'Sales'], td_bills: ['బిల్లులు', 'Bills'], td_cash: ['నగదు', 'Cash'], td_upi: ['UPI', 'UPI'], td_exp: ['ఖర్చులు', 'Expenses'],
+  td_top: ['⭐ ఎక్కువ అమ్ముడైంది', '⭐ Top seller'], td_next: ['👉 తర్వాత ఏం చేయాలి', '👉 What to do next'],
+  td_ok: ['అంతా సరిగ్గా ఉంది. ఇప్పుడు చేయాల్సిన పని ఏదీ లేదు.', 'All good. Nothing pending right now.'],
+  td_say: ['🔊 చదివి వినిపించు', '🔊 Read aloud'], td_help: ['❓ బొమ్మల సహాయం', '❓ Picture help'],
+  td_online: ['{0} ఆన్‌లైన్ ఆర్డర్లు మీ కోసం వేచి ఉన్నాయి', '{0} online orders are waiting'],
+  td_nocloud: ['క్లౌడ్ బ్యాకప్ లేదు. ఫోన్ పోతే డేటా పోతుంది.', 'No cloud backup. If the phone is lost, the data is lost.'],
+  td_rules: ['క్లౌడ్ బ్యాకప్ ఆగిపోయింది', 'Cloud backup has stopped'],
+  td_pend: ['{0} మార్పులు ఇంకా క్లౌడ్‌కి వెళ్లలేదు. ఇంటర్నెట్ చూడండి.', '{0} changes are not in the cloud yet. Check the internet.'],
+  td_tabs: ['{0} టేబుల్ బిల్లులు తెరిచి ఉన్నాయి ({1})', '{0} table bills are open ({1})'],
+  td_low: ['స్టాక్ తక్కువ ఉంది: {0}', 'Low stock: {0}'], td_more: ['ఇంకా {0}', '{0} more'],
+  td_yclose: ['నిన్నటి క్యాష్ లెక్క (రోజు ముగింపు) చేయలేదు', "Yesterday's day close is not done"],
+  td_tclose: ['రాత్రి అయింది. ఈరోజు క్యాష్ లెక్క చేయండి.', "It's late. Do today's day close."],
+  td_upiv: ['{0} UPI చెల్లింపులు సరిచూడాలి ({1})', '{0} UPI payments to check ({1})'],
+  td_due: ['మీకు రావాల్సిన బాకీ {0} ({1} బిల్లులు)', 'Money due to you: {0} ({1} bills)'],
+  td_rs: ['{0} రూపాయలు', '{0} rupees'], td_s1: ['ఈరోజు అమ్మకం {0}. బిల్లులు {1}.', "Today's sales {0}. Bills {1}."],
+  td_s2: ['నగదు {0}. యూపీఐ {1}.', 'Cash {0}. UPI {1}.'], td_s3: ['ఎక్కువ అమ్ముడైంది {0}.', 'Top seller: {0}.'], td_s4: ['ఇప్పుడు చేయాల్సినవి.', 'Things to do now.'],
+  td_novoice: ['ఈ ఫోన్‌లో ఈ భాష వాయిస్ లేనట్టుంది. ఫోన్ Settings → Text-to-speech లో డౌన్‌లోడ్ చేయండి.', 'This phone may not have this voice. Download it in Settings → Text-to-speech.'],
+  hp_h: ['❓ బొమ్మలతో సహాయం', '❓ Picture help'], hp_show: ['చూపించు ›', 'Show me ›'],
+  hp_bill: ['బిల్లు వేయడం', 'Make a bill'], hp_b1: ['టేబుల్ నొక్కండి', 'Tap a table'], hp_b2: ['ఐటమ్స్ నొక్కండి', 'Tap items'], hp_b3: ['నగదు లేదా 💳', 'Cash or 💳'],
+  hp_voice: ['మాటలతో బిల్లు', 'Bill by voice'], hp_v1: ['🎙️ నొక్కండి', 'Tap 🎙️'], hp_v2: ['"రెండు సోడా" అనండి', 'Say "two soda"'], hp_v3: ['సరిచూడండి', 'Check it'],
+  hp_stock: ['స్టాక్ మార్చడం', 'Change stock'], hp_s1: ['📦 స్టాక్ తెరవండి', 'Open 📦 Stock'], hp_s2: ['− లేదా + నొక్కండి', 'Tap − or +'], hp_s3: ['తానే సేవ్ అవుతుంది', 'Saves by itself'],
+  hp_close: ['రోజు ముగింపు', 'Close the day'], hp_c1: ['📊 ఖాతా → 🔒', '📊 Accounts → 🔒'], hp_c2: ['నోట్లు లెక్కపెట్టి రాయండి', 'Count the notes'], hp_c3: ['💾 సేవ్ నొక్కండి', 'Tap 💾 Save'],
+  hp_qr: ['కస్టమర్ తన ఫోన్‌లో ఆర్డర్', 'Customer orders on own phone'], hp_q1: ['టేబుల్ QR ప్రింట్ చేయండి', 'Print table QR'], hp_q2: ['కస్టమర్ స్కాన్ చేస్తారు', 'Customer scans'], hp_q3: ['మీకు ఆర్డర్ వస్తుంది', 'You get the order'],
+  hp_on: ['ఆన్‌లైన్ ఆర్డర్ వస్తే', 'When an online order arrives'], hp_o1: ['🔔 ఆర్డర్లు తెరవండి', 'Open 🔔 orders'], hp_o2: ['డబ్బు తీసుకోండి / టేబుల్ బిల్‌లో చేర్చండి', 'Take payment / add to table'], hp_o3: ['✅ రెడీ నొక్కండి', 'Tap ✅ Ready']
+});
+function tdTasks() {
+  const T = [], add = (ic, txt, act, urgent) => T.push({ ic, txt, act, urgent });
+  const now = Date.now(), today = bizYmd(now), a = bizStart(now), s = stats(a, nextDay(a));
+  if (lvOn()) { const n = lvPending().length; if (n) add('🔔', pfT('td_online', n), 'online', 1); }
+  if (!pfShop()) add('☁️', bz('td_nocloud'), 'cloud', 1);
+  else if (CB.err === 'rules') add('☁️', bz('td_rules'), 'rules', 1);
+  else { const n = Object.keys(cbQ()).length, st = cbSt(); if (n && (CB.err === 'net' || (st.lt && now - st.lt > 6 * 3600e3))) add('☁️', pfT('td_pend', n), 'cloudset', 1); }
+  const y = bizYmd(a - 3600e3), yr = dayRange(y);
+  if (stats(yr[0], yr[1]).n > 0 && !DB.get('dc:' + y)) add('🔒', bz('td_yclose'), 'yclose');
+  const h = new Date(now).getHours();
+  if ((h >= 22 || h < cutH()) && s.n > 0 && !DB.get('dc:' + today)) add('🔒', bz('td_tclose'), 'tclose');
+  const live = liveTabs(); if (live.length) add('🪑', pfT('td_tabs', live.length, rs(live.reduce((x, t) => x + calc(t).net, 0))), 'tabs');
+  const low = getLowStockItems(); if (low.length) add('📦', pfT('td_low', low.slice(0, 3).map(i => iname(i)).join(', ') + (low.length > 3 ? ' + ' + pfT('td_more', low.length - 3) : '')), 'low');
+  const uv = unverified(); if (uv.length) add('⏳', pfT('td_upiv', uv.length, rs(uv.reduce((x, u) => x + num(u.p.a), 0))), 'upiv');
+  const due = allBills().filter(b => b && !b.x && billDue(b) > 0); if (due.length) add('📒', pfT('td_due', rs(due.reduce((x, b) => x + billDue(b), 0)), due.length), 'due');
+  const dry = dryBanner(); if (dry) add('🚫', dry, '');
+  return T;
+}
+let TDT = 0;
+function tdLater() { clearTimeout(TDT); TDT = setTimeout(tdPaint, 350); }
+function tdPaint() {
+  const el = $('td-btn'); if (!el) return;
+  el.hidden = isStaff(); if (el.hidden) return;
+  let n = 0; try { n = tdTasks().length; } catch (e) { LOG.err(e, 'today'); }
+  el.innerHTML = `<span>📋 ${esc(bz('td_btn'))}</span>` + (n ? `<i>${n}</i>` : '') + `<b>›</b>`;
+}
+function tdHush() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+function tdSpeak(text) {
+  const ss = window.speechSynthesis;
+  if (!ss || typeof SpeechSynthesisUtterance === 'undefined') { toast(esc(bz('td_novoice')), false, 6000); return; }
+  if (ss.speaking || ss.pending) { ss.cancel(); return; }          // రెండోసారి నొక్కితే ఆగుతుంది
+  const base = String(TRD.lang || LANG || 'te').split('-')[0], v = sbPick(sbVoices(), base);
+  if (!v && sbVoices().length) toast(esc(bz('td_novoice')), false, 6000);
+  String(text).split(/(?<=[.!?।])\s+/).filter(Boolean).forEach(part => { const u = new SpeechSynthesisUtterance(part); u.lang = v ? v.lang : base + '-IN'; if (v) u.voice = v; u.rate = 0.92; ss.speak(u); });
+}
+function tdSpeech(s, top, T) {
+  const r = v => pfT('td_rs', Math.round(num(v)));
+  const clean = t => String(t).replace(/₹\s?([\d,]+(\.\d+)?)/g, (m, n) => pfT('td_rs', n.replace(/,/g, ''))).replace(/[\u{1F000}-\u{1FAFF}\u2300-\u27BF\uFE0F›]/gu, '');
+  return [pfT('td_s1', r(s.sales), s.n), pfT('td_s2', r(s.modes.Cash), r(s.modes.UPI)), top ? pfT('td_s3', inameS(top)) : '',
+    T.length ? bz('td_s4') + ' ' + T.map((t, i) => (i + 1) + ') ' + clean(t.txt).replace(/\.\s*$/, '') + '.').join(' ') : bz('td_ok')].filter(Boolean).join(' ');
+}
+function tdGo(act) {
+  tdHush();
+  if (act === 'online') return lvOpen();
+  if (act === 'rules') return cbHow();
+  if (act === 'yclose') return dayCloseModal(bizYmd(bizStart(Date.now()) - 3600e3));
+  if (act === 'tclose') return dayCloseModal();
+  if (act === 'upiv') return uvModal();
+  closeModal();
+  if (act === 'cloud') switchTab('biz');
+  else if (act === 'cloudset') switchTab('set');
+  else if (act === 'tabs') switchTab('bill');
+  else if (act === 'low') openLowStockModal();
+  else if (act === 'due') { UI.kv = 'cust'; switchTab('khata'); }
+}
+function tdOpen() {
+  if (isStaff()) return;
+  const a = bizStart(Date.now()), s = stats(a, nextDay(a)), T = tdTasks(), top = itemRows(s)[0];
+  const box = (l, v) => `<div class="card"><small>${esc(l)}</small><b>${v}</b></div>`;
+  openModal(`<div id="td"><h3>${esc(bz('td_h'))} · ${dmy(a)}</h3>` +
+    `<div class="card td-big"><small>${esc(bz('td_sales'))}</small><b>${rs(s.sales)}</b><span>${esc(bz('td_bills'))}: ${s.n}</span></div>` +
+    `<div class="td-g">${box('💵 ' + bz('td_cash'), rs(num(s.modes.Cash)))}${box('📱 ' + bz('td_upi'), rs(num(s.modes.UPI)))}${box('🧾 ' + bz('td_exp'), rs(s.pc))}</div>` +
+    (top ? `<div class="td-top">${esc(bz('td_top'))}: <b>${esc(inameS(top))}</b> × ${fq(top.q)}</div>` : '') +
+    `<button type="button" class="btn btn-p full" id="td-say">${esc(bz('td_say'))}</button>` +
+    `<h3 class="mt12">${esc(bz('td_next'))}</h3>` +
+    (T.length ? T.map((t, i) => `<button type="button" class="card td-task${t.urgent ? ' u' : ''}" data-td="${i}"${t.act ? '' : ' disabled'}><i>${t.ic}</i><span>${esc(t.txt)}</span>${t.act ? '<b>›</b>' : ''}</button>`).join('') : `<div class="banner">✅ ${esc(bz('td_ok'))}</div>`) +
+    `<button type="button" class="btn btn-sec full mt8" id="td-help">${esc(bz('td_help'))}</button></div>`, { full: true, onClose: tdHush });
+  $('td-say').onclick = () => tdSpeak(tdSpeech(s, top, T));
+  $('td-help').onclick = () => hpOpen();
+  $('modal-body').querySelectorAll('[data-td]').forEach(b => { b.onclick = () => tdGo(T[+b.dataset.td].act); });
+}
+function hpOpen() {
+  tdHush();
+  const st = isStaff();
+  const H = [['bill', ['🪑', '🍺', '💵'], ['hp_b1', 'hp_b2', 'hp_b3']], ['voice', ['🎙️', '🗣️', '✅'], ['hp_v1', 'hp_v2', 'hp_v3']],
+    ['stock', ['📦', '➕', '✅'], ['hp_s1', 'hp_s2', 'hp_s3'], 1], ['close', ['📊', '💵', '💾'], ['hp_c1', 'hp_c2', 'hp_c3'], 1],
+    ['qr', ['🖨️', '📷', '🔔'], ['hp_q1', 'hp_q2', 'hp_q3'], 1], ['on', ['🔔', '💵', '🍽️'], ['hp_o1', 'hp_o2', 'hp_o3'], 1]].filter(c => !(st && c[3]));
+  openModal(`<div id="hp"><h3>${esc(bz('hp_h'))}</h3>` + H.map((c, i) => `<div class="card hp-c"><h4>${esc(bz('hp_' + c[0]))}</h4><div class="hp-s">` +
+    c[1].map((ic, k) => `<div><i>${ic}</i><span>${esc(bz(c[2][k]))}</span></div>`).join('<em>➜</em>') +
+    `</div><div class="hp-a"><button type="button" class="btn btn-sec btn-sm" data-hs="${i}" aria-label="${esc(bz('td_say'))}">🔊</button><button type="button" class="btn btn-p btn-sm" data-hg="${c[0]}">${esc(bz('hp_show'))}</button></div></div>`).join('') + `</div>`, { full: true, onClose: tdHush });
+  $('modal-body').querySelectorAll('[data-hs]').forEach(b => { b.onclick = () => { const c = H[+b.dataset.hs]; tdSpeak(bz('hp_' + c[0]) + '. ' + c[2].map((k, i) => (i + 1) + ') ' + bz(k).replace(/[\u{1F000}-\u{1FAFF}\u2300-\u27BF\uFE0F➜→]/gu, '') + '.').join(' ')); }; });
+  $('modal-body').querySelectorAll('[data-hg]').forEach(b => { b.onclick = () => hpGo(b.dataset.hg); });
+}
+function hpGo(a) {
+  tdHush();
+  if (a === 'close') return dayCloseModal();
+  if (a === 'qr') return qrCards();
+  if (a === 'on') return lvOpen();
+  closeModal();
+  if (a === 'stock') switchTab('stock');
+  else { switchTab('bill'); if (a === 'voice') setTimeout(() => { const v = $('voice-box'); if (v) v.scrollIntoView({ block: 'center' }); }, 60); }
+}
+document.addEventListener('click', e => { if (!e.target || !e.target.closest) return; if (e.target.closest('#td-btn')) tdOpen(); else if (e.target.closest('#hm-help')) hpOpen(); });
+
 // ---- 📷 ముందు పేజీలో QR స్కాన్: స్టాఫ్ చేరిక (#join=) / ఓనర్ ఇంకో ఫోన్ (#ol=)
 let PF_SCAN = null;
 function pfScanStop() { if (PF_SCAN) { try { PF_SCAN(); } catch (e) {} PF_SCAN = null; } const b = $('pf-scan'); if (b) b.hidden = true; }
@@ -12765,6 +13088,7 @@ function menuData(withAv) {
     const o = { id: i.id, n, e: e && e !== n ? e : '', p: num(i.p), c: String(i.c || 'other') }, zs = itemSizes(i);
     if (zs.length) o.z = zs.map(z => [String(z.l), r2(z.p), num(z.u) > 0 ? num(z.u) : 1]);
     if (i.cd) o.cd = String(i.cd);
+    if (i.k) o.vk = String(i.k).slice(0, 120);              // v6.2.0 కస్టమర్ మాట్లాడి ఆర్డర్ కోసం వాయిస్ పదాలు
     const en = /[\u0900-\u0DFF\u0600-\u06FF]/.test(i.n) ? (i.e || TL(i.n)) : i.n, N = {};
     o.en = en;
     LGS.forEach(c => { if (c === 'en') return; const v = slipName(i, c); if (v && v !== en) N[c] = v; });
@@ -12916,6 +13240,7 @@ const PF_RULES = {
       },
       s: { $sid: {
         menu: { '.read': true, '.write': pfAny(PF_OWN, PF_ADM) },
+        bk: { '.read': pfAny(PF_OWN, PF_ADM), '.write': PF_OWN },
         av: { '.read': true, '.write': pfAny(PF_OWN, pfRole('cash', 'stock'), PF_ADM) },
         sy: {
           '.read': pfAny(PF_OWN, PF_STF, PF_ADM), '.write': PF_OWN,
